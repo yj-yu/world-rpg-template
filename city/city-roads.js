@@ -24,7 +24,18 @@ function offset(points,d){
  const n=p.slice(1).map((q,i)=>{let dx=q[0]-p[i][0],dz=q[1]-p[i][1],l=Math.hypot(dx,dz);return[-dz/l,dx/l]});
  return p.map((q,i)=>{let a=n[Math.max(0,i-1)],b=n[Math.min(i,n.length-1)],x=a[0]+b[0],z=a[1]+b[1],l=Math.hypot(x,z);if(l<.15)return[q[0]+b[0]*d,q[1]+b[1]*d];x/=l;z/=l;let m=d/clamp(x*b[0]+z*b[1],.65,1);return[q[0]+x*m,q[1]+z*m];});
 }
-window.CityRoads={laneLayout,paint(g,D,TX,TZ,sx){
+// Conservative asymmetric capsule around carriageway and drawn sidewalks.
+// Positive signed normal follows the renderer's right side.
+function corridorOccupied(s,x,z,pad=0){
+ const p=s.p,w=p.width_m/2;
+ const l=p.sidewalks?.left?.width_m||0,r=p.sidewalks?.right?.width_m||0;
+ const left=w+(l>0?l+.12:0)+.18,right=w+(r>0?r+.12:0)+.18;
+ const shift=(right-left)/2,half=(right+left)/2+Math.max(0,pad);
+ const dx=x-s.a[0]-s.nx*shift,dz=z-s.a[1]-s.nz*shift;
+ const t=clamp(dx*s.dx+dz*s.dz,0,s.len);
+ return Math.hypot(dx-s.dx*t,dz-s.dz*t)<half;
+}
+window.CityRoads={laneLayout,corridorOccupied,paint(g,D,TX,TZ,sx){
  const cv=document.createElement("canvas"),scale=Math.min(1,2048/Math.max(g.canvas.width,g.canvas.height));
  cv.width=Math.max(1,Math.round(g.canvas.width*scale));cv.height=Math.max(1,Math.round(g.canvas.height*scale));
  const mg=cv.getContext("2d");mg.fillStyle="#000";mg.fillRect(0,0,cv.width,cv.height);mg.scale(cv.width/g.canvas.width,cv.height/g.canvas.height);
@@ -65,17 +76,18 @@ K.onBuilt(()=>{
  for(const r of D.r){const p=r.road_profile;if(!p.detail)continue;let along=0;
   for(let i=1;i<r.p.length;i++){const a=r.p[i-1],b=r.p[i],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);if(len<.05)continue;
    const s={r,p,a,dx:dx/len,dz:dz/len,nx:-dz/len,nz:dx/len,len,along};along+=len;segments.push(s);
-   const pad=p.width_m/2+6;
+   const pad=p.width_m/2+Math.max(p.sidewalks?.left?.width_m||0,p.sidewalks?.right?.width_m||0)+6;
    for(let i=Math.floor((Math.min(a[0],b[0])-pad)/cell);i<=Math.floor((Math.max(a[0],b[0])+pad)/cell);i++)for(let j=Math.floor((Math.min(a[1],b[1])-pad)/cell);j<=Math.floor((Math.max(a[1],b[1])+pad)/cell);j++){const id=key(i,j),q=grid.get(id)||[];q.push(s);grid.set(id,q);}
   }
  }
  const distance=(s,x,z)=>{const t=clamp((x-s.a[0])*s.dx+(z-s.a[1])*s.dz,0,s.len);return Math.hypot(x-s.a[0]-t*s.dx,z-s.a[1]-t*s.dz)};
  const nearby=(x,z)=>grid.get(key(Math.floor(x/cell),Math.floor(z/cell)))||[];
  const occupied=(x,z,pad=0,skip=null,motorOnly=false)=>nearby(x,z).some(s=>s.r!==skip&&(!motorOnly||s.p.mode==="vehicle")&&distance(s,x,z)<s.p.width_m/2+pad);
+ const pedestrianOccupied=(x,z,pad=0)=>nearby(x,z).some(s=>corridorOccupied(s,x,z,pad));
  const [x0,z0,x1,z1]=D.bounds,N=D.hm.n,gx=(x1-x0)/(N-1),gz=(z1-z0)/(N-1),ga=K.ground.geometry.attributes.position;
  function ground(x,z){const u=clamp((x-x0)/gx,0,N-1),v=clamp((z-z0)/gz,0,N-1),i=Math.min(N-2,Math.floor(u)),j=Math.min(N-2,Math.floor(v)),a=u-i,b=v-j,A=ga.getY(j*N+i),B=ga.getY(j*N+i+1),C=ga.getY((j+1)*N+i),E=ga.getY((j+1)*N+i+1);return a+b<=1?A+(B-A)*a+(C-A)*b:E+(C-E)*(1-a)+(B-E)*(1-b);}
  const clear=(x,z)=>x>x0+1&&x<x1-1&&z>z0+1&&z<z1-1&&!K.buildingAt(x,z)&&K.waterAt?.(x,z)==null;
- const status=K.cityRoads={painted,profiles:D.r.length,segments:segments.length,triangles:0,marks:0,curbMetres:0,crossings:0,occupied,ground,clear,segmentsList:segments,provenance:"tagged-plus-illustrative"};
+ const status=K.cityRoads={painted,profiles:D.r.length,segments:segments.length,triangles:0,marks:0,curbMetres:0,crossings:0,occupied,pedestrianOccupied,ground,clear,segmentsList:segments,provenance:"tagged-plus-illustrative"};
  const colors={white:new T.Color("#eeede5"),yellow:new T.Color("#e7b137"),curb:new T.Color("#b9b5ab"),edge:new T.Color("#8e8980")},MAX=low?28000:64000;
  const detailMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.95,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2});
  let pos=[],col=[],mesh,last;

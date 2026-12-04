@@ -10,3 +10,6 @@ Package the existing reviewed CC0 library, credits and asset manifest. Six Gwana
 
 ## Directional lanes
 RPG Core 7bd651ee435aaf9398d6d7be729bc916a5c18830 preserves forward/backward/shared counts and turn lane strings. A lane review CSV enumerates each vehicle road. The renderer uses separate boundaries for a tagged shared center lane and white dividers for one-way carriageways; road classes are only visual defaults. Official NGII HD road map requires login/large-file transfer; ITS standard node-link and municipal imagery remain acquisition/review candidates. Actual lane survey is not completed.
+
+## Pedestrian corridor clearance / 보행 공간 보호
+The existing road index now includes the asymmetric sidewalk width. Street props are screened against a conservative shifted capsule and a disk enclosing the actual loaded GLB at every yaw. Model disks also screen neighbouring props, trees, lamps, crossings and sampled building/water boundaries. Larger assets are proposed farther out from the sidewalk. Mapped props failing the screen are omitted rather than moved. Original geometry and evidence remain untouched. This is a conservative visual placement screen, not a surveyed accessible width or collision system. Rounded ends and disk envelopes may over-reject acceptable placements. Browser and reference-view inspection remain necessary.
