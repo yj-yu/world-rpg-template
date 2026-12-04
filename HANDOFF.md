@@ -58,3 +58,5 @@ Restored all 15 original MIT reconstruction skill files and added urban-commerce
 
 ### Road and CC0 street asset candidate
 Integrates RPG Core road_profile.py at db34579f13b2514095555bad964c8bccb7e9b834, replaces flat road colors with continuous pavement and near detail, and loads six Gwanak CC0 GLBs using the MIT r160 loader. Original map and prior commerce release preserved. Adds common urban-road reconstruction reference. Browser staging, new Pages release and street-view surveys must be confirmed separately. No measured-width or all-road visual verification claim. Concurrent fictional Army seed remains intact.
+
+Directional lane candidate: previous road/street assets staging run 47368141145 passed 20 fixtures and both browser tests. New core direction/shared lane profile, render divider layouts and complete review CSV added; real official data not imported. New candidate verification required.

@@ -7,13 +7,24 @@ const K=window.KRPG,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const palette={asphalt:"#53575c",concrete:"#a5a5a0",pavers:"#b9b4a8",gravel:"#aaa18f",earth:"#9c8c6f",water:"#6aa6c8"};
 const maskColor={asphalt:"#ff0000",concrete:"#ff0000",pavers:"#00ff00",gravel:"#0000ff",earth:"#0000ff"};
 let maskCanvas,painted=0;
+// Lane order follows the source OSM way from its left side to its right.
+// The shared centre lane, when reported, has two boundaries rather than
+// a fabricated single divider. All paint patterns remain visual estimates.
+function laneLayout(p){
+ const n=Math.max(1,Math.min(12,p.visual_lanes||1)),w=p.width_m;
+ if(n<2||w/n<2.15)return [];
+ const back=p.backward_lanes||0,fwd=p.forward_lanes||0,shared=p.shared_lanes||0;
+ const exact=!p.lane_conflict&&back>0&&fwd>0&&back+fwd+shared===n;
+ const center=p.direction==="oneway"?[]:exact?(shared?[back,back+shared]:[back]):n%2===0?[n/2]:[];
+ return Array.from({length:n-1},(_,j)=>{const i=j+1;return {index:i,offset:-w/2+i*w/n,color:center.includes(i)?"yellow":"white",solid:center.includes(i)};});
+}
 function offset(points,d){
  const p=points.filter((q,i)=>!i||Math.hypot(q[0]-points[i-1][0],q[1]-points[i-1][1])>.01);
  if(p.length<2)return p;
  const n=p.slice(1).map((q,i)=>{let dx=q[0]-p[i][0],dz=q[1]-p[i][1],l=Math.hypot(dx,dz);return[-dz/l,dx/l]});
  return p.map((q,i)=>{let a=n[Math.max(0,i-1)],b=n[Math.min(i,n.length-1)],x=a[0]+b[0],z=a[1]+b[1],l=Math.hypot(x,z);if(l<.15)return[q[0]+b[0]*d,q[1]+b[1]*d];x/=l;z/=l;let m=d/clamp(x*b[0]+z*b[1],.65,1);return[q[0]+x*m,q[1]+z*m];});
 }
-window.CityRoads={paint(g,D,TX,TZ,sx){
+window.CityRoads={laneLayout,paint(g,D,TX,TZ,sx){
  const cv=document.createElement("canvas"),scale=Math.min(1,2048/Math.max(g.canvas.width,g.canvas.height));
  cv.width=Math.max(1,Math.round(g.canvas.width*scale));cv.height=Math.max(1,Math.round(g.canvas.height*scale));
  const mg=cv.getContext("2d");mg.fillStyle="#000";mg.fillRect(0,0,cv.width,cv.height);mg.scale(cv.width/g.canvas.width,cv.height/g.canvas.height);
@@ -93,12 +104,11 @@ K.onBuilt(()=>{
    if(done)crossCount++;
   }
   const near=segments.map(s=>[distance(s,P.x,P.z),s]).filter(([d,s])=>d<radius&&s.p.mode==="vehicle").sort((a,b)=>a[0]-b[0]);
-  for(const [,s] of near){if(pos.length/9>=MAX)break;const p=s.p,w=p.width_m,major=/^(motorway|trunk|primary|secondary|tertiary)(?:_link)?$/.test(s.r.t),lanes=Math.min(8,p.visual_lanes||0);
+  for(const [,s] of near){if(pos.length/9>=MAX)break;const p=s.p,w=p.width_m,major=/^(motorway|trunk|primary|secondary|tertiary)(?:_link)?$/.test(s.r.t),lanes=laneLayout(p),drawLanes=major||(p.effective_lanes||0)>=2;
    for(let a=0;a<s.len;a+=4){const b=Math.min(s.len,a+4),m=(a+b)/2,[x,z]=point(s,m);if(Math.hypot(x-P.x,z-P.z)>radius||!clear(x,z))continue;
     const junction=occupied(x,z,1,s.r,true),atCross=crossings.some(c=>Math.hypot(x-c.c[0],z-c.c[1])<4);
-    if(major&&!junction&&!atCross&&lanes>=2&&w/lanes>=2.15&&/^(asphalt|concrete)$/.test(p.surface)){
-     const center=p.direction==="oneway"?-1:p.forward_lanes&&p.backward_lanes&&p.forward_lanes+p.backward_lanes===lanes?p.backward_lanes:lanes%2===0?lanes/2:-1;
-     for(let i=1;i<lanes;i++){const d=-w/2+w*i/lanes;if(i===center){if(strip(s,a,b,d,.14,.035,colors.yellow))marks++;}else if(p.direction==="oneway"||center>0){let j=a;while(j<b-.01){const phase=(s.along+j)%7,end=Math.min(b,j+(phase<3?3-phase:7-phase));if(end-j<.0001)break;if(phase<3&&strip(s,j,end,d,.12,.035,colors.white))marks++;j=end;}}}
+    if(drawLanes&&!junction&&!atCross&&lanes.length&&/^(asphalt|concrete)$/.test(p.surface)){
+     for(const lane of lanes){const d=lane.offset;if(lane.solid){if(strip(s,a,b,d,.14,.035,colors.yellow))marks++;}else {let j=a;while(j<b-.01){const phase=(s.along+j)%7,end=Math.min(b,j+(phase<3?3-phase:7-phase));if(end-j<.0001)break;if(phase<3&&strip(s,j,end,d,.12,.035,colors.white))marks++;j=end;}}}
      for(const side of [-1,1])if(strip(s,a,b,side*(w/2-.25),.12,.035,colors.white))marks++;
     }
     for(const [side,sw] of Object.entries(p.sidewalks)){if(sw.width_m<=0||atCross)continue;const sign=side==="right"?1:-1,d=sign*(w/2+.08),v=point(s,m,d),outer=point(s,m,sign*(w/2+sw.width_m));if(!clear(...v)||!clear(...outer)||occupied(v[0],v[1],.2,s.r)||occupied(outer[0],outer[1],.15,s.r))continue;

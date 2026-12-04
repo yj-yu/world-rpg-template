@@ -137,6 +137,7 @@ def build(stage,out):
     (out/"provenance").mkdir()
     for name in ("staging-provenance.json","dem-provenance.json","city-classification.json","road-evidence.json","height-evidence.json","surrounding-dem-provenance.json","road-profile.json"):
         shutil.copy2(stage/"data"/name,out/"provenance"/name)
+    shutil.copy2(stage/"data/lane-review.csv",out/"provenance"/"lane-review.csv")
     shutil.copy2(ROOT/"upstream-revision.txt",out/"provenance"/"upstream-revision.txt")
     shutil.copytree(ROOT/"models",out/"models")
     shutil.copy2(ROOT/"assets-manifest.json",out/"provenance"/"assets-manifest.json")
