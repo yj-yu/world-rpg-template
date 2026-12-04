@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "status": "candidate-only-not-render-input",
+  "source_commit": "1588e8960160b70a442c48a4be0820ffdb000033",
+  "source_blob": "e8288e96a0088c48d3d8421efffb83652572ff4a",
+  "attribution": "© OpenStreetMap contributors",
+  "source_license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "review_date": "2026-12-05",
+  "complex": "청주용암주공2단지",
+  "reported_floors": 15,
+  "reported_buildings": [
+    "201",
+    "202",
+    "203",
+    "204",
+    "205",
+    "206",
+    "207"
+  ],
+  "sources": [
+    {
+      "url": "https://zipsaja.com/complexes/2085086-%EC%9A%A9%EC%95%94%EB%8F%99-%EC%B2%AD%EC%A3%BC%EC%9A%A9%EC%95%94%EC%A3%BC%EA%B3%B52%EB%8B%A8%EC%A7%80",
+      "basis": "secondary summary attributing block list to Korea Real Estate Board 2026-08-31"
+    },
+    {
+      "url": "https://zip.statnorth.kr/apt/%EC%B6%A9%EB%B6%81/%EC%B2%AD%EC%A3%BC%EC%8B%9C-%EC%83%81%EB%8B%B9%EA%B5%AC/%EC%9A%A9%EC%95%94%EB%8F%99-%EC%B2%AD%EC%A3%BC%EC%9A%A9%EC%95%94%EC%A3%BC%EA%B3%B52%EB%8B%A8%EC%A7%80-7cc15da8a89c",
+      "basis": "secondary summary of register, parcel-level maximum only, 2026-10-25"
+    },
+    {
+      "url": "https://www.data.go.kr/data/15134735/openapi.do",
+      "basis": "official building register API catalog; actual title records not acquired"
+    }
+  ],
+  "combined_boundary": "way/462026540",
+  "excluded_previously_matched_complex_1": [
+    "way/452961490",
+    "way/452961498",
+    "way/452961491",
+    "way/452961499",
+    "way/452961497"
+  ],
+  "unassigned_footprint_candidates": [
+    "way/452961488",
+    "way/452961489",
+    "way/452961492",
+    "way/452961493",
+    "way/452961494",
+    "way/452961495",
+    "way/452961496"
+  ],
+  "limitations": [
+    "Seven remaining outlines inside the combined OSM polygon after excluding five previously matched Complex 1 ways; group association is a hypothesis, not individually confirmed.",
+    "No building-number-to-way association or measured height established. Do not apply to the reviewed height evidence file or overwrite OSM tags.",
+    "No imagery accessed or reproduced. Confirm individual public building-register records and a lawful footprint reference before promoting."
+  ]
+}

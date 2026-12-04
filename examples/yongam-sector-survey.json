@@ -1,0 +1,2282 @@
+{
+  "schema_version": 1,
+  "source_commit": "1588e8960160b70a442c48a4be0820ffdb000033",
+  "source_blob": "e8288e96a0088c48d3d8421efffb83652572ff4a",
+  "source_license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attribution": "© OpenStreetMap contributors",
+  "core_revision": "f2648a470143c2d23259510798baf867d85b88bd",
+  "world_id": "yongam",
+  "bbox": [
+    127.49139,
+    36.6005,
+    127.52386,
+    36.62658
+  ],
+  "sector_m": 250,
+  "scope": "Source objects intersecting world bounds; buildings use bounding boxes; one primary sector per object.",
+  "counts": {
+    "crossing": 1,
+    "building": 677,
+    "waterway": 12,
+    "road": 1156,
+    "path": 127
+  },
+  "sector_counts": {
+    "3:3": {
+      "building": 2,
+      "road": 8,
+      "path": 1,
+      "crossing": 1,
+      "waterway": 0,
+      "grade_candidates": 1
+    },
+    "0:-4": {
+      "building": 6,
+      "road": 9,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-1:4": {
+      "building": 8,
+      "road": 20,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "3:4": {
+      "building": 5,
+      "road": 5,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 1,
+      "grade_candidates": 0
+    },
+    "-5:0": {
+      "building": 13,
+      "road": 9,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 1,
+      "grade_candidates": 0
+    },
+    "-1:0": {
+      "building": 6,
+      "road": 1,
+      "path": 1,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-2:2": {
+      "building": 8,
+      "road": 6,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-2:0": {
+      "building": 9,
+      "road": 2,
+      "path": 2,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "2:-3": {
+      "building": 9,
+      "road": 3,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-6:-2": {
+      "building": 4,
+      "road": 16,
+      "path": 1,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-6:-4": {
+      "building": 0,
+      "road": 14,
+      "path": 7,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 2
+    },
+    "-6:-1": {
+      "building": 2,
+      "road": 11,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-4:-6": {
+      "building": 3,
+      "road": 24,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-6:-6": {
+      "building": 0,
+      "road": 16,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-4:-1": {
+      "building": 6,
+      "road": 9,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 1
+    },
+    "3:-6": {
+      "building": 0,
+      "road": 19,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 1
+    },
+    "-1:-2": {
+      "building": 0,
+      "road": 19,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 2
+    },
+    "-4:2": {
+      "building": 2,
+      "road": 2,
+      "path": 6,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-6:2": {
+      "building": 11,
+      "road": 9,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-5:1": {
+      "building": 8,
+      "road": 20,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-6:0": {
+      "building": 12,
+      "road": 20,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-5:2": {
+      "building": 13,
+      "road": 14,
+      "path": 1,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-5:-2": {
+      "building": 6,
+      "road": 6,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 1
+    },
+    "-6:-3": {
+      "building": 2,
+      "road": 12,
+      "path": 1,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-4:1": {
+      "building": 0,
+      "road": 4,
+      "path": 7,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-4:0": {
+      "building": 4,
+      "road": 7,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 4,
+      "grade_candidates": 1
+    },
+    "-4:3": {
+      "building": 1,
+      "road": 5,
+      "path": 4,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 2
+    },
+    "-2:3": {
+      "building": 3,
+      "road": 21,
+      "path": 15,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "0:-2": {
+      "building": 3,
+      "road": 16,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-5:-5": {
+      "building": 4,
+      "road": 19,
+      "path": 1,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-4:-3": {
+      "building": 2,
+      "road": 16,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-3:-3": {
+      "building": 10,
+      "road": 12,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "0:-3": {
+      "building": 1,
+      "road": 16,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 1
+    },
+    "-3:-5": {
+      "building": 10,
+      "road": 14,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-2:-1": {
+      "building": 2,
+      "road": 12,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-2:-2": {
+      "building": 8,
+      "road": 15,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 1
+    },
+    "-3:1": {
+      "building": 1,
+      "road": 9,
+      "path": 7,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-3:2": {
+      "building": 2,
+      "road": 7,
+      "path": 4,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-5:-1": {
+      "building": 2,
+      "road": 4,
+      "path": 9,
+      "crossing": 0,
+      "waterway": 1,
+      "grade_candidates": 5
+    },
+    "-3:-6": {
+      "building": 2,
+      "road": 20,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-2:-6": {
+      "building": 0,
+      "road": 21,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-1:-3": {
+      "building": 2,
+      "road": 11,
+      "path": 1,
+      "crossing": 0,
+      "waterway": 1,
+      "grade_candidates": 0
+    },
+    "0:-6": {
+      "building": 5,
+      "road": 10,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-2:-5": {
+      "building": 1,
+      "road": 18,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-2:-3": {
+      "building": 2,
+      "road": 21,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-4:-5": {
+      "building": 1,
+      "road": 13,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-1:-6": {
+      "building": 1,
+      "road": 19,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "0:-5": {
+      "building": 12,
+      "road": 5,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "1:-5": {
+      "building": 0,
+      "road": 11,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-5:-6": {
+      "building": 4,
+      "road": 9,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "1:-3": {
+      "building": 9,
+      "road": 9,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-6:-5": {
+      "building": 0,
+      "road": 8,
+      "path": 1,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 4
+    },
+    "-4:4": {
+      "building": 0,
+      "road": 3,
+      "path": 3,
+      "crossing": 0,
+      "waterway": 1,
+      "grade_candidates": 1
+    },
+    "-4:-4": {
+      "building": 10,
+      "road": 7,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-5:-3": {
+      "building": 5,
+      "road": 12,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-1:-5": {
+      "building": 5,
+      "road": 16,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-2:-4": {
+      "building": 4,
+      "road": 8,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-1:-4": {
+      "building": 18,
+      "road": 14,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-3:-4": {
+      "building": 1,
+      "road": 3,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-3:-2": {
+      "building": 11,
+      "road": 20,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "1:-6": {
+      "building": 0,
+      "road": 6,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "1:-4": {
+      "building": 0,
+      "road": 8,
+      "path": 1,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "2:-2": {
+      "building": 2,
+      "road": 8,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 3
+    },
+    "1:-2": {
+      "building": 14,
+      "road": 4,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 1
+    },
+    "3:-3": {
+      "building": 7,
+      "road": 11,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 2
+    },
+    "1:-1": {
+      "building": 8,
+      "road": 3,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "0:-1": {
+      "building": 12,
+      "road": 3,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "1:0": {
+      "building": 10,
+      "road": 16,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 2
+    },
+    "0:0": {
+      "building": 10,
+      "road": 4,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "1:1": {
+      "building": 16,
+      "road": 6,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-1:-1": {
+      "building": 0,
+      "road": 3,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "0:1": {
+      "building": 16,
+      "road": 2,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "0:2": {
+      "building": 6,
+      "road": 2,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-1:2": {
+      "building": 1,
+      "road": 11,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-1:1": {
+      "building": 9,
+      "road": 1,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-2:1": {
+      "building": 3,
+      "road": 4,
+      "path": 13,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "1:3": {
+      "building": 2,
+      "road": 5,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "1:2": {
+      "building": 9,
+      "road": 1,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "2:1": {
+      "building": 10,
+      "road": 2,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "3:1": {
+      "building": 4,
+      "road": 0,
+      "path": 9,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "2:3": {
+      "building": 1,
+      "road": 4,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-5:-4": {
+      "building": 4,
+      "road": 4,
+      "path": 2,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-4:-2": {
+      "building": 1,
+      "road": 16,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-3:-1": {
+      "building": 0,
+      "road": 10,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 1
+    },
+    "-6:3": {
+      "building": 2,
+      "road": 2,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-6:1": {
+      "building": 13,
+      "road": 14,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-5:4": {
+      "building": 0,
+      "road": 1,
+      "path": 1,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-3:0": {
+      "building": 0,
+      "road": 9,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "2:-6": {
+      "building": 0,
+      "road": 15,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "2:-5": {
+      "building": 0,
+      "road": 13,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 1
+    },
+    "3:-4": {
+      "building": 39,
+      "road": 15,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "3:-5": {
+      "building": 0,
+      "road": 15,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "2:-4": {
+      "building": 20,
+      "road": 10,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 1
+    },
+    "-1:3": {
+      "building": 1,
+      "road": 8,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "0:3": {
+      "building": 9,
+      "road": 8,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-5:3": {
+      "building": 4,
+      "road": 6,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-2:4": {
+      "building": 6,
+      "road": 15,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "0:4": {
+      "building": 9,
+      "road": 10,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "4:0": {
+      "building": 5,
+      "road": 4,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 1
+    },
+    "4:-3": {
+      "building": 9,
+      "road": 5,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "3:-2": {
+      "building": 2,
+      "road": 8,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "2:-1": {
+      "building": 0,
+      "road": 6,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 1,
+      "grade_candidates": 0
+    },
+    "5:-2": {
+      "building": 3,
+      "road": 5,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 1
+    },
+    "4:-5": {
+      "building": 0,
+      "road": 9,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "4:-6": {
+      "building": 0,
+      "road": 3,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 1,
+      "grade_candidates": 0
+    },
+    "5:-6": {
+      "building": 0,
+      "road": 1,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "5:2": {
+      "building": 3,
+      "road": 10,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 1,
+      "grade_candidates": 2
+    },
+    "2:4": {
+      "building": 3,
+      "road": 12,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 1
+    },
+    "4:-4": {
+      "building": 5,
+      "road": 11,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "1:4": {
+      "building": 3,
+      "road": 4,
+      "path": 2,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-2:5": {
+      "building": 12,
+      "road": 9,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-3:3": {
+      "building": 8,
+      "road": 5,
+      "path": 8,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "1:5": {
+      "building": 2,
+      "road": 8,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 1
+    },
+    "0:5": {
+      "building": 4,
+      "road": 5,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-3:5": {
+      "building": 10,
+      "road": 3,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-5:5": {
+      "building": 0,
+      "road": 0,
+      "path": 1,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "5:-4": {
+      "building": 0,
+      "road": 0,
+      "path": 1,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "3:0": {
+      "building": 9,
+      "road": 8,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 1
+    },
+    "3:-1": {
+      "building": 1,
+      "road": 12,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 2
+    },
+    "4:-1": {
+      "building": 6,
+      "road": 2,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 1
+    },
+    "-1:5": {
+      "building": 0,
+      "road": 2,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "4:2": {
+      "building": 2,
+      "road": 5,
+      "path": 1,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "4:-2": {
+      "building": 9,
+      "road": 1,
+      "path": 2,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 1
+    },
+    "5:-3": {
+      "building": 2,
+      "road": 4,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 1
+    },
+    "2:2": {
+      "building": 5,
+      "road": 4,
+      "path": 2,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "5:1": {
+      "building": 2,
+      "road": 1,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "2:0": {
+      "building": 0,
+      "road": 2,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 1
+    },
+    "5:-1": {
+      "building": 3,
+      "road": 1,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "4:3": {
+      "building": 8,
+      "road": 3,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "5:3": {
+      "building": 3,
+      "road": 5,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-3:4": {
+      "building": 15,
+      "road": 3,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-4:5": {
+      "building": 0,
+      "road": 1,
+      "path": 6,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 1
+    },
+    "3:2": {
+      "building": 9,
+      "road": 4,
+      "path": 2,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "4:1": {
+      "building": 5,
+      "road": 3,
+      "path": 2,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "5:0": {
+      "building": 0,
+      "road": 0,
+      "path": 1,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "2:5": {
+      "building": 0,
+      "road": 2,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "4:4": {
+      "building": 0,
+      "road": 1,
+      "path": 0,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    },
+    "-6:4": {
+      "building": 0,
+      "road": 0,
+      "path": 1,
+      "crossing": 0,
+      "waterway": 0,
+      "grade_candidates": 0
+    }
+  },
+  "grade_candidates": [
+    {
+      "id": "way/1499319564",
+      "structure": "tunnel",
+      "sector": "3:-3",
+      "source_url": "https://www.openstreetmap.org/way/1499319564",
+      "length_in_scope_m": 155.2,
+      "focus_lonlat": [
+        127.5165228,
+        36.6195187
+      ],
+      "crossings": [
+        {
+          "other_id": "way/507467552",
+          "other_kind": "road",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5161439,
+            36.6189755
+          ]
+        },
+        {
+          "other_id": "way/507467553",
+          "other_kind": "road",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5166774,
+            36.6197483
+          ]
+        },
+        {
+          "other_id": "way/507467554",
+          "other_kind": "road",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5168427,
+            36.6199938
+          ]
+        },
+        {
+          "other_id": "way/776672726",
+          "other_kind": "road",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.516409,
+            36.6193554
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/456761113",
+      "structure": "tunnel",
+      "sector": "3:-3",
+      "source_url": "https://www.openstreetmap.org/way/456761113",
+      "length_in_scope_m": 156.9,
+      "focus_lonlat": [
+        127.5166028,
+        36.6194771
+      ],
+      "crossings": [
+        {
+          "other_id": "way/507467552",
+          "other_kind": "road",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5162467,
+            36.618948
+          ]
+        },
+        {
+          "other_id": "way/507467553",
+          "other_kind": "road",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5167506,
+            36.6197045
+          ]
+        },
+        {
+          "other_id": "way/507467554",
+          "other_kind": "road",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5169397,
+            36.6199953
+          ]
+        },
+        {
+          "other_id": "way/776672726",
+          "other_kind": "road",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5164894,
+            36.6193086
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/1504781032",
+      "structure": "bridge",
+      "sector": "-4:3",
+      "source_url": "https://www.openstreetmap.org/way/1504781032",
+      "length_in_scope_m": 139.1,
+      "focus_lonlat": [
+        127.4980111,
+        36.6060367
+      ],
+      "crossings": [
+        {
+          "other_id": "way/1169640373",
+          "other_kind": "path",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.4985375,
+            36.6060183
+          ]
+        },
+        {
+          "other_id": "way/121106127",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.4980385,
+            36.6060357
+          ]
+        },
+        {
+          "other_id": "way/310065346",
+          "other_kind": "path",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.4974475,
+            36.6060563
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/289500300",
+      "structure": "bridge",
+      "sector": "-5:-2",
+      "source_url": "https://www.openstreetmap.org/way/289500300",
+      "length_in_scope_m": 215.3,
+      "focus_lonlat": [
+        127.4950351,
+        36.615913
+      ],
+      "crossings": [
+        {
+          "other_id": "way/121106127",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.4947768,
+            36.6158921
+          ]
+        },
+        {
+          "other_id": "way/837010561",
+          "other_kind": "road",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.4951086,
+            36.6159189
+          ]
+        },
+        {
+          "other_id": "way/838038529",
+          "other_kind": "path",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.4940208,
+            36.615831
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/289524052",
+      "structure": "bridge",
+      "sector": "-4:0",
+      "source_url": "https://www.openstreetmap.org/way/289524052",
+      "length_in_scope_m": 145,
+      "focus_lonlat": [
+        127.4970617,
+        36.6119056
+      ],
+      "crossings": [
+        {
+          "other_id": "way/121106127",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.4969765,
+            36.6119056
+          ]
+        },
+        {
+          "other_id": "way/310065346",
+          "other_kind": "path",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.4964438,
+            36.6119062
+          ]
+        },
+        {
+          "other_id": "way/457223480",
+          "other_kind": "road",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.4973302,
+            36.6119053
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/289524053",
+      "structure": "bridge",
+      "sector": "-4:3",
+      "source_url": "https://www.openstreetmap.org/way/289524053",
+      "length_in_scope_m": 137.5,
+      "focus_lonlat": [
+        127.498012,
+        36.605951
+      ],
+      "crossings": [
+        {
+          "other_id": "way/1169640373",
+          "other_kind": "path",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.4985448,
+            36.6059307
+          ]
+        },
+        {
+          "other_id": "way/121106127",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.4980416,
+            36.6059498
+          ]
+        },
+        {
+          "other_id": "way/310065346",
+          "other_kind": "path",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.4974504,
+            36.6059723
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/227603430",
+      "structure": "bridge",
+      "sector": "-1:-2",
+      "source_url": "https://www.openstreetmap.org/way/227603430",
+      "length_in_scope_m": 31.8,
+      "focus_lonlat": [
+        127.5057183,
+        36.6176847
+      ],
+      "crossings": [
+        {
+          "other_id": "way/441566800",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5057433,
+            36.6176541
+          ]
+        },
+        {
+          "other_id": "way/470204425",
+          "other_kind": "path",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5056538,
+            36.6177639
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/289542093",
+      "structure": "bridge",
+      "sector": "-2:-2",
+      "source_url": "https://www.openstreetmap.org/way/289542093",
+      "length_in_scope_m": 43.4,
+      "focus_lonlat": [
+        127.5036736,
+        36.6170209
+      ],
+      "crossings": [
+        {
+          "other_id": "way/441566800",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5036736,
+            36.617021
+          ]
+        },
+        {
+          "other_id": "way/470204425",
+          "other_kind": "path",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5036576,
+            36.6171575
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/452801041",
+      "structure": "bridge",
+      "sector": "-4:-1",
+      "source_url": "https://www.openstreetmap.org/way/452801041",
+      "length_in_scope_m": 44.9,
+      "focus_lonlat": [
+        127.4966154,
+        36.6151265
+      ],
+      "crossings": [
+        {
+          "other_id": "way/441566800",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.4966129,
+            36.6150811
+          ]
+        },
+        {
+          "other_id": "way/470204425",
+          "other_kind": "path",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.4966179,
+            36.6151717
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/462031552",
+      "structure": "bridge",
+      "sector": "0:-3",
+      "source_url": "https://www.openstreetmap.org/way/462031552",
+      "length_in_scope_m": 34,
+      "focus_lonlat": [
+        127.5089017,
+        36.6198913
+      ],
+      "crossings": [
+        {
+          "other_id": "way/441566800",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.50893,
+            36.6198598
+          ]
+        },
+        {
+          "other_id": "way/470204425",
+          "other_kind": "path",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5088018,
+            36.6200022
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/462314836",
+      "structure": "bridge",
+      "sector": "2:-5",
+      "source_url": "https://www.openstreetmap.org/way/462314836",
+      "length_in_scope_m": 25.5,
+      "focus_lonlat": [
+        127.5149508,
+        36.6234084
+      ],
+      "crossings": [
+        {
+          "other_id": "way/441566800",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5149782,
+            36.623377
+          ]
+        },
+        {
+          "other_id": "way/470204425",
+          "other_kind": "path",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5148952,
+            36.623472
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/776672729",
+      "structure": "bridge",
+      "sector": "3:-6",
+      "source_url": "https://www.openstreetmap.org/way/776672729",
+      "length_in_scope_m": 28.3,
+      "focus_lonlat": [
+        127.5168666,
+        36.6248464
+      ],
+      "crossings": [
+        {
+          "other_id": "way/441566800",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5169175,
+            36.6247937
+          ]
+        },
+        {
+          "other_id": "way/470204425",
+          "other_kind": "path",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5168236,
+            36.624891
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/776674784",
+      "structure": "bridge",
+      "sector": "2:-4",
+      "source_url": "https://www.openstreetmap.org/way/776674784",
+      "length_in_scope_m": 29.5,
+      "focus_lonlat": [
+        127.5134578,
+        36.6223056
+      ],
+      "crossings": [
+        {
+          "other_id": "way/441566800",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.51346,
+            36.6223031
+          ]
+        },
+        {
+          "other_id": "way/470204425",
+          "other_kind": "path",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5133791,
+            36.6223893
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/890937078",
+      "structure": "bridge",
+      "sector": "-3:-1",
+      "source_url": "https://www.openstreetmap.org/way/890937078",
+      "length_in_scope_m": 28.7,
+      "focus_lonlat": [
+        127.5002071,
+        36.6148247
+      ],
+      "crossings": [
+        {
+          "other_id": "way/441566800",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5002154,
+            36.6148109
+          ]
+        },
+        {
+          "other_id": "way/470204425",
+          "other_kind": "path",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5001397,
+            36.6149369
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/1191358702",
+      "structure": "bridge",
+      "sector": "2:-2",
+      "source_url": "https://www.openstreetmap.org/way/1191358702",
+      "length_in_scope_m": 31.7,
+      "focus_lonlat": [
+        127.5144066,
+        36.6171084
+      ],
+      "crossings": [
+        {
+          "other_id": "way/507130710",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5144532,
+            36.6171512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/1207454656",
+      "structure": "bridge",
+      "sector": "-4:4",
+      "source_url": "https://www.openstreetmap.org/way/1207454656",
+      "length_in_scope_m": 6.5,
+      "focus_lonlat": [
+        127.497574,
+        36.6039138
+      ],
+      "crossings": [
+        {
+          "other_id": "way/456584263",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.4975741,
+            36.6039139
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/1207454657",
+      "structure": "bridge",
+      "sector": "-4:5",
+      "source_url": "https://www.openstreetmap.org/way/1207454657",
+      "length_in_scope_m": 100.3,
+      "focus_lonlat": [
+        127.4981905,
+        36.6014234
+      ],
+      "crossings": [
+        {
+          "other_id": "way/121106127",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.4981356,
+            36.6014235
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/1504781029",
+      "structure": "bridge",
+      "sector": "2:-2",
+      "source_url": "https://www.openstreetmap.org/way/1504781029",
+      "length_in_scope_m": 40.2,
+      "focus_lonlat": [
+        127.5143006,
+        36.6171784
+      ],
+      "crossings": [
+        {
+          "other_id": "way/507130710",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5142472,
+            36.6171291
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/372435051",
+      "structure": "bridge",
+      "sector": "-5:-1",
+      "source_url": "https://www.openstreetmap.org/way/372435051",
+      "length_in_scope_m": 44,
+      "focus_lonlat": [
+        127.4941338,
+        36.6150124
+      ],
+      "crossings": [
+        {
+          "other_id": "way/441566799",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.4941628,
+            36.614976
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/457223472",
+      "structure": "bridge",
+      "sector": "-5:-1",
+      "source_url": "https://www.openstreetmap.org/way/457223472",
+      "length_in_scope_m": 26.5,
+      "focus_lonlat": [
+        127.4944428,
+        36.6151938
+      ],
+      "crossings": [
+        {
+          "other_id": "way/441566799",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.4944444,
+            36.6151916
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/457223475",
+      "structure": "bridge",
+      "sector": "-5:-1",
+      "source_url": "https://www.openstreetmap.org/way/457223475",
+      "length_in_scope_m": 57.5,
+      "focus_lonlat": [
+        127.49534,
+        36.6147259
+      ],
+      "crossings": [
+        {
+          "other_id": "way/121106127",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.4953674,
+            36.6147369
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/457223476",
+      "structure": "bridge",
+      "sector": "-5:-1",
+      "source_url": "https://www.openstreetmap.org/way/457223476",
+      "length_in_scope_m": 18.4,
+      "focus_lonlat": [
+        127.496235,
+        36.6150734
+      ],
+      "crossings": [
+        {
+          "other_id": "way/441566800",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.4962371,
+            36.6150521
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/457223479",
+      "structure": "bridge",
+      "sector": "-5:-1",
+      "source_url": "https://www.openstreetmap.org/way/457223479",
+      "length_in_scope_m": 12.8,
+      "focus_lonlat": [
+        127.4956245,
+        36.6150076
+      ],
+      "crossings": [
+        {
+          "other_id": "way/441566800",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.4956271,
+            36.6150031
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/457223486",
+      "structure": "bridge",
+      "sector": "-6:-4",
+      "source_url": "https://www.openstreetmap.org/way/457223486",
+      "length_in_scope_m": 35.3,
+      "focus_lonlat": [
+        127.4933192,
+        36.6213265
+      ],
+      "crossings": [
+        {
+          "other_id": "way/121106127",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.493268,
+            36.6213221
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/462469339",
+      "structure": "bridge",
+      "sector": "1:-2",
+      "source_url": "https://www.openstreetmap.org/way/462469339",
+      "length_in_scope_m": 27.3,
+      "focus_lonlat": [
+        127.5114686,
+        36.6179524
+      ],
+      "crossings": [
+        {
+          "other_id": "way/507130710",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5113985,
+            36.6178961
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/659828956",
+      "structure": "bridge",
+      "sector": "1:5",
+      "source_url": "https://www.openstreetmap.org/way/659828956",
+      "length_in_scope_m": 53.5,
+      "focus_lonlat": [
+        127.5105468,
+        36.6015455
+      ],
+      "crossings": [
+        {
+          "other_id": "way/121062149",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5105431,
+            36.6015504
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/661662044",
+      "structure": "bridge",
+      "sector": "2:4",
+      "source_url": "https://www.openstreetmap.org/way/661662044",
+      "length_in_scope_m": 52.2,
+      "focus_lonlat": [
+        127.5158385,
+        36.6040394
+      ],
+      "crossings": [
+        {
+          "other_id": "way/121062149",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5158206,
+            36.6040619
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/890767659",
+      "structure": "bridge",
+      "sector": "3:-1",
+      "source_url": "https://www.openstreetmap.org/way/890767659",
+      "length_in_scope_m": 32.6,
+      "focus_lonlat": [
+        127.5178404,
+        36.6151464
+      ],
+      "crossings": [
+        {
+          "other_id": "way/507130710",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5178415,
+            36.6151374
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/890767670",
+      "structure": "bridge",
+      "sector": "3:-1",
+      "source_url": "https://www.openstreetmap.org/way/890767670",
+      "length_in_scope_m": 36.8,
+      "focus_lonlat": [
+        127.5162908,
+        36.6152275
+      ],
+      "crossings": [
+        {
+          "other_id": "way/507130710",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5163461,
+            36.6152557
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/890767671",
+      "structure": "bridge",
+      "sector": "2:-2",
+      "source_url": "https://www.openstreetmap.org/way/890767671",
+      "length_in_scope_m": 40.3,
+      "focus_lonlat": [
+        127.5153672,
+        36.6164754
+      ],
+      "crossings": [
+        {
+          "other_id": "way/507130710",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5153751,
+            36.6164792
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/890767674",
+      "structure": "bridge",
+      "sector": "4:-1",
+      "source_url": "https://www.openstreetmap.org/way/890767674",
+      "length_in_scope_m": 39.3,
+      "focus_lonlat": [
+        127.5197228,
+        36.6152483
+      ],
+      "crossings": [
+        {
+          "other_id": "way/507130710",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5197069,
+            36.6152714
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/891847288",
+      "structure": "bridge",
+      "sector": "5:2",
+      "source_url": "https://www.openstreetmap.org/way/891847288",
+      "length_in_scope_m": 37.4,
+      "focus_lonlat": [
+        127.5225762,
+        36.6079857
+      ],
+      "crossings": [
+        {
+          "other_id": "way/121062149",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5225737,
+            36.6079888
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/891847294",
+      "structure": "bridge",
+      "sector": "5:-2",
+      "source_url": "https://www.openstreetmap.org/way/891847294",
+      "length_in_scope_m": 9.6,
+      "focus_lonlat": [
+        127.5222735,
+        36.6171473
+      ],
+      "crossings": [
+        {
+          "other_id": "way/507130710",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5222736,
+            36.6171473
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/891847296",
+      "structure": "bridge",
+      "sector": "5:-3",
+      "source_url": "https://www.openstreetmap.org/way/891847296",
+      "length_in_scope_m": 23.5,
+      "focus_lonlat": [
+        127.5236108,
+        36.6181808
+      ],
+      "crossings": [
+        {
+          "other_id": "way/507130710",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5236193,
+            36.6181668
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/900232440",
+      "structure": "bridge",
+      "sector": "3:3",
+      "source_url": "https://www.openstreetmap.org/way/900232440",
+      "length_in_scope_m": 47.2,
+      "focus_lonlat": [
+        127.5184232,
+        36.6053899
+      ],
+      "crossings": [
+        {
+          "other_id": "way/121062149",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5184449,
+            36.6053625
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/900232471",
+      "structure": "bridge",
+      "sector": "5:2",
+      "source_url": "https://www.openstreetmap.org/way/900232471",
+      "length_in_scope_m": 38,
+      "focus_lonlat": [
+        127.5232161,
+        36.6079962
+      ],
+      "crossings": [
+        {
+          "other_id": "way/900232469",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5231984,
+            36.6079853
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/966975668",
+      "structure": "bridge",
+      "sector": "4:-2",
+      "source_url": "https://www.openstreetmap.org/way/966975668",
+      "length_in_scope_m": 29.2,
+      "focus_lonlat": [
+        127.5212973,
+        36.6161863
+      ],
+      "crossings": [
+        {
+          "other_id": "way/507130710",
+          "other_kind": "waterway",
+          "other_structure": "at-grade-or-unknown",
+          "focus_lonlat": [
+            127.5212993,
+            36.6161839
+          ]
+        }
+      ]
+    },
+    {
+      "id": "way/419463276",
+      "structure": "bridge",
+      "sector": "-6:-5",
+      "source_url": "https://www.openstreetmap.org/way/419463276",
+      "length_in_scope_m": 42.4,
+      "focus_lonlat": [
+        127.4936109,
+        36.6248415
+      ],
+      "crossings": []
+    },
+    {
+      "id": "way/453737720",
+      "structure": "tunnel",
+      "sector": "1:0",
+      "source_url": "https://www.openstreetmap.org/way/453737720",
+      "length_in_scope_m": 21.2,
+      "focus_lonlat": [
+        127.511461,
+        36.6134211
+      ],
+      "crossings": []
+    },
+    {
+      "id": "way/453737723",
+      "structure": "tunnel",
+      "sector": "1:0",
+      "source_url": "https://www.openstreetmap.org/way/453737723",
+      "length_in_scope_m": 22.4,
+      "focus_lonlat": [
+        127.5118246,
+        36.6128381
+      ],
+      "crossings": []
+    },
+    {
+      "id": "way/462469355",
+      "structure": "layered",
+      "sector": "-1:-2",
+      "source_url": "https://www.openstreetmap.org/way/462469355",
+      "length_in_scope_m": 15.3,
+      "focus_lonlat": [
+        127.5058641,
+        36.6175072
+      ],
+      "crossings": []
+    },
+    {
+      "id": "way/837010562",
+      "structure": "bridge",
+      "sector": "-6:-5",
+      "source_url": "https://www.openstreetmap.org/way/837010562",
+      "length_in_scope_m": 20.4,
+      "focus_lonlat": [
+        127.4921418,
+        36.6245659
+      ],
+      "crossings": []
+    },
+    {
+      "id": "way/838037082",
+      "structure": "bridge",
+      "sector": "-6:-5",
+      "source_url": "https://www.openstreetmap.org/way/838037082",
+      "length_in_scope_m": 38.7,
+      "focus_lonlat": [
+        127.4928611,
+        36.6247687
+      ],
+      "crossings": []
+    },
+    {
+      "id": "way/838038528",
+      "structure": "bridge",
+      "sector": "-6:-4",
+      "source_url": "https://www.openstreetmap.org/way/838038528",
+      "length_in_scope_m": 28.5,
+      "focus_lonlat": [
+        127.4928945,
+        36.6207019
+      ],
+      "crossings": []
+    },
+    {
+      "id": "way/840012419",
+      "structure": "bridge",
+      "sector": "-6:-5",
+      "source_url": "https://www.openstreetmap.org/way/840012419",
+      "length_in_scope_m": 22.6,
+      "focus_lonlat": [
+        127.4924574,
+        36.624651
+      ],
+      "crossings": []
+    },
+    {
+      "id": "way/892131823",
+      "structure": "tunnel",
+      "sector": "2:0",
+      "source_url": "https://www.openstreetmap.org/way/892131823",
+      "length_in_scope_m": 86.1,
+      "focus_lonlat": [
+        127.5153226,
+        36.6124201
+      ],
+      "crossings": []
+    },
+    {
+      "id": "way/893844747",
+      "structure": "tunnel",
+      "sector": "4:0",
+      "source_url": "https://www.openstreetmap.org/way/893844747",
+      "length_in_scope_m": 23.6,
+      "focus_lonlat": [
+        127.5191891,
+        36.6129592
+      ],
+      "crossings": []
+    },
+    {
+      "id": "way/893844750",
+      "structure": "tunnel",
+      "sector": "3:0",
+      "source_url": "https://www.openstreetmap.org/way/893844750",
+      "length_in_scope_m": 9,
+      "focus_lonlat": [
+        127.5183487,
+        36.6123053
+      ],
+      "crossings": []
+    }
+  ],
+  "limitations": [
+    "Source screening only, not counts of loaded engine instances or independent visual observations.",
+    "All rows remain unseen. Source tags are not independent surveys or proof of public access.",
+    "Strict interior line intersections are observation candidates only; shared endpoints, overlaps and near misses are excluded. No deck elevation or connectivity is inferred.",
+    "Coordinates are inspection anchors, not surveyed camera positions or directions."
+  ]
+}
