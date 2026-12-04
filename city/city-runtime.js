@@ -2,16 +2,21 @@
 (() => {
   "use strict";
   const K=window.KRPG,L=I18N.L,$=id=>document.getElementById(id),S=window.SCHOOL;
-  let destination=null, places=[];
+  let destination=null, places=[], shopMode=false, shops=[];
+  const categories={convenience:["편의점","Convenience store"],market:["마트","Market"],bakery:["빵집","Bakery"],service:["생활 서비스","Local service"],retail:["소매점","Retail shop"],restaurant:["음식점","Restaurant"],cafe:["카페","Cafe"]};
+  const cat=p=>L(...(categories[p.category]||["상점","Shop"]));
   const txt=(id,s)=>{$(id).textContent=s;};
   const name=p=>L(p.name.ko,p.name.en);
   K.toast=s=>{const e=document.createElement("div");e.className="toast";e.textContent=s;$("toasts").append(e);setTimeout(()=>e.remove(),3500);};
   K.addButton=(id,icon,label,fn)=>{const b=document.createElement("button");b.type="button";b.textContent=icon;b.title=label;b.setAttribute("aria-label",label);b.onclick=fn;$("menu").append(b);return b;};
   function drawPlaces(){
     const q=$("place-search").value.toLocaleLowerCase(),list=$("place-list");list.replaceChildren();
-    for(const p of places){if(![p.name.ko,p.name.en].join(" ").toLocaleLowerCase().includes(q))continue;
+    const P=K.player.pos,records=shopMode?shops:places;
+    const filtered=records.filter(p=>[p.name.ko,p.name.en,shopMode?cat(p):""].join(" ").toLocaleLowerCase().includes(q));
+    if(shopMode)filtered.sort((a,b)=>Math.hypot(a.local[0]-P.x,a.local[1]-P.z)-Math.hypot(b.local[0]-P.x,b.local[1]-P.z));
+    for(const p of filtered.slice(0,80)){
       const b=document.createElement("button"),t=document.createElement("span"),s=document.createElement("small");
-      t.textContent=name(p);s.textContent=p.coordinates?L("목적지 표시","Mark destination"):L("위치 확인 중","Location unverified");b.disabled=!p.coordinates;b.append(t,s);
+      t.textContent=name(p);s.textContent=shopMode?cat(p)+" / "+(p.snapshot?p.snapshot+" "+L("자료","record"):L("OSM 자료","OSM record"))+" / "+L("영업 여부 미확인","Current status unverified"):p.coordinates?L("목적지 표시","Mark destination"):L("위치 확인 중","Location unverified");b.disabled=!p.coordinates;b.append(t,s);
       b.onclick=()=>{destination=p;$("b-clear").hidden=false;$("places").close();K.player.clearInput();};list.append(b);
     }
   }
@@ -30,6 +35,7 @@
     g.fillStyle="#f2f5ed";g.fillRect(0,0,w,h);const xy=p=>[(p[0]-x)*scale+w/2,(p[1]-z)*scale+h/2];
     for(const r of K.D.r){if(r.tu||r.p.length<2)continue;const a=r.p[0];if(Math.abs(a[0]-x)>500||Math.abs(a[1]-z)>500)continue;const tags=r.road_evidence?.tags||{},bridge=tags.bridge&&tags.bridge!=="no",foot=/^(footway|path|pedestrian|steps|cycleway)$/.test(r.t);g.strokeStyle=r.t==="waterway"?"#8ab5cf":bridge?"#8196a4":foot?"#b9ad91":"#c9cbc5";g.lineWidth=/primary|secondary|tertiary/.test(r.t)?3:1;g.beginPath();r.p.forEach((p,i)=>{const [u,v]=xy(p);i?g.lineTo(u,v):g.moveTo(u,v)});g.stroke();}
     g.fillStyle="#9eaaa8";for(const B of K.buildingsNear(x,z,200)){g.beginPath();B.p.forEach((p,i)=>{const [u,v]=xy(p);i?g.lineTo(u,v):g.moveTo(u,v)});g.closePath();g.fill();}
+    g.fillStyle="#93683d";for(const p of shops){const [u,v]=xy(p.local);if(u>2&&u<w-2&&v>2&&v<h-2)g.fillRect(u-1.5,v-1.5,3,3);}
     if(destination){const [u,v]=xy(destination.local);g.fillStyle="#e29c35";g.beginPath();g.arc(Math.max(6,Math.min(w-6,u)),Math.max(6,Math.min(h-6,v)),5,0,Math.PI*2);g.fill();}
     g.save();g.translate(w/2,h/2);g.rotate(-P.yaw+Math.PI);g.fillStyle="#235d70";g.beginPath();g.moveTo(0,-8);g.lineTo(-5,5);g.lineTo(5,5);g.fill();g.restore();
   }
@@ -39,7 +45,10 @@
     txt("quality-note",L("실제 지도 및 고도 / 건물 높이 대부분 추정","Real map and terrain / mostly estimated building heights"));
     txt("b-places",L("장소","Places"));txt("b-clear",L("목적지 해제","Clear target"));$("b-clear").onclick=()=>{destination=null;$("b-clear").hidden=true;};txt("b-lang",I18N.lang==="en"?"한국어":"English");txt("b-hub",L("세계 허브","World hub"));txt("places-title",L("동네 탐험","Explore the neighborhood"));txt("places-close",L("닫기","Close"));txt("b-jump",L("점프","Jump"));
     $("place-search").placeholder=L("장소 검색","Search places");$("b-lang").onclick=()=>{const u=new URL(location.href);u.searchParams.set("lang",I18N.lang==="en"?"ko":"en");location.href=u.href;};
-    $("b-places").onclick=()=>{P.clearInput();drawPlaces();$("places").showModal();};$("places-close").onclick=()=>$("places").close();$("place-search").oninput=drawPlaces;
+    shops=(K.D.cityShops||[]).map(p=>({...p,name:{ko:p.name,en:p.name_en}}));
+    K.cityShopRecords=shops;txt("b-shops",L("상가","Shops"));
+    const openPlaces=mode=>{shopMode=mode;$("place-search").value="";txt("places-title",mode?L("동네 상가 (자료 기준)","Local shops (source records)"):L("동네 탐험","Explore the neighborhood"));P.clearInput();drawPlaces();$("places").showModal();};
+    $("b-places").onclick=()=>openPlaces(false);$("b-shops").onclick=()=>openPlaces(true);$("places-close").onclick=()=>$("places").close();$("place-search").oninput=drawPlaces;
     $("b-punch").hidden=true;const touch=K.mobile||matchMedia("(pointer:coarse)").matches;
     if(touch){$("b-jump").hidden=false;$("b-jump").onclick=()=>P.cityJump();$("stick").setAttribute("aria-label",L("이동 조이스틱","Movement joystick"));$("b-act").textContent=L("정보","Info");}
     $("places").addEventListener("close",()=>P.clearInput());

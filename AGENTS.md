@@ -9,3 +9,5 @@ Read README.md, HANDOFF.md, CONTRIBUTING.md, docs/WORLD-ARCHITECTURE.md, docs/AS
 - Keep public-facing docs and UI bilingual. Update HANDOFF.md with source revisions, exact tests, results and blockers; do not claim untested rendering or deployment. Commit validated changes without force push.
 
 한국어 요약: 기존 대학 프로젝트를 유지하고 검증된 기능과 허가된 에셋을 복제한다. 지역별 데이터와 실제 출처를 보존하고, 테스트되지 않은 기능을 완료로 표시하지 않는다.
+
+- Apply the full upstream reconstruction skill, including references/map-audit.md, references/facade-review.md and references/urban-commerce.md. Inventory every building and public route, import lawful commerce records, and recapture before/after from matching viewpoints. Never present a dated store record as a verified current storefront.

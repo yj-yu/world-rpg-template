@@ -1,0 +1,7 @@
+# 도시 상권 재현 / Urban commerce
+
+The game now has a data pipeline for shops from the original OSM extract and an optional SEMAS public dataset, plus a bounded procedural storefront kit. The default Yongam acquisition attempts a June 2025 Chungbuk CSV mirrored by ginipick/market with pinned SHA-256 33e21f3c82aa34ff002d6b51539cc621c0775d13a66288acebeb21e90120173c. Official source: https://www.data.go.kr/data/15083033/fileData.do. Mirror: https://huggingface.co/datasets/ginipick/market/tree/main. This is a historical snapshot, not confirmation of currently operating stores. Prefer a newer official CSV using WORLD_SHOP_SNAPSHOT and WORLD_SHOP_SNAPSHOT_DATE. Download failures fall back to OSM only and must be reported. No raw full CSV is published.
+
+Shop coordinates are separate from building geometry. The importer links only unique footprints and limits illustrative storefronts to commercial/other categories, excluding explicit upper/basement floors. It does not identify exact shop doors or real storefront bays. Search results and minimap show dated records. Original glass, frames, generic sign panels, awnings and plinths are generated in bounded batches. No external logos, proprietary street-view images or exact facade claims. Follow the original reconstruction skill and urban-commerce.md for actual visual audits. Report observed facade coverage separately.
+
+한국어: 공개 상가업소 자료와 OSM을 공간 범위로 필터링한다. 2025년 6월 자료는 과거 스냅샷이며 현재 영업 여부가 아니다. 원본 CSV는 게임에 배포하지 않는다. 건물 외곽과 연결되는 경우에만 상가 외관 후보를 만들고, 실제 간판이나 출입구가 확인된 것처럼 표시하지 않는다. 네이버 지도/로드뷰는 이용 조건이 허용하는 개별 관찰로만 활용한다.

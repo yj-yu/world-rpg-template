@@ -39,6 +39,10 @@ for(const [name,opts] of [["desktop",{viewport:{width:1280,height:800}}],["mobil
  const unlocated=page.locator("#place-list button:disabled");assert(await unlocated.count()>=1,"Unverified location must remain disabled");
  await page.locator("#place-search").fill(name==="mobile"?"Manggol":"망골");assert(await page.locator("#place-list button:not(:disabled)").count()>0);await page.locator("#place-list button:not(:disabled)").first().click();
  await page.waitForFunction(()=>document.getElementById("hint").textContent.includes("Straight-line")||document.getElementById("hint").textContent.includes("직선거리"));await page.locator("#b-clear").click();assert(await page.locator("#b-clear").isHidden());
+ const shopInfo=await page.evaluate(async()=>{const k=window.__g,report=await (await fetch("shops.json")).json();return {records:k.cityShopRecords.length,report:report.report,fronts:k.cityStorefronts,first:k.cityShopRecords[0]?.name?.ko};});
+ assert(shopInfo.records>0&&shopInfo.records===shopInfo.report.total,"Shop record mismatch");assert(shopInfo.fronts&&shopInfo.fronts.status==="illustrative","Storefront kit missing");
+ await page.locator("#b-shops").click();assert(await page.locator("#place-list button").count()>0);await page.locator("#place-search").fill(shopInfo.first);assert(await page.locator("#place-list button").count()>0);await page.locator("#place-list button").first().click();await page.locator("#b-clear").click();
+ console.log("city shops",JSON.stringify(shopInfo));
  await page.screenshot({path:path.join(out,name+".png")});assert.equal(errors.length,0,errors.join("\n"));console.log(name,JSON.stringify(before),JSON.stringify(after));}catch(e){fs.writeFileSync(path.join(out,name+"-failure.json"),JSON.stringify({error:String(e),errors,touch:await page.evaluate(()=>window.__cityTouchQA||[]).catch(()=>[]),body:await page.locator("body").innerText().catch(()=>"")},null,2));await page.screenshot({path:path.join(out,name+"-failure.png"),timeout:10000}).catch(()=>{});throw e;}finally{await page.close();}
 }
 }finally{if(browser)await browser.close();server.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

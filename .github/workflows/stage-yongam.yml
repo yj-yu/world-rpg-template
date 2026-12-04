@@ -7,6 +7,7 @@ on:
       - '.github/workflows/stage-yongam.yml'
       - 'tools/check_staged_map.py'
       - 'tools/build_city.py'
+      - 'tools/prepare_shop_data.sh'
       - 'tools/smoke_city.cjs'
       - 'city/**'
       - 'examples/yongam-height-evidence.json'
@@ -37,7 +38,7 @@ jobs:
             git -C "$1" checkout --detach FETCH_HEAD
             test "$(git -C "$1" rev-parse HEAD)" = "$3"
           }
-          clone_revision "$RUNNER_TEMP/core" rpg-core f036451861b7f68332f740b1bb9bd9031fddf57a
+          clone_revision "$RUNNER_TEMP/core" rpg-core 97df1869b6c165545002ca39b7f2539107561c66
           clone_revision "$RUNNER_TEMP/yongam" yongam-rpg 1588e8960160b70a442c48a4be0820ffdb000033
           (cd "$RUNNER_TEMP/core" && python -m unittest discover -s tests)
           python tools/verify_assets.py
@@ -62,6 +63,7 @@ jobs:
           python "$RUNNER_TEMP/core/tools/apply_height_evidence.py" "$stage" examples/yongam-height-evidence.json
           python "$RUNNER_TEMP/core/tools/surrounding_dem.py" "$stage"
           python tools/check_staged_map.py "$stage"
+          bash tools/prepare_shop_data.sh "$RUNNER_TEMP/core" "$stage"
       - name: Assemble city engine
         run: |
           python tools/build_city.py "$RUNNER_TEMP/city-stage" "$RUNNER_TEMP/city-preview"

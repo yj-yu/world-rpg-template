@@ -34,6 +34,9 @@ def build(stage,out):
     outer=stage/"data/surrounding-terrain.json"
     if not outer.is_file():raise ValueError("Real surrounding DEM required")
     data["surroundingTerrain"]=json.loads(outer.read_text())
+    shops=json.loads((stage/"data/shops.json").read_text(encoding="utf-8"))
+    if shops["report"]["total"]!=len(shops["shops"]):raise ValueError("Shop report mismatch")
+    data["cityShops"]=shops["shops"]
     data["campus"]=[]
     bounds=data["bounds"];polys=[b["p"] for b in data["b"]]+[a["p"] for a in data["a"] if a["t"] in ("water","basin","reservoir","swimming_pool")]
     boxes=[(min(q[0] for q in p)-1,min(q[1] for q in p)-1,max(q[0] for q in p)+1,max(q[1] for q in p)+1,p) for p in polys if len(p)>=3]
@@ -94,7 +97,7 @@ def build(stage,out):
     clock.write_text(s,encoding="utf-8")
     school={"id":world["id"],"short":[world["name"]["ko"],world["name"]["en"]],"full":[world["name"]["ko"],world["name"]["en"]],"campus":[world["name"]["ko"],world["name"]["en"]],"start":spawn[0],"yaw":spawn[2],"colors":{"main":"#235d70"},"worldType":world["type"]}
     (out/"school.js").write_text("window.SCHOOL="+json.dumps(school,ensure_ascii=False)+";\n",encoding="utf-8")
-    dump(out/"campus.json",data);dump(out/"places.json",places);dump(out/"world.json",world)
+    dump(out/"campus.json",data);dump(out/"places.json",places);dump(out/"world.json",world);dump(out/"shops.json",{"sources":shops["sources"],"report":shops["report"]})
     # Carry data lineage with the preview; it must not depend on transient runner logs.
     (out/"provenance").mkdir()
     for name in ("staging-provenance.json","dem-provenance.json","city-classification.json","road-evidence.json","height-evidence.json","surrounding-dem-provenance.json"):
