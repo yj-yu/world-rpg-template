@@ -1,0 +1,1027 @@
+{
+  "version": 1,
+  "count": 67,
+  "bytes": 1428535,
+  "assets": [
+    {
+      "path": "models/cc0/lib/banner_frame.glb",
+      "bytes": 5772,
+      "sha256": "ea6fa8c3f7f7f819da14303fb17dff08165957d90cac5ae98e7dee514bd430f7",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "banner_frame",
+      "author": "이 저장소",
+      "source_url": "",
+      "category": "outdoor",
+      "triangles": 84,
+      "size_m": [
+        4.36,
+        2.37,
+        0.36
+      ]
+    },
+    {
+      "path": "models/cc0/lib/bed_bunk.glb",
+      "bytes": 28776,
+      "sha256": "b03accf7ae3e28ae7ee8c0ee02b7711cd4e2b51c106673c1cbdd078e1e4dab97",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "bed_bunk",
+      "author": "Kenney (kenney.nl)",
+      "source_url": "https://opengameart.org/content/furniture-kit",
+      "category": "furniture",
+      "triangles": 580,
+      "size_m": [
+        1.176,
+        1.75,
+        2.254
+      ]
+    },
+    {
+      "path": "models/cc0/lib/bed_single.glb",
+      "bytes": 32688,
+      "sha256": "6dcb01567c292a3f8d417f41f40e6bf19c7fd803954444782814e0d1955154cf",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "bed_single",
+      "author": "Kay Lousberg (KayKit)",
+      "source_url": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "category": "furniture",
+      "triangles": 474,
+      "size_m": [
+        1.093,
+        0.683,
+        2.05
+      ]
+    },
+    {
+      "path": "models/cc0/lib/bench_park.glb",
+      "bytes": 4184,
+      "sha256": "d680f0fb739d1c67745f2dd9544c1fd03860aacc6e20b97e14fe647ddd273397",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "bench_park",
+      "author": "Kay Lousberg (KayKit)",
+      "source_url": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "category": "outdoor",
+      "triangles": 44,
+      "size_m": [
+        1.8,
+        0.45,
+        0.675
+      ]
+    },
+    {
+      "path": "models/cc0/lib/bench_wood.glb",
+      "bytes": 11048,
+      "sha256": "70fe2a4332e56f1ece4688c7d02bdf0cbf0610a16ef68ca5f089c6596124e9de",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "bench_wood",
+      "author": "Kenney (kenney.nl)",
+      "source_url": "https://opengameart.org/content/holiday-kit",
+      "category": "outdoor",
+      "triangles": 160,
+      "size_m": [
+        1.6,
+        1.043,
+        0.902
+      ]
+    },
+    {
+      "path": "models/cc0/lib/bicycle.glb",
+      "bytes": 174520,
+      "sha256": "342358bd726f16dee468dcd6db758afcadf89369df9818a614332405cb481ab3",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "bicycle",
+      "author": "Quaternius",
+      "source_url": "https://opengameart.org/content/lowpoly-public-transport",
+      "category": "vehicle",
+      "triangles": 2976,
+      "size_m": [
+        0.441,
+        0.929,
+        1.72
+      ]
+    },
+    {
+      "path": "models/cc0/lib/bicycle_b.glb",
+      "bytes": 78384,
+      "sha256": "25d5f1056b651f8115d0f3666ca2d5326ad4cc43a5893a17406eb5782e1f4e16",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "bicycle_b",
+      "author": "Quaternius",
+      "source_url": "https://opengameart.org/content/lowpoly-public-transport",
+      "category": "vehicle",
+      "triangles": 1308,
+      "size_m": [
+        0.444,
+        0.93,
+        1.72
+      ]
+    },
+    {
+      "path": "models/cc0/lib/bike_rack.glb",
+      "bytes": 27804,
+      "sha256": "72dbe529ac5f1c47a83fe3d854296c4fef739ce89a51be78f670ebb757fe57a2",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "bike_rack",
+      "author": "이 저장소",
+      "source_url": "",
+      "category": "outdoor",
+      "triangles": 492,
+      "size_m": [
+        3.7,
+        0.803,
+        0.688
+      ]
+    },
+    {
+      "path": "models/cc0/lib/bookcase.glb",
+      "bytes": 14232,
+      "sha256": "d76c19747342923b2680046bc510173a6e926f271e327831b1aa85d8fd127983",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "bookcase",
+      "author": "Kenney (kenney.nl)",
+      "source_url": "https://opengameart.org/content/furniture-kit",
+      "category": "furniture",
+      "triangles": 320,
+      "size_m": [
+        0.818,
+        1.8,
+        0.511
+      ]
+    },
+    {
+      "path": "models/cc0/lib/books.glb",
+      "bytes": 14968,
+      "sha256": "16843df6146f8692232dc5dd3ca33413251852e2ba419c3d485377c96ab65795",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "books",
+      "author": "Kay Lousberg (KayKit)",
+      "source_url": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "category": "prop",
+      "triangles": 196,
+      "size_m": [
+        0.32,
+        0.205,
+        0.15
+      ]
+    },
+    {
+      "path": "models/cc0/lib/bush.glb",
+      "bytes": 5960,
+      "sha256": "1a8ce9496fb711fae298cb6737b74392cb19771daf715ac6f6a88a2b504555d2",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "bush",
+      "author": "Kay Lousberg (KayKit)",
+      "source_url": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "category": "plant",
+      "triangles": 72,
+      "size_m": [
+        0.448,
+        0.9,
+        0.471
+      ]
+    },
+    {
+      "path": "models/cc0/lib/cactus.glb",
+      "bytes": 16788,
+      "sha256": "0342d34458ad321691f4b26c0ceedae4a49e3585de37fd26ffeca7f877508c4b",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "cactus",
+      "author": "Kay Lousberg (KayKit)",
+      "source_url": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "category": "plant",
+      "triangles": 252,
+      "size_m": [
+        0.272,
+        0.3,
+        0.272
+      ]
+    },
+    {
+      "path": "models/cc0/lib/cafe_table.glb",
+      "bytes": 11800,
+      "sha256": "e22bebb8fc29dda9c5e37d9ff69dbdcb03ae85c8f324c40c94fc2b1ff3c52cbe",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "cafe_table",
+      "author": "Kay Lousberg (KayKit)",
+      "source_url": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "category": "outdoor",
+      "triangles": 168,
+      "size_m": [
+        0.75,
+        0.75,
+        0.75
+      ]
+    },
+    {
+      "path": "models/cc0/lib/canopy.glb",
+      "bytes": 10492,
+      "sha256": "0044551d398e0587b1cfb8e58c9eac5321c1bde708926feaa9abb3c2d6e66cda",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "canopy",
+      "author": "이 저장소",
+      "source_url": "",
+      "category": "outdoor",
+      "triangles": 168,
+      "size_m": [
+        3.16,
+        2.85,
+        3.16
+      ]
+    },
+    {
+      "path": "models/cc0/lib/cat.glb",
+      "bytes": 50896,
+      "sha256": "a915a42a2df2d858efa7137f746ea69a5a0d06bc4f8e5ac697b9e4001f8e9cc7",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "cat",
+      "author": "Quaternius",
+      "source_url": "https://opengameart.org/content/animated-animales-low-poly",
+      "category": "animal",
+      "triangles": 807,
+      "size_m": [
+        0.156,
+        0.49,
+        0.62
+      ]
+    },
+    {
+      "path": "models/cc0/lib/chair_desk.glb",
+      "bytes": 25140,
+      "sha256": "d231a6095fcd7577896ebd883c52eb7af71907cb7f75517ecaa4ea4b322a9605",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "chair_desk",
+      "author": "Kenney (kenney.nl)",
+      "source_url": "https://opengameart.org/content/furniture-kit",
+      "category": "furniture",
+      "triangles": 588,
+      "size_m": [
+        0.524,
+        0.95,
+        0.491
+      ]
+    },
+    {
+      "path": "models/cc0/lib/chair_wood.glb",
+      "bytes": 19600,
+      "sha256": "199b0e8cd8f8d40245b5ec5abafc0400bd77a9f82bf3bbb13b41bdc7094b09b6",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "chair_wood",
+      "author": "Kay Lousberg (KayKit)",
+      "source_url": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "category": "furniture",
+      "triangles": 308,
+      "size_m": [
+        0.536,
+        0.9,
+        0.604
+      ]
+    },
+    {
+      "path": "models/cc0/lib/coffee_cup.glb",
+      "bytes": 8232,
+      "sha256": "5479d5d8ba3a75bf39a850eabb48c3e7af9f342327a3736d5bd9d38668a616b3",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "coffee_cup",
+      "author": "Kenney (kenney.nl)",
+      "source_url": "https://opengameart.org/content/food-kit",
+      "category": "prop",
+      "triangles": 108,
+      "size_m": [
+        0.216,
+        0.14,
+        0.287
+      ]
+    },
+    {
+      "path": "models/cc0/lib/desk.glb",
+      "bytes": 10788,
+      "sha256": "748bdea13c0501b4de853afbb73efa496ef3368af0391c74f564e8d697cd3f75",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "desk",
+      "author": "Kenney (kenney.nl)",
+      "source_url": "https://opengameart.org/content/furniture-kit",
+      "category": "furniture",
+      "triangles": 198,
+      "size_m": [
+        1.433,
+        0.75,
+        0.765
+      ]
+    },
+    {
+      "path": "models/cc0/lib/dog.glb",
+      "bytes": 38492,
+      "sha256": "ba999b10c2e2eb63d21221ab9341970bfc5f9d0c387d68af1e65f55a8ef1e9b9",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "dog",
+      "author": "Quaternius",
+      "source_url": "https://opengameart.org/content/animated-animales-low-poly",
+      "category": "animal",
+      "triangles": 602,
+      "size_m": [
+        0.232,
+        0.427,
+        0.7
+      ]
+    },
+    {
+      "path": "models/cc0/lib/flower_stand.glb",
+      "bytes": 114776,
+      "sha256": "04fed4fce8d482f2a9c5ab9bd6cff6f7eeb4ae4dc7c149834b35008b9176b466",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "flower_stand",
+      "author": "Kenney (kenney.nl)",
+      "source_url": "https://opengameart.org/content/mini-shop",
+      "category": "plant",
+      "triangles": 1712,
+      "size_m": [
+        1.392,
+        1.1,
+        1.393
+      ]
+    },
+    {
+      "path": "models/cc0/lib/iced_drink.glb",
+      "bytes": 18888,
+      "sha256": "0671b7eae7dc0906931f08cabf4e3f38ee40092404c3b40501bea6ae0afd657e",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "iced_drink",
+      "author": "Kenney (kenney.nl)",
+      "source_url": "https://opengameart.org/content/food-kit",
+      "category": "prop",
+      "triangles": 320,
+      "size_m": [
+        0.092,
+        0.18,
+        0.092
+      ]
+    },
+    {
+      "path": "models/cc0/lib/lamp_desk.glb",
+      "bytes": 21028,
+      "sha256": "261504ec9916fbd0c7b9379ade40bac8eb69b84f24f7f5f781830228eada1286",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "lamp_desk",
+      "author": "Kay Lousberg (KayKit)",
+      "source_url": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "category": "furniture",
+      "triangles": 392,
+      "size_m": [
+        0.44,
+        0.45,
+        0.44
+      ]
+    },
+    {
+      "path": "models/cc0/lib/lamp_floor.glb",
+      "bytes": 18152,
+      "sha256": "0d4a3e652ae452431b30223a9fdbc0f7ffcb85f46bde73f757d9dd85620c9170",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "lamp_floor",
+      "author": "Kay Lousberg (KayKit)",
+      "source_url": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "category": "furniture",
+      "triangles": 320,
+      "size_m": [
+        0.635,
+        1.6,
+        0.635
+      ]
+    },
+    {
+      "path": "models/cc0/lib/laptop.glb",
+      "bytes": 4088,
+      "sha256": "abd23bd78d378eed53f39cbeceab5d8343d503c1ef48b2bd2b2544d976a6641c",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "laptop",
+      "author": "Kenney (kenney.nl)",
+      "source_url": "https://opengameart.org/content/furniture-kit",
+      "category": "prop",
+      "triangles": 68,
+      "size_m": [
+        0.34,
+        0.208,
+        0.309
+      ]
+    },
+    {
+      "path": "models/cc0/lib/lunchbox.glb",
+      "bytes": 16052,
+      "sha256": "df7c463f8fc14688eb908d1af2d35384b819fc59b1cee97c2ca5dbe418a4cbbc",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "lunchbox",
+      "author": "Kenney (kenney.nl)",
+      "source_url": "https://opengameart.org/content/food-kit",
+      "category": "prop",
+      "triangles": 240,
+      "size_m": [
+        0.24,
+        0.157,
+        0.145
+      ]
+    },
+    {
+      "path": "models/cc0/lib/magpie.glb",
+      "bytes": 12196,
+      "sha256": "652ce3646b3d5bd2abebd6ac62e260910753a845a6f35a7af00c626c3729a2dc",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "magpie",
+      "author": "Quaternius",
+      "source_url": "https://opengameart.org/content/5-low-poly-animals",
+      "category": "animal",
+      "triangles": 158,
+      "size_m": [
+        0.338,
+        0.181,
+        0.42
+      ]
+    },
+    {
+      "path": "models/cc0/lib/parasol.glb",
+      "bytes": 9548,
+      "sha256": "bc6acd8d160065c54e62e66c316be1760fe3564d25ed96c3251ed530be5d1f5d",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "parasol",
+      "author": "이 저장소",
+      "source_url": "",
+      "category": "outdoor",
+      "triangles": 148,
+      "size_m": [
+        2.5,
+        2.47,
+        2.5
+      ]
+    },
+    {
+      "path": "models/cc0/lib/pigeon.glb",
+      "bytes": 12188,
+      "sha256": "8a15fa8b460a3137203d42c1f54648fba6617c3e68aeed1719ed2171ed24199b",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "pigeon",
+      "author": "Quaternius",
+      "source_url": "https://opengameart.org/content/5-low-poly-animals",
+      "category": "animal",
+      "triangles": 158,
+      "size_m": [
+        0.257,
+        0.138,
+        0.32
+      ]
+    },
+    {
+      "path": "models/cc0/lib/plant_pot.glb",
+      "bytes": 4832,
+      "sha256": "3073c2a1e24e08e54b2d095355be39439ce7f158a9f62dba8da58316f4ff9945",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "plant_pot",
+      "author": "Kenney (kenney.nl)",
+      "source_url": "https://opengameart.org/content/furniture-kit",
+      "category": "plant",
+      "triangles": 60,
+      "size_m": [
+        0.292,
+        0.9,
+        0.332
+      ]
+    },
+    {
+      "path": "models/cc0/lib/plant_small.glb",
+      "bytes": 6208,
+      "sha256": "235a39e698a7a2060459f42ff8d5f8d66aba4af876d72763a937237be2743fd9",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "plant_small",
+      "author": "Kenney (kenney.nl)",
+      "source_url": "https://opengameart.org/content/furniture-kit",
+      "category": "plant",
+      "triangles": 102,
+      "size_m": [
+        0.216,
+        0.32,
+        0.216
+      ]
+    },
+    {
+      "path": "models/cc0/lib/planter.glb",
+      "bytes": 11740,
+      "sha256": "4dde3e544d1980c791ec7c82ecc7449bdb2e62b272fae82e34121b6db87b050b",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "planter",
+      "author": "Kenney (kenney.nl)",
+      "source_url": "https://opengameart.org/content/city-kit-suburban",
+      "category": "plant",
+      "triangles": 204,
+      "size_m": [
+        1.4,
+        0.62,
+        1.05
+      ]
+    },
+    {
+      "path": "models/cc0/lib/rice_ball.glb",
+      "bytes": 8684,
+      "sha256": "0503b44c8747b17ebab96966e7e6eb8245b889b9a42f1aba5f0603974da3e405",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "rice_ball",
+      "author": "Kenney (kenney.nl)",
+      "source_url": "https://opengameart.org/content/food-kit",
+      "category": "prop",
+      "triangles": 104,
+      "size_m": [
+        0.056,
+        0.09,
+        0.079
+      ]
+    },
+    {
+      "path": "models/cc0/lib/rug.glb",
+      "bytes": 4640,
+      "sha256": "9a19f6f3d09a90866a37cdcaccf7a341741383ed54c7b7ad8fa9d0106466586e",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "rug",
+      "author": "Kay Lousberg (KayKit)",
+      "source_url": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "category": "furniture",
+      "triangles": 68,
+      "size_m": [
+        1.8,
+        0.06,
+        1.2
+      ]
+    },
+    {
+      "path": "models/cc0/lib/stall.glb",
+      "bytes": 28376,
+      "sha256": "c5218bb3ab565d82aed88de2e019532683bf20c299338f3d5e9857925873fd5b",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "stall",
+      "author": "Kenney (kenney.nl)",
+      "source_url": "https://opengameart.org/content/fantasy-town-kit",
+      "category": "outdoor",
+      "triangles": 540,
+      "size_m": [
+        2.6,
+        3.216,
+        2.6
+      ]
+    },
+    {
+      "path": "models/cc0/lib/tent.glb",
+      "bytes": 62744,
+      "sha256": "0a9cbd247427aa1f9f0d6a614fe79fe617958c3975b08a97ab206441bed2909a",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "tent",
+      "author": "Saraskau",
+      "source_url": "https://opengameart.org/content/low-poly-camping-assets",
+      "category": "outdoor",
+      "triangles": 1544,
+      "size_m": [
+        1.788,
+        1.4,
+        1.914
+      ]
+    },
+    {
+      "path": "models/cc0/lib/trash_bin.glb",
+      "bytes": 4668,
+      "sha256": "dd494bc0114dd85cf5ea0475a48ad2157ee78cc06c7fffe25275f648716397ac",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "id": "trash_bin",
+      "author": "Kenney (kenney.nl)",
+      "source_url": "https://opengameart.org/content/furniture-kit",
+      "category": "outdoor",
+      "triangles": 68,
+      "size_m": [
+        0.437,
+        0.9,
+        0.492
+      ]
+    },
+    {
+      "path": "models/cc0/basketball.json",
+      "bytes": 26221,
+      "sha256": "f7f2e8225bedc41fe30a58d1174286d0b2acf898466af741f02d601131e44419",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "credits": "models/cc0/CREDITS.txt"
+    },
+    {
+      "path": "models/cc0/net.png",
+      "bytes": 103246,
+      "sha256": "a73874a7474d634a869c48784e2471065b3e97d20a0b6ecb35efcc3cf9e5fe7e",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "credits": "models/cc0/CREDITS.txt"
+    },
+    {
+      "path": "models/kenney/city/construction-barrier.json",
+      "bytes": 20070,
+      "sha256": "ce17053f05674cdce642421112f6046b535fe20675d63d7c1ffbaedb1b3951e5",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-city-kit-roads.txt",
+      "category": "city"
+    },
+    {
+      "path": "models/kenney/city/construction-cone.json",
+      "bytes": 19898,
+      "sha256": "f1fa3d474a5621d8cd51b427cb8bc9048c522be035d40d44351d8307ecdcbfe0",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-city-kit-roads.txt",
+      "category": "city"
+    },
+    {
+      "path": "models/kenney/city/construction-fence.json",
+      "bytes": 24030,
+      "sha256": "435fc281ca01c12db4458e625dcb072251b6ea39593826d099c84fc2b80d61ad",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-city-kit-roads.txt",
+      "category": "city"
+    },
+    {
+      "path": "models/kenney/city/construction-light.json",
+      "bytes": 24044,
+      "sha256": "5b96f4262f554ae91e0fa03723a51f7dc16c53f943b16a824de2e3577c4805d6",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-city-kit-roads.txt",
+      "category": "city"
+    },
+    {
+      "path": "models/kenney/city/electricity-pole.json",
+      "bytes": 41436,
+      "sha256": "8b54c5372d0aec588e5358803221bdee91f39e6cc09bd71db6e2eddaebc1206f",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-city-kit-roads.txt",
+      "category": "city"
+    },
+    {
+      "path": "models/kenney/city/road-sign-object-warning.json",
+      "bytes": 20381,
+      "sha256": "8fd3434a4c43aea249e5ed1a2804b401488c66aa95cb653858af2c3da9d5ee1a",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-city-kit-roads.txt",
+      "category": "city"
+    },
+    {
+      "path": "models/kenney/city/traffic-light.json",
+      "bytes": 27146,
+      "sha256": "518b18a1c1d7de79bcd20dccceadace70216bba1944ef93841ee2b34f912cd4f",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-city-kit-roads.txt",
+      "category": "city"
+    },
+    {
+      "path": "models/kenney/nature/flower_purpleA.json",
+      "bytes": 5248,
+      "sha256": "c051c8ef9d26c084f6e9f6218a1004503874c7fc5154e421d3545bdb3fb76328",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-nature-kit.txt",
+      "category": "nature"
+    },
+    {
+      "path": "models/kenney/nature/flower_redA.json",
+      "bytes": 5243,
+      "sha256": "1ed1d149bedd0914635439d12391603025816219aac2b6700240d95a9ffcd695",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-nature-kit.txt",
+      "category": "nature"
+    },
+    {
+      "path": "models/kenney/nature/flower_yellowA.json",
+      "bytes": 5261,
+      "sha256": "722b4db954ecb85f985e4c50238277968977ac4b980b0be9d69ec0ad4267a007",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-nature-kit.txt",
+      "category": "nature"
+    },
+    {
+      "path": "models/kenney/nature/grass_large.json",
+      "bytes": 12575,
+      "sha256": "89ed59d0afe8e341977f4e15a2c213941557918cc102d6698aeb9ba20c3c5ff1",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-nature-kit.txt",
+      "category": "nature"
+    },
+    {
+      "path": "models/kenney/nature/log.json",
+      "bytes": 10025,
+      "sha256": "b24c4826b92651bbe1a911b1a5dca8cd5b7bb28d0fb418c01a7d511c676c88bc",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-nature-kit.txt",
+      "category": "nature"
+    },
+    {
+      "path": "models/kenney/nature/plant_bushDetailed.json",
+      "bytes": 6980,
+      "sha256": "21e2491d7d92a1466a53ae0168a17580a0e1da7289ca7a04f653f3fb315c7b0a",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-nature-kit.txt",
+      "category": "nature"
+    },
+    {
+      "path": "models/kenney/nature/plant_bushLarge.json",
+      "bytes": 4486,
+      "sha256": "f4a43ece91253214a8a57f6c784a7afacf7305fd9a2a946a139f806ff4028583",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-nature-kit.txt",
+      "category": "nature"
+    },
+    {
+      "path": "models/kenney/nature/rock_largeA.json",
+      "bytes": 5510,
+      "sha256": "56ba97542a0f0c1ad1c6e7f432614fc10854edac0a9a43c2f0951b5507a15ed9",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-nature-kit.txt",
+      "category": "nature"
+    },
+    {
+      "path": "models/kenney/nature/rock_largeC.json",
+      "bytes": 5143,
+      "sha256": "2def5b8674a47786bf9fc5a75a6cd1d98a3a15f42a0a2a7f286be8ed824c7dfa",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-nature-kit.txt",
+      "category": "nature"
+    },
+    {
+      "path": "models/kenney/nature/rock_smallA.json",
+      "bytes": 2522,
+      "sha256": "c0fb5550f735c9bd35fb546407814c6c420b05b31efdb2f7a2ce7d7c5903951a",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-nature-kit.txt",
+      "category": "nature"
+    },
+    {
+      "path": "models/kenney/nature/rock_smallC.json",
+      "bytes": 2523,
+      "sha256": "93e56466e65543aec8749c6d420e2031b6733c63319285ce094439cd693875df",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-nature-kit.txt",
+      "category": "nature"
+    },
+    {
+      "path": "models/kenney/nature/rock_tallA.json",
+      "bytes": 8542,
+      "sha256": "b96b83582c1535e97e661f0b8b8dcd0c433c51f45b2de8a7eefa9b1e95d8ec3c",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-nature-kit.txt",
+      "category": "nature"
+    },
+    {
+      "path": "models/kenney/nature/sign.json",
+      "bytes": 4200,
+      "sha256": "71b369682687cb70557db8ff83bceeaf0bffd0f772170b7e19b5227dfc77b0da",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-nature-kit.txt",
+      "category": "nature"
+    },
+    {
+      "path": "models/kenney/nature/stump_round.json",
+      "bytes": 4258,
+      "sha256": "9d9192bcbed3b0ca0830acb4e8c147712fa1bd8506b46a17ab417cefcea6f6e9",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-nature-kit.txt",
+      "category": "nature"
+    },
+    {
+      "path": "models/kenney/nature/tree_default.json",
+      "bytes": 6769,
+      "sha256": "9bbce0af0ff0510926884c75b6142f38d7a9b3b87eef0c09cc796ec5c3166706",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-nature-kit.txt",
+      "category": "nature"
+    },
+    {
+      "path": "models/kenney/nature/tree_default_fall.json",
+      "bytes": 11779,
+      "sha256": "48293885b5f32b4e28b0385f8d67e48c7b2f84be97998e6c02c5d684545bde2a",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-nature-kit.txt",
+      "category": "nature"
+    },
+    {
+      "path": "models/kenney/nature/tree_detailed.json",
+      "bytes": 21726,
+      "sha256": "086f6f219f38a172b27256c3b202593ad88f365efa01cac738e0f18b4bcd82cf",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-nature-kit.txt",
+      "category": "nature"
+    },
+    {
+      "path": "models/kenney/nature/tree_detailed_fall.json",
+      "bytes": 21721,
+      "sha256": "43669a46f77624e8ca93720b08ca6a3445eb35b779d324b6642de22adf22dbc2",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-nature-kit.txt",
+      "category": "nature"
+    },
+    {
+      "path": "models/kenney/nature/tree_oak.json",
+      "bytes": 10259,
+      "sha256": "6f6cb4758e1e6ba0ef476530a8c10a99860fd285e696dbdc1e1bbd53d8bf4dea",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-nature-kit.txt",
+      "category": "nature"
+    },
+    {
+      "path": "models/kenney/nature/tree_oak_fall.json",
+      "bytes": 10254,
+      "sha256": "1a4fc8ca37a2a6c4c010ff2e548582404fb3e6f80265381e8340fdcf0bacdb72",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-nature-kit.txt",
+      "category": "nature"
+    },
+    {
+      "path": "models/kenney/nature/tree_pineTallA_detailed.json",
+      "bytes": 7667,
+      "sha256": "f3568948c0fca0b6f72aee140c95b2dfe29c7a4fbd7570fe069bd8d3e13a61ec",
+      "license": "CC0-1.0",
+      "source_repo": "https://github.com/yj-yu/gwanak-rpg",
+      "source_revision": "c05f8fa18b6cc40a4de97478af67764eea96685e",
+      "author": "Kenney",
+      "source_url": "https://kenney.nl/assets",
+      "credits": "models/kenney/License-nature-kit.txt",
+      "category": "nature"
+    }
+  ]
+}

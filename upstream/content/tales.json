@@ -1,0 +1,558 @@
+{
+ "note": "학교 이야기 길과 명물 찾기(campus-tales.js). 공개 자료로 확인한 내용만, 실존 인물 이름 금지. 출처 docs/CONTENT.md 「이야기 길」.",
+ "trails": [
+  {
+   "id": "gamkkot",
+   "icon": "🌸",
+   "n": "감꽃 연못 한 바퀴",
+   "intro": "학교 꽃은 감꽃이다. 캠퍼스 한가운데 연못도, 한반도를 닮은 작은 못도 그 꽃과 땅을 떠올리며 만들었다고 한다. 두 연못과 플라타너스 길을 이어 걸어 보자.",
+   "xp": 70,
+   "steps": [
+    {
+     "at": {
+      "area": "^일청담$",
+      "spot": "pond"
+     },
+     "n": "일청담",
+     "t": "1960년대 초에 만든 연못. 위에서 보면 다섯 장 꽃잎을 펼친 감꽃 모양이고 가운데 분수탑이 선다. 시험 기간이면 이 둘레를 도는 사람이 부쩍 는다.",
+     "en": {
+      "n": "Ilcheongdam",
+      "t": "A pond built in the early 1960s. From above it spreads five petals like a persimmon flower, with a fountain tower in the middle. Come exam season, more people start walking laps around it."
+     }
+    },
+    {
+     "at": {
+      "area": "^지도못$"
+     },
+     "n": "지도못",
+     "t": "이 작은 못은 윤곽이 한반도를 닮아 지도못이라 불린다. 물가를 따라 한 바퀴 돌면 백두에서 한라까지 걸은 셈이라는 농담도 있다.",
+     "en": {
+      "n": "Jidomot",
+      "t": "This little pond's outline looks like the Korean Peninsula, so it's called Jidomot, the Map Pond. Walk one lap and, the joke goes, you've hiked from Baekdu to Halla."
+     }
+    },
+    {
+     "at": {
+      "near": "^제1과학관$"
+     },
+     "n": "백양로",
+     "t": "제1과학관에서 농구장 쪽으로 플라타너스가 줄지어 선 길이 백양로다. 대구의 한여름 볕을 막아 주는 고마운 그늘이고, 가을엔 낙엽 밟는 소리가 좋다.",
+     "en": {
+      "n": "Baekyang-ro",
+      "t": "From the First Science Building toward the basketball courts runs Baekyang-ro, lined with plane trees. Its shade is a blessing in a Daegu summer, and in autumn the leaves crunch nicely."
+     }
+    },
+    {
+     "at": {
+      "near": "^본관$"
+     },
+     "n": "러브로드",
+     "t": "일청담에서 정문으로 이어지는 플라타너스 길은 러브로드라 불린다. 둘이 걸으면 오래간다는 말이 돌지만, 혼자 걸어도 기분은 충분히 좋다.",
+     "en": {
+      "n": "Love Road",
+      "t": "The plane tree road from Ilcheongdam to the main gate is called Love Road. People say couples who walk it last long, but walking it alone feels pretty good too."
+     }
+    }
+   ],
+   "quiz": {
+    "q": "위에서 내려다본 일청담은 무엇을 닮았을까요?",
+    "o": [
+     "감꽃",
+     "무궁화",
+     "학교 문장"
+    ],
+    "a": 0,
+    "en": {
+     "q": "From above, what does Ilcheongdam look like?",
+     "o": [
+      "A persimmon flower",
+      "A rose of Sharon",
+      "The school emblem"
+     ]
+    }
+   },
+   "en": {
+    "n": "Persimmon Flower Pond Loop",
+    "intro": "The school flower is the persimmon blossom. The central pond and a little pond shaped like the Korean Peninsula were made with that flower and the land in mind. Walk both ponds and the plane tree road."
+   }
+  },
+  {
+   "id": "oldknu",
+   "icon": "🏛️",
+   "n": "1952년 첫 입학식을 찾아서",
+   "intro": "사범, 의과, 농과 대학이 모여 1951년 종합대학이 되었고, 이듬해 5월 첫 입학식을 열었다. 개교기념일도 그 입학식을 기준으로 삼는다. 학교의 오래된 기억이 남은 곳을 찾아가 보자.",
+   "xp": 80,
+   "steps": [
+    {
+     "at": {
+      "near": "^본관$"
+     },
+     "n": "본관",
+     "t": "학교 살림의 중심. 개강 때면 서류를 든 사람들로 붐빈다. 오래된 학교의 기록도 결국 이런 서류에서 시작했다.",
+     "en": {
+      "n": "Main Building",
+      "t": "The heart of school business, crowded with people carrying forms at the start of term. The oldest school records started as papers like these."
+     }
+    },
+    {
+     "at": {
+      "near": "박물관"
+     },
+     "n": "대학 박물관",
+     "t": "1959년 5월에 문을 연 대학 박물관에는 국가 보물로 지정된 유물이 여럿 있다. 학교보다 훨씬 오래된 시간이 이 건물 안에 쌓여 있다.",
+     "en": {
+      "n": "University Museum",
+      "t": "Opened in May 1959, the museum holds several artifacts designated national treasures. Time far older than the school is stacked inside."
+     }
+    },
+    {
+     "at": {
+      "near": "^농대1호관$|농대 ?1호관"
+     },
+     "n": "농과대학",
+     "t": "농과대학은 학교의 뿌리 가운데 하나다. 사과센터와 농장 정원이 지금도 캠퍼스 한쪽을 초록으로 채운다.",
+     "en": {
+      "n": "College of Agriculture",
+      "t": "Agriculture is one of the school's roots. The apple center and farm gardens still keep a corner of campus green."
+     }
+    },
+    {
+     "at": {
+      "near": "중앙도서관"
+     },
+     "n": "중앙도서관",
+     "t": "1982년에 지은 중앙도서관은 장서가 320만 권을 넘는다. 한때 국내 대학 도서관 가운데 두 번째로 많았다고 한다.",
+     "en": {
+      "n": "Central Library",
+      "t": "Built in 1982, it holds over 3.2 million volumes, once the second largest collection among Korean university libraries."
+     }
+    },
+    {
+     "at": {
+      "near": "^대강당$|경북대학교 대강당"
+     },
+     "n": "대강당",
+     "t": "입학식과 학위수여식이 열리는 곳. 첫 입학식의 신입생들도, 오늘의 졸업생들도 이 앞에서 사진을 찍었다.",
+     "en": {
+      "n": "Main Auditorium",
+      "t": "Entrance and graduation ceremonies happen here. First year students then and graduates today all took photos in front of it."
+     }
+    }
+   ],
+   "quiz": {
+    "q": "경북대 개교기념일은 무엇을 기준으로 삼았을까요?",
+    "o": [
+     "첫 입학식",
+     "첫 졸업식",
+     "본관 준공"
+    ],
+    "a": 0,
+    "en": {
+     "q": "What is KNU's Founding Day based on?",
+     "o": [
+      "The first entrance ceremony",
+      "The first graduation",
+      "The Main Building's completion"
+     ]
+    }
+   },
+   "en": {
+    "n": "Finding the 1952 Entrance Ceremony",
+    "intro": "Teachers, medical and agricultural colleges merged into a university in 1951, and the first entrance ceremony came the next May. Founding Day is still counted from it. Visit the places that keep the school's old memories."
+   }
+  },
+  {
+   "id": "geumnan",
+   "icon": "🍃",
+   "n": "도심 속 쉼표",
+   "intro": "대구 한복판 캠퍼스인데도 숨 돌릴 곳이 많다. 정자 마루, 정원, 잔디밭을 이어 쉬어 가는 길.",
+   "xp": 60,
+   "steps": [
+    {
+     "at": {
+      "near": "^금란정$"
+     },
+     "n": "금란정",
+     "t": "중앙도서관 곁에 2011년 세운 전통 정자. 캠퍼스 안에 정자를 둔 대학은 드물다. 마루에 앉으면 도심 소음이 한 겹 멀어진다.",
+     "en": {
+      "n": "Geumnanjeong",
+      "t": "A traditional pavilion built beside the Central Library in 2011. Few universities have one on campus. Sit on the floor and the city noise moves one layer away."
+     }
+    },
+    {
+     "at": {
+      "area": "KNU 센트럴파크",
+      "spot": "park"
+     },
+     "n": "KNU 센트럴파크",
+     "t": "넓은 잔디와 산책로가 있는 공원. 동네 주민도 아이들과 산책 오는, 학교와 동네가 같이 쓰는 마당이다.",
+     "en": {
+      "n": "KNU Central Park",
+      "t": "A park of wide lawns and walking paths. Neighbors bring their kids here too. It's a yard the school and the town share."
+     }
+    },
+    {
+     "at": {
+      "area": "^꽃시계$|월파원|장미원"
+     },
+     "n": "꽃 정원",
+     "t": "계절마다 꽃이 바뀌는 정원. 봄꽃 필 무렵이면 사진 찍으러 오는 사람으로 붐빈다.",
+     "en": {
+      "n": "Flower Gardens",
+      "t": "Gardens that change with the seasons. When spring flowers bloom, photo takers crowd in."
+     }
+    },
+    {
+     "at": {
+      "area": "대운동장",
+      "spot": "field"
+     },
+     "n": "대운동장",
+     "t": "오월 대동제 무대가 서는 곳. 평소엔 저녁 달리기를 하는 사람들 발소리가 트랙을 채운다.",
+     "en": {
+      "n": "Main Field",
+      "t": "The May Daedongje stage goes up here. On ordinary evenings, the footsteps of runners fill the track."
+     }
+    }
+   ],
+   "en": {
+    "n": "A Pause in the City",
+    "intro": "Even in the middle of Daegu, campus has plenty of places to breathe. A trail of pavilion floors, gardens and lawns."
+   }
+  }
+ ],
+ "finds": [
+  {
+   "id": "petal",
+   "icon": "🌼",
+   "n": "감꽃 꽃잎",
+   "d": "학교 꽃 감꽃의 꽃잎. 일청담이 이 꽃을 닮았다.",
+   "h": "꽃잎 다섯 장 모양으로 판 연못 둘레",
+   "at": {
+    "area": "^일청담$"
+   },
+   "en": {
+    "n": "Persimmon petal",
+    "d": "A petal of the school flower. Ilcheongdam is shaped like it.",
+    "h": "Around a pond dug in the shape of a five-petal flower"
+   }
+  },
+  {
+   "id": "map",
+   "icon": "🗺️",
+   "n": "작은 한반도 지도",
+   "d": "지도못 물가에서 주운 손바닥만 한 지도.",
+   "h": "나라 생김새를 닮은 작은 물가",
+   "at": {
+    "area": "^지도못$"
+   },
+   "en": {
+    "n": "Tiny peninsula map",
+    "d": "A palm sized map found by Jidomot.",
+    "h": "By a little pond shaped like a whole country"
+   }
+  },
+  {
+   "id": "leaf",
+   "icon": "🍁",
+   "n": "플라타너스 잎",
+   "d": "백양로 그늘을 만든 큰 잎. 책갈피로 딱이다.",
+   "h": "넓은 잎 그늘이 길게 이어지는 길",
+   "at": {
+    "near": "^제1과학관$"
+   },
+   "en": {
+    "n": "Plane tree leaf",
+    "d": "A big leaf from the Baekyang-ro shade. Perfect as a bookmark.",
+    "h": "Along a road lined with broad-leaf shade"
+   }
+  },
+  {
+   "id": "ticket",
+   "icon": "🎟️",
+   "n": "1952 입학식 기념표",
+   "d": "첫 입학식을 기억하자며 누가 만든 기념표.",
+   "h": "학위복과 꽃다발이 모이는 큰 건물 앞",
+   "at": {
+    "near": "^대강당$|경북대학교 대강당"
+   },
+   "en": {
+    "n": "1952 entrance ceremony ticket",
+    "d": "A keepsake someone made to remember the first entrance ceremony.",
+    "h": "Outside the big hall where gowns and bouquets gather"
+   }
+  },
+  {
+   "id": "bap",
+   "icon": "🍚",
+   "n": "밥센터 식권",
+   "d": "정보센터, 다들 밥센터라 부르는 곳의 식권.",
+   "h": "다들 밥 이름으로 바꿔 부르는 정보의 집",
+   "at": {
+    "near": "^정보센터$"
+   },
+   "en": {
+    "n": "Bap Center meal ticket",
+    "d": "A meal ticket for the Information Center, which everyone calls Bap Center.",
+    "h": "The information building everyone renamed after food"
+   }
+  },
+  {
+   "id": "horn",
+   "icon": "🐂",
+   "n": "호반우 뿔 배지",
+   "d": "학교 상징 소 호반우를 본뜬 배지.",
+   "h": "저녁마다 달리는 발소리가 도는 트랙",
+   "at": {
+    "area": "대운동장"
+   },
+   "en": {
+    "n": "Hobanu horn badge",
+    "d": "A badge modeled on Hobanu, the school's ox mascot.",
+    "h": "The track where evening runners' footsteps go round"
+   }
+  },
+  {
+   "id": "pavilion",
+   "icon": "🏯",
+   "n": "금란정 풍경 엽서",
+   "d": "정자 마루에서 그린 손 그림 엽서.",
+   "h": "도서관 곁 기와지붕 아래 마루",
+   "at": {
+    "near": "^금란정$"
+   },
+   "en": {
+    "n": "Geumnanjeong postcard",
+    "d": "A hand drawn postcard sketched on the pavilion floor.",
+    "h": "A wooden floor under a tiled roof beside the library"
+   }
+  },
+  {
+   "id": "apple",
+   "icon": "🍎",
+   "n": "사과센터 사과",
+   "d": "대구 하면 사과. 농대 사과센터 정원에서 떨어진 한 알.",
+   "h": "대구 대표 과일을 키우는 정원 근처",
+   "at": {
+    "near": "^사과센터$"
+   },
+   "en": {
+    "n": "Apple from the Apple Center",
+    "d": "Daegu means apples. One fell in the agricultural college's apple center garden.",
+    "h": "Near the garden growing Daegu's signature fruit"
+   }
+  },
+  {
+   "id": "bookmark",
+   "icon": "🔖",
+   "n": "320만 번째 책갈피",
+   "d": "장서 320만 권 도서관에서 떨어진 책갈피.",
+   "h": "책 수백만 권이 잠든 큰 건물 근처",
+   "at": {
+    "near": "중앙도서관"
+   },
+   "en": {
+    "n": "Bookmark no. 3,200,000",
+    "d": "A bookmark dropped in the 3.2 million volume library.",
+    "h": "Near the building where millions of books sleep"
+   }
+  },
+  {
+   "id": "it",
+   "icon": "💡",
+   "n": "IT관 새벽 불빛",
+   "d": "새벽에도 꺼지지 않는 IT관 형광등에서 나온 작은 불빛.",
+   "h": "새벽에도 형광등이 켜진 번호 붙은 건물",
+   "at": {
+    "near": "^IT 1호관$|IT대학 1호관"
+   },
+   "en": {
+    "n": "IT building dawn glow",
+    "d": "A tiny glow from IT building lights that never go out, even at dawn.",
+    "h": "A numbered building with lights on before dawn"
+   }
+  }
+ ],
+ "folks": [
+  {
+   "id": "pondsenior",
+   "icon": "🌸",
+   "n": "일청담 산책 선배",
+   "role": "시험 기간마다 연못을 열 바퀴 도는 4학년",
+   "at": {
+    "area": "^일청담$"
+   },
+   "trail": "gamkkot",
+   "find": "petal",
+   "lines": [
+    "또 시험 기간이구나. 나는 공부가 안 되면 일청담을 한 바퀴씩 돌아.",
+    "위에서 보면 이 연못이 감꽃 모양이래. 학교 꽃이 감꽃이거든.",
+    "열 바퀴쯤 돌면 외운 게 머리에 붙는 기분이야. 기분만 그런 거일 수도 있지만.",
+    "지도못도 가 봐. 한반도 모양이라 한 바퀴 돌면 국토 순례 한 셈이야."
+   ],
+   "after": [
+    "다 돌았구나. 지도못에서 한반도 한 바퀴, 러브로드 따라 정문까지. 오늘 꽤 멀리 다녀온 거야.",
+    "봄 축제 때 일청담 둘레에 불 켜지면 한 번 더 와. 낮이랑은 딴 연못이야."
+   ],
+   "en": {
+    "n": "Pond-walking senior",
+    "role": "A senior who laps the pond ten times every exam season",
+    "lines": [
+     "Exam season again. When studying stalls, I walk a lap around Ilcheongdam.",
+     "From above, this pond looks like a persimmon flower. That's the school flower.",
+     "After about ten laps, what I memorized feels like it sticks. Maybe it only feels that way.",
+     "Go see Jidomot too. It's shaped like the peninsula, so one lap counts as a national pilgrimage."
+    ],
+    "after": [
+     "You did the whole loop. Around the peninsula at Jidomot, then down Love Road to the gate. That's a real trip.",
+     "Come back when the lights go up around Ilcheongdam for the spring festival. It's a different pond at night."
+    ]
+   }
+  },
+  {
+   "id": "museumguide",
+   "icon": "🏺",
+   "n": "박물관 해설 봉사 학생",
+   "role": "주말마다 박물관 해설을 돕는 사학과 학생",
+   "at": {
+    "near": "박물관"
+   },
+   "trail": "oldknu",
+   "find": "ticket",
+   "lines": [
+    "어서 와요. 이 박물관은 1959년 5월에 문을 열었어요.",
+    "국가 보물로 지정된 유물도 여럿 있어요. 학교보다 오래된 시간이 여기 다 모여 있죠.",
+    "개교기념일이 1952년 첫 입학식 날을 기준으로 한다는 거, 아는 사람 별로 없더라고요.",
+    "옛날 이야기 좋아하면 본관부터 대강당까지 한번 걸어 봐요."
+   ],
+   "after": [
+    "대강당까지 다 보셨으면 학교가 어떻게 시작됐는지 절반은 아신 거예요.",
+    "저는 5월이면 괜히 박물관 앞을 한 번 더 지나가요. 첫 입학식이 있던 달이라서요."
+   ],
+   "en": {
+    "n": "Museum volunteer guide",
+    "role": "A history student who helps with museum tours on weekends",
+    "lines": [
+     "Welcome. This museum opened in May 1959.",
+     "It holds several designated national treasures. Time older than the school is gathered here.",
+     "Few people know Founding Day is counted from the first entrance ceremony in 1952.",
+     "If you like old stories, walk from the Main Building to the Auditorium."
+    ],
+    "after": [
+     "If you made it to the Auditorium, you know half of how this school began.",
+     "Every May I find excuses to walk past the museum. That's the month of the first entrance ceremony."
+    ]
+   }
+  },
+  {
+   "id": "bapcenter",
+   "icon": "🍚",
+   "n": "밥센터 단골",
+   "role": "하루 두 끼를 정보센터 식당에서 해결하는 새내기",
+   "at": {
+    "near": "^정보센터$"
+   },
+   "find": "bap",
+   "lines": [
+    "밥센터 가자고 하면 다 알아들어요. 정식 이름은 정보센터인데 아무도 그렇게 안 불러요.",
+    "정보를 먹으러 오는 곳인지 밥을 먹으러 오는 곳인지, 저는 둘 다예요.",
+    "시험 기간엔 줄이 길어요. 그래도 따뜻한 국 한 그릇이면 다시 힘이 나요."
+   ],
+   "en": {
+    "n": "Bap Center regular",
+    "role": "A freshman who eats two meals a day at the Information Center",
+    "lines": [
+     "Say 'Bap Center' and everyone knows. The official name is the Information Center, but nobody calls it that.",
+     "Do I come here for information or for rice? Both, honestly.",
+     "The line gets long during exams. Still, one bowl of warm soup gets me going again."
+    ]
+   }
+  },
+  {
+   "id": "pavilion",
+   "icon": "🏯",
+   "n": "금란정 스케치 동아리",
+   "role": "정자 마루에서 캠퍼스를 그리는 동아리 회원",
+   "at": {
+    "near": "^금란정$"
+   },
+   "trail": "geumnan",
+   "find": "pavilion",
+   "lines": [
+    "금란정은 2011년에 세운 정자예요. 캠퍼스 안에 이런 정자가 있는 학교는 드물대요.",
+    "여기 앉아서 그리면 도시 한가운데라는 걸 잊어요.",
+    "엽서 한 장 그리다 떨어뜨렸는데, 혹시 보면 주워 가요. 선물이에요."
+   ],
+   "after": [
+    "대운동장까지 갔다 왔네요. 정자에서 트랙까지, 조용한 데서 시끄러운 데로 걸은 셈이죠.",
+    "다음엔 스케치북 들고 와요. 금란정 처마는 비 오는 날 그리면 선이 더 진해져요."
+   ],
+   "en": {
+    "n": "Geumnanjeong sketch club member",
+    "role": "A club member who sketches campus from the pavilion floor",
+    "lines": [
+     "Geumnanjeong was built in 2011. Few campuses have a pavilion like this.",
+     "Sketching here, you forget you're in the middle of a city.",
+     "I dropped a postcard I drew. If you find it, keep it. It's a gift."
+    ],
+    "after": [
+     "You went all the way to the Grand Field. From a quiet pavilion to the loudest track on campus.",
+     "Next time bring a sketchbook. The eaves of Geumnanjeong draw darker lines on a rainy day."
+    ]
+   }
+  },
+  {
+   "id": "runner",
+   "icon": "🏃",
+   "n": "대운동장 저녁 러너",
+   "role": "해 질 녘마다 트랙을 도는 대학원생",
+   "at": {
+    "area": "대운동장"
+   },
+   "find": "horn",
+   "lines": [
+    "오월엔 여기 대동제 무대가 서요. 평소엔 저녁 달리기 하는 사람들 차지고요.",
+    "대구 여름엔 해 지고 나서야 뛸 수 있어요. 낮엔 정말 뜨겁거든요.",
+    "트랙 어딘가에 호반우 배지가 떨어져 있대요. 뛰다가 반짝이면 그거예요."
+   ],
+   "en": {
+    "n": "Evening runner",
+    "role": "A grad student who runs the track at sunset",
+    "lines": [
+     "In May the Daedongje stage goes up here. Other days it belongs to evening runners.",
+     "In a Daegu summer you can only run after sunset. Daytime is brutal.",
+     "Someone dropped a Hobanu badge on the track. If something sparkles while you run, that's it."
+    ]
+   }
+  }
+ ],
+ "clubs": [
+  {
+   "n": "그룹사운드 일렉스",
+   "d": "합주실 문을 열면 드럼 소리가 복도까지 번진다. 공연 날 무대 위 앰프가 뜨겁다.",
+   "en": {
+    "n": "Group Sound ELEX",
+    "d": "Open the practice room door and the drums spill into the hallway. On show day the amps on stage run hot."
+   }
+  },
+  null,
+  {
+   "n": "사진 동아리 사우회",
+   "d": "1969년에 생겼고 2019년에 50주년 사진전을 열었다. 필름 냄새 나는 선배들 사진이 아직 벽에 걸려 있다.",
+   "en": {
+    "n": "Photo club Sawoohoe",
+    "d": "Founded in 1969, it held a 50th anniversary exhibition in 2019. Old prints from past members still hang on the wall."
+   }
+  },
+  null,
+  {
+   "n": "IT대학 코딩 동아리 해달",
+   "d": "코딩이 처음인 사람도 따라올 수 있게 문턱을 낮춘다는 동아리. 모니터 앞에서 같이 버그를 잡는다.",
+   "en": {
+    "n": "IT college coding club Haedal",
+    "d": "A club that lowers the bar for coding beginners. Members hunt bugs together in front of the monitor."
+   }
+  },
+  null
+ ]
+}

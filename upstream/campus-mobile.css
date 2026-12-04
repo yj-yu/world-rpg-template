@@ -1,0 +1,209 @@
+/* campus-mobile.css: 손가락 기기 화면 배치(campus-mobile.js가 body에 mb-touch, mb-land, mb-port를 단다). 데스크톱은 그대로. */
+
+/* 길게 눌러도 글 선택, 확대 메뉴가 뜨지 않게. 단추는 두 번 눌러 확대 대신 바로 눌림 */
+body.mb-touch #hud button,body.mb-touch #mb-sheet button{-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body.mb-touch{overscroll-behavior:none}
+
+/* 아래 행동 줄: 다섯 칸만, 가운데 */
+body.mb-touch #hud #hx-bar{overflow:visible;gap:2px;max-width:calc(100vw - 12px)}
+body.mb-touch #hud #hx-bar>button{min-width:58px;min-height:48px}
+body.mb-touch #hud #hx-bar #hx-more{display:none}
+body.mb-touch #hud #hx-bar .pn-grip{display:none}
+#hx-mbmore .i{font-weight:800;letter-spacing:1px}
+
+/* ⋯ 판 */
+#mb-sheet{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100vw - 16px));max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain;
+  padding:8px;border-radius:16px;background:#17222cf2;border:1px solid var(--line,#ffffff30);box-shadow:0 10px 30px #000a;pointer-events:auto;color:var(--ink,#f3ecd9)}
+#mb-sheet[hidden]{display:none}
+#mb-sheet .mb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+#mb-sheet .mb-extra{margin-top:6px;padding-top:6px;border-top:1px solid #ffffff1f}
+#mb-sheet .mb-extra:empty{display:none}
+#mb-sheet button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;padding:4px 2px;border-radius:12px;background:#ffffff0d;border:1px solid transparent;color:inherit;font:inherit;font-size:11.5px;line-height:1.15;text-align:center;position:relative;cursor:pointer}
+#mb-sheet button:active{background:#ffffff26}
+#mb-sheet button .i{font-size:22px;line-height:1.1}
+#mb-sheet button kbd{display:none}
+#mb-sheet button.dot::after{content:"";position:absolute;top:6px;right:10px;width:8px;height:8px;border-radius:50%;background:#e9776b}
+#mb-sheet .hx-bdg{position:absolute;top:3px;right:6px;min-width:16px;height:16px;line-height:16px;border-radius:999px;padding:0 4px;font-size:10px;font-weight:700;background:#e9776b;color:#1b2733}
+
+/* 카드: 긴 안내에서도 아래 단추가 늘 보이게 */
+body.mb-touch #card>.row:last-of-type{position:sticky;bottom:-16px;margin:10px -18px -16px;padding:10px 18px calc(12px + env(safe-area-inset-bottom,0px));background:inherit;border-radius:0 0 16px 16px;box-shadow:0 -6px 12px -8px #0003}
+body.mb-touch #card button{min-height:40px}
+
+/* 세로 화면: 알림은 위 판들 아래로 내려 상태판과 지도를 덮지 않게 */
+body.mb-port #hud #toasts{top:calc(var(--gk-map-bottom,270px) + 48px);max-width:calc(100vw - 32px);width:max-content}
+body.mb-port #hud #toasts .toast{font-size:13px;max-width:calc(100vw - 32px)}
+body.mb-port #attr{left:6px;right:auto;bottom:calc(68px + env(safe-area-inset-bottom,0px));opacity:.75}
+
+/* 가로 화면(낮은 높이): 아래 줄은 아이콘만, 막대와 단추는 아래 모서리에, 오른쪽 지도 판은 짧게 */
+body.mb-land #hud #hx-bar{bottom:calc(6px + env(safe-area-inset-bottom,0px));padding:3px;border-radius:14px}
+body.mb-land #hud #hx-bar>button{min-width:46px;min-height:40px;padding:2px 6px}
+body.mb-land #hud #hx-bar>button>span:not(.i){display:none}
+body.mb-land #hud #hx-bar .i{font-size:20px}
+body.mb-land #hud #stick{left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:110px;height:110px}
+body.mb-land #hud #stick i{left:35px;top:35px}
+body.mb-land #hud #b-act{right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+body.mb-land #hud #b-punch{right:calc(82px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+body.mb-land #hud #fleet-controls{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+body.mb-land #hud #gk-mini-panel:not(.pn-moved){width:96px}
+body.mb-land #hud #gk-mini-panel #mini{max-height:64px}
+body.mb-land #hud #gk-mini-panel .gk-mini-head button:not(.pn-minb){display:none}
+body.mb-land #hud #gk-mini-panel #gk-time .gk-time-controls{display:none}
+body.mb-land #hud #gk-mini-panel #gk-time .gk-date{display:none}
+body.mb-land #hud #qn-tracker:not(.pn-moved):not(.pn-min){max-height:calc(100dvh - var(--gk-map-bottom,200px) - 90px)}
+body.mb-land #hud #overview #stat:not(.pn-moved):not(.pn-min){max-height:calc(100dvh - 150px)}
+body.mb-land #hud #toasts{top:8px;max-width:calc(100vw - 300px)}
+body.mb-land #hud #toasts .toast{font-size:12.5px;padding:5px 10px}
+body.mb-land #hud #hint{bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+body.mb-land #hud #card{bottom:8px;max-height:calc(100dvh - 16px)}
+body.mb-land #mb-sheet{bottom:calc(56px + env(safe-area-inset-bottom,0px));width:min(520px,calc(100vw - 260px));max-height:calc(100dvh - 70px)}
+body.mb-land #mb-sheet .mb-grid{grid-template-columns:repeat(6,1fr)}
+body.mb-land #mb-sheet button{min-height:54px}
+body.mb-land #attr{right:auto;left:calc(136px + env(safe-area-inset-left,0px));bottom:2px;opacity:.7}
+
+/* 떠다니는 막대 자리: 왼쪽 아래(다른 판은 이 위에 있어 먼저 눌린다) */
+#mb-stickzone{display:none}
+body.mb-touch #hud #mb-stickzone{display:block;position:absolute;z-index:0;left:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));width:46vw;height:42vh;pointer-events:auto;touch-action:none}
+body.mb-land #hud #mb-stickzone{bottom:0;width:34vw;height:58vh}
+body.mb-touch #hud #stick.mb-float{transition:none}
+body.mb-touch #hud #stick{transition:left .15s,top .15s}
+body.mb-land #hud #overview{left:max(12px,env(safe-area-inset-left,0px))}
+
+/* 처음 휴대폰 안내(그림 말풍선). 화면 조작은 그대로 되게 말풍선 말고는 누름이 통과한다 */
+#mb-coach{position:fixed;inset:0;z-index:25;pointer-events:none;background:radial-gradient(ellipse at center,#0000 40%,#0006 100%)}
+#mb-coach .mb-tip,#mb-coach .mb-look{position:absolute;max-width:min(240px,60vw);padding:7px 11px;border-radius:12px;background:#fff8e1;color:#1b2733;font-size:13px;font-weight:650;line-height:1.35;box-shadow:0 4px 16px #0005;animation:mbPop .35s both}
+#mb-coach .mb-tip.mb-up::after{content:"";position:absolute;left:var(--tail,22px);bottom:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#fff8e1}
+#mb-coach .mb-tip.mb-left::after{content:"";position:absolute;right:-7px;top:12px;border:7px solid transparent;border-right:0;border-left-color:#fff8e1}
+#mb-coach .mb-look{right:12px;top:40%;text-align:center}
+#mb-coach .mb-ok{position:absolute;left:50%;top:50%;transform:translateX(-50%);display:flex;gap:8px;pointer-events:auto}
+#mb-coach .mb-ok button{white-space:nowrap;min-height:42px;padding:0 16px;border:0;border-radius:12px;background:var(--c1,#1d3557);color:#fff;font:inherit;font-weight:750;box-shadow:0 4px 14px #0005}
+#mb-coach .mb-ok button.ghost{background:#ffffffe8;color:#1b2733}
+body.mb-land #mb-coach .mb-ok{top:20%}
+body.mb-land #mb-coach .mb-look{top:30%}
+@keyframes mbPop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#mb-coach .mb-tip,#mb-coach .mb-look{animation:none}}
+body.mb-port #mb-coach .mb-look{top:58%}
+
+/* 손가락 기기: 위쪽 판을 작게. 시계 조절과 날짜는 시계를 누르면 펼친다(.mb-open), '지도 크게'는 미니맵을 누르면 되니 숨긴다 */
+body.mb-touch #hud #gk-mini-panel .gk-mini-head button:not(.pn-minb):not(.pn-xb){display:none}
+body.mb-touch #hud #gk-mini-panel #gk-time:not(.mb-open) .gk-time-controls,body.mb-touch #hud #gk-mini-panel #gk-time:not(.mb-open) .gk-date{display:none}
+body.mb-touch #hud #gk-mini-panel #gk-time{cursor:pointer}
+body.mb-touch #hud #gk-mini-panel #gk-time .gk-clock{font-size:15px}
+body.mb-port #hud #stat:not(.pn-min),body.mb-land #hud #stat:not(.pn-min){min-width:0;width:150px;padding:6px 9px;font-size:12px}
+body.mb-port #hud #stat .gk-status-head,body.mb-land #hud #stat .gk-status-head{font-size:13px;margin-bottom:2px}
+body.mb-port #hud #lvl,body.mb-land #hud #lvl{font-size:13.5px}
+body.mb-port #hud #title,body.mb-land #hud #title{font-size:11px;margin-top:1px}
+body.mb-port #hud #stat .vitals,body.mb-land #hud #stat .vitals{font-size:11px}
+body.mb-port #hud #overview{gap:4px}
+body.mb-port #hud #overview>:not(#stat){font-size:12px;max-width:min(210px,calc(100vw - 150px))}
+body.mb-land #hud #overview>:not(#stat){font-size:12px;max-width:200px}
+body.mb-port #hud #shuttle-shift,body.mb-land #hud #shuttle-shift{padding:5px 8px}
+
+/* 큰 지도의 확대 단추(손가락 기기만) */
+#kaist-map .mb-mapzoom{display:none}
+body.mb-touch #kaist-map .mb-mapzoom{display:flex;flex-direction:column;gap:6px;position:absolute;right:26px;bottom:56px;z-index:2}
+body.mb-touch #kaist-map .mb-mapzoom button{width:44px;height:44px;border-radius:12px;border:1px solid #ffffff40;background:#17222ce6;color:#fff;font-size:22px;font-weight:700;line-height:1;touch-action:manipulation}
+
+/* 채팅 창: 글자판 위로 올리고(--mb-kb), 가로 화면에서는 위아래를 꽉 채워 탭이 화면 밖으로 나가지 않게 */
+body.mb-touch #hud #campus-chat{bottom:calc(96px + env(safe-area-inset-bottom,0px) + var(--mb-kb,0px));max-height:calc(100dvh - 16px - var(--mb-kb,0px))}
+body.mb-touch #campus-chat .cc-list{flex:1 1 auto;min-height:48px}
+body.mb-land #hud #campus-chat{top:8px;bottom:calc(56px + env(safe-area-inset-bottom,0px) + var(--mb-kb,0px));left:max(12px,env(safe-area-inset-left,0px));max-height:none}
+body.mb-land #campus-chat .cc-list{height:auto}
+/* iOS는 16px보다 작은 입력칸을 누르면 화면을 확대한다 */
+body.mb-touch input:not([type=checkbox]):not([type=radio]):not([type=range]),body.mb-touch textarea,body.mb-touch select{font-size:16px}
+/* 가로 화면 휴대폰은 너비가 761px을 넘어 데스크톱 카드 높이(100vh - 118px)를 받는다. 높이를 거의 다 쓰게 */
+html body.mb-land #card{max-height:calc(100dvh - 16px)!important}
+/* 가로 화면 큰 지도: 높이를 다 쓰고 지도 칸을 키운다 */
+body.mb-land #kaist-map{height:calc(100dvh - 16px);max-height:none;padding:8px 10px}
+body.mb-land #kaist-map canvas{height:calc(100% - 72px)}
+body.mb-land #kaist-map .mb-mapzoom{bottom:40px}
+/* 가로 화면: 놀거리 목록처럼 칸이 많은 카드는 넓혀 두 줄로, 목록 높이도 화면에 맞게 */
+body.mb-land #hud:has(#card:not([hidden])) #card:has(.pl-list){width:min(760px,calc(100vw - 32px))}
+body.mb-land #card .pl-list{max-height:calc(100dvh - 150px)}
+
+/* 놀이 모듈이 띄우는 단추, 띠, 칩 자리(각 모듈 css보다 앞서게 body를 붙인다). 위쪽 판, 막대, E, 주먹과 겹치지 않게 */
+/* 데스크톱: 오른쪽 목표 판 아래, 업적 알림 위 */
+body #hoops-btn,body #skipstone-btn,body #snowroll-btn{right:16px;bottom:120px}
+body #hoops-meter{right:80px;bottom:110px;height:110px}
+/* 세로 휴대폰: 아래 띠는 막대와 단추 위로, 단추는 주먹 위로, 위쪽 칩은 지도 판 아래로 */
+body.mb-port #detector-ui,body.mb-port #fish-ui,body.mb-port #jumprope-ui,body.mb-port #golf-ui{bottom:calc(228px + env(safe-area-inset-bottom,0px))}
+body.mb-port #hoops-btn,body.mb-port #skipstone-btn,body.mb-port #snowroll-btn{right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(240px + env(safe-area-inset-bottom,0px))}
+body.mb-port #hoops-meter{right:calc(84px + env(safe-area-inset-right,0px));bottom:calc(226px + env(safe-area-inset-bottom,0px))}
+body.mb-port #ach-tray{bottom:calc(300px + env(safe-area-inset-bottom,0px))}
+body.mb-port #hud #race-chip,body.mb-port #hud #rush-chip,body.mb-port #bubbles-chip{top:calc(var(--gk-map-bottom,270px) + 32px)}
+body.mb-port #hud #treasure-chip,body.mb-port #raceghost-tag{top:calc(var(--gk-map-bottom,270px) + 66px)}
+body.mb-port #hud #coin-chip,body.mb-port #hud #hide-chip{top:calc(var(--gk-map-bottom,270px) + 32px);bottom:auto;left:12px}
+body.mb-port #hud #hide-chip{top:calc(var(--gk-map-bottom,270px) + 66px)}
+body.mb-port #hud #toasts{top:calc(var(--gk-map-bottom,270px) + 104px)}
+/* 가로 휴대폰: 놀이 단추는 주먹 왼쪽, 코인과 술래 칩은 오른쪽 지도 판 왼쪽 */
+body.mb-land #hoops-btn,body.mb-land #skipstone-btn,body.mb-land #snowroll-btn{right:calc(150px + env(safe-area-inset-right,0px));bottom:calc(var(--hud-bar-h,56px) + 14px + env(safe-area-inset-bottom,0px))}
+body.mb-land #hoops-meter{right:calc(212px + env(safe-area-inset-right,0px));bottom:calc(var(--hud-bar-h,56px) + 10px + env(safe-area-inset-bottom,0px));height:96px}
+body.mb-land #hud #coin-chip,body.mb-land #hud #hide-chip{left:auto;right:calc(118px + env(safe-area-inset-right,0px));top:8px}
+body.mb-land #hud #hide-chip{top:44px}
+body.mb-land #hud #toasts{max-width:calc(100vw - 470px)}
+body.mb-land #detector-ui,body.mb-land #fish-ui,body.mb-land #jumprope-ui,body.mb-land #golf-ui{bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+/* 데스크톱: 코인과 술래 칩은 왼쪽 판들 대신 오른쪽 위 지도 판 왼쪽에 */
+@media (min-width:701px){body:not(.mb-touch) #hud #coin-chip,body:not(.mb-touch) #hud #hide-chip{left:auto;right:calc(214px + env(safe-area-inset-right,0px));top:12px}body:not(.mb-touch) #hud #hide-chip{top:48px}}
+/* 가로 화면 카드 놀이: 벽돌깨기 판은 화면 높이에 맞추고, 다른 그림 찾기 두 그림은 나란히 */
+body.mb-land #card .bk-cv{width:auto;height:calc(100dvh - 150px)}
+body.mb-land #hud:has(#card:not([hidden])) #card:has(.sd-w){width:min(720px,calc(100vw - 32px))}
+body.mb-land #card .sd-w{flex-wrap:nowrap}
+body.mb-land #card .sd-w canvas{width:auto;height:min(240px,calc(100dvh - 160px))}
+body.mb-land #card:has(.bk-cv)>.fact{display:none}
+/* 가로 화면 판 놀이(불 끄기, 셋 맞추기, 낱말 찾기, 네모 그림, 탁구, 시간표 블록): 판 크기를 화면 높이에 맞추고 첫 안내 글은 접는다 */
+body.mb-land #card .lo-g,body.mb-land #card .m3-g,body.mb-land #card .ws-g,body.mb-land #card .ng-w{width:min(100%,calc(100dvh - 175px))!important;margin-left:auto;margin-right:auto}
+body.mb-land #card .lo-g{width:min(100%,calc(100dvh - 235px))!important}
+body.mb-land #card .ws-g{width:min(100%,calc(100dvh - 225px))!important}
+body.mb-land #card .pp-cv,body.mb-land #card .tt-cv{width:auto;height:calc(100dvh - 140px)}
+body.mb-land #card:has(.lo-g,.m3-g,.ws-g,.ng-w,.pp-cv,.tt-cv)>.fact{display:none}
+/* 원반, 퍼팅 같은 놀이 띠: 다른 창을 열면 그 위로 올라오지 않게 잠깐 숨긴다 */
+body:has(#card:not([hidden])) #disc-ui,body:has(#card:not([hidden])) #golf-ui,body:has(#card:not([hidden])) #fish-ui,body:has(#card:not([hidden])) #jumprope-ui,body:has(#card:not([hidden])) #detector-ui{visibility:hidden}
+body.mb-touch #disc-ui{white-space:nowrap;max-width:calc(100vw - 24px)}
+/* 가로 화면: 숫자야구, 전선 잇기, 등굣길, 계단 판을 화면 높이 안에 */
+body.mb-land #card .nb-k{grid-template-columns:repeat(10,1fr);width:min(100%,460px)}
+body.mb-land #hud #card .nb-k button{min-height:34px;padding:2px}
+body.mb-land #card .nb-h{max-height:calc(100dvh - 300px)}
+body.mb-land #card .wr-cv{width:auto;height:calc(100dvh - 170px)}
+body.mb-land #card .cx-cv,body.mb-land #card .cb-cv{width:auto;height:calc(100dvh - 150px);margin-left:8px}
+body.mb-land #card:has(.cx-cv,.cb-cv) .cx-pad,body.mb-land #card:has(.cb-cv) .cb-pad{position:absolute;right:18px;bottom:60px}
+body.mb-land #card:has(.nb-k,.wr-cv,.cx-cv,.cb-cv)>.fact{display:none}
+/* 가로 화면: 마감 막기, 지하 탈출, 사물함, 책탑, 리버시 판을 화면 높이 안에 */
+body.mb-land #card .dl-cv,body.mb-land #card .mz-cv{width:auto;height:calc(100dvh - 150px);margin-left:8px}
+body.mb-land #card .mz-cv{height:calc(100dvh - 190px)}
+body.mb-land #card:has(.mz-cv) .mz-pad{position:absolute;right:18px;bottom:60px}
+body.mb-land #card .tl-b{width:min(100%,calc((100dvh - 190px) * 13 / 15))}
+body.mb-land #card .tl-tray{position:absolute;right:16px;top:64px;width:34px;grid-template-columns:1fr;gap:2px;padding:2px;margin:0}
+body.mb-land #card:has(.tl-tray){width:min(520px,calc(100vw - 32px))}
+body.mb-land #card .rv-g{width:min(100%,calc(100dvh - 190px))}
+body.mb-land #card .hn-p{min-height:calc(100dvh - 300px)}
+body.mb-land #card:has(.dl-cv,.mz-cv,.tl-b,.rv-g,.hn-g)>.fact{display:none}
+/* 가로 화면: 물풍선, 카드 골프, 사목, 점 잇기, 의자, 음료, 낱말 맞히기 */
+body.mb-land #card .wt-g{width:100%;flex-wrap:nowrap;gap:6px}
+body.mb-land #hud:has(#card:not([hidden])) #card:has(.wt-g){width:min(600px,calc(100vw - 32px))}
+body.mb-land #hud:has(#card:not([hidden])) #card:has(.bw2-g){width:min(700px,calc(100vw - 32px))}
+body.mb-land #card .bw2-g{display:inline-grid;vertical-align:top;width:min(calc(50% - 8px),calc(100dvh - 200px));margin:4px}
+body.mb-land #card:has(.bw2-g){text-align:center}
+body.mb-land #card .bw2-lb{display:none}
+body.mb-land #card .cg-col{min-height:110px}
+body.mb-land #card .cg-b{margin:4px 0}
+body.mb-land #card .c4-g{width:min(100%,calc((100dvh - 190px) * 7 / 6))}
+body.mb-land #card .dt-g{width:min(100%,calc(100dvh - 185px))}
+body.mb-land #card .oc-g,body.mb-land #card .oc-bar{width:min(100%,calc(100dvh - 165px))}
+body.mb-land #hud:has(#card:not([hidden])) #card:has(.wd-g){width:min(700px,calc(100vw - 32px))}
+body.mb-land #card .wd-g{margin:4px 0 0 8px}
+body.mb-land #card .wd-t{width:30px;height:30px}
+body.mb-land #card .wd-kb{position:absolute;right:18px;top:120px;width:calc(100% - 300px);max-width:400px}
+body.mb-land #card:has(.bw2-g,.cg-t,.c4-g,.dt-g,.oc-g,.wt-g,.wd-g)>.fact{display:none}
+body.mb-land #card:has(.bw2-g)>h2{text-align:left}
+/* 가로 화면: 갈래 줄 판(놀거리, 함께 등)을 넓게 펴서 한눈에 */
+body.mb-land #dk-panel{width:min(620px,calc(100vw - 32px));max-height:calc(100dvh - var(--hud-bar-h,64px) - 30px - env(safe-area-inset-bottom,0px))}
+body.mb-land #dk-panel .dk-grid{grid-template-columns:repeat(6,1fr)}
+body.mb-land #dk-panel .dk-grid>button{min-height:56px}
+/* 가로 화면: 간식 받기, 다트, 언 연못, 스카이라인, 요트, 학식 짝맞추기 */
+body.mb-land #card .ct2-cv,body.mb-land #card .dr-cv{width:auto;height:calc(100dvh - 160px)}
+body.mb-land #card .ip-g{width:min(100%,calc(100dvh - 220px));margin-left:8px}
+body.mb-land #card:has(.ip-g) .ip-pad{position:absolute;right:18px;bottom:60px;margin:0}
+body.mb-land #card .sy-g{width:min(100%,calc(100dvh - 200px))}
+body.mb-land #hud:has(#card:not([hidden])) #card:has(.yc-t,.mm-grid){width:min(700px,calc(100vw - 32px))}
+body.mb-land #card .yc-t{grid-template-columns:repeat(4,1fr)}
+body.mb-land #card .mm-grid{grid-template-columns:repeat(auto-fill,minmax(54px,1fr))!important;max-width:none}
+body.mb-land #card:has(.ct2-cv,.dr-cv,.ip-g,.sy-g,.yc-t,.mm-grid)>.fact{display:none}

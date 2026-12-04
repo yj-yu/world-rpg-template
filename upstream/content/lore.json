@@ -1,0 +1,307 @@
+{
+ "note": "학교마다 다른 걷는 사람 대사. talk은 아무 데서나, near는 rx에 맞는 건물이 120m 안에 있을 때. 공개 자료 바탕, 실존 인물 이름 금지.",
+ "talk": [
+  {
+   "t": "일청담 분수 앞에 앉아 있으면 시험 걱정이 조금 줄어요.",
+   "en": "Sitting by the Ilcheongdam fountain makes exam worries shrink a little."
+  },
+  {
+   "t": "일청담을 위에서 보면 감꽃 모양이래요. 언젠가 드론으로 확인해 보고 싶어요.",
+   "en": "They say Ilcheongdam looks like a persimmon flower from above. I want to check with a drone someday."
+  },
+  {
+   "t": "지도못은 진짜 한반도 모양이에요. 처음엔 저도 안 믿었어요.",
+   "en": "Jidomot really is shaped like the Korean Peninsula. I didn't believe it at first either."
+  },
+  {
+   "t": "러브로드 걸을 때는 혼자여도 괜히 당당하게 걸어요.",
+   "en": "I walk Love Road with confidence, even when I'm alone."
+  },
+  {
+   "t": "백양로 플라타너스 그늘이 없었으면 대구 여름을 못 버텼을 거예요.",
+   "en": "Without the plane tree shade on Baekyang-ro, I couldn't survive a Daegu summer."
+  },
+  {
+   "t": "대구 여름은 진짜 뜨거워요. 강의실 에어컨이 제일 친한 친구예요.",
+   "en": "Daegu summers are seriously hot. The lecture room AC is my best friend."
+  },
+  {
+   "t": "공대 건물은 다 몇 호관이라서 신입생 땐 숫자만 외웠어요.",
+   "en": "All the engineering buildings are numbered, so as a freshman I just memorized digits."
+  },
+  {
+   "t": "밥센터 가자고 하면 다들 알아들어요. 정식 이름은 정보센터인데요.",
+   "en": "Say 'Bap Center' and everyone gets it. The real name is the Information Center."
+  },
+  {
+   "t": "오월 대동제 때는 캠퍼스가 밤늦게까지 시끄러워요. 그게 또 좋아요.",
+   "en": "During the May Daedongje festival the campus stays loud till late. I kind of love that."
+  },
+  {
+   "t": "북문 쪽 밥집 골목은 시험 기간에 더 붐비는 것 같아요.",
+   "en": "The food alleys by the north gate feel even busier during exams."
+  },
+  {
+   "t": "금란정 마루에 앉으면 여기가 도심 한가운데라는 걸 잊어요.",
+   "en": "Sit on the Geumnanjeong pavilion floor and you forget you're in the middle of the city."
+  },
+  {
+   "t": "박물관에 보물이 있다는 거, 졸업하기 전에 꼭 보러 갈 거예요.",
+   "en": "The museum has national treasures. I'm going to see them before I graduate."
+  },
+  {
+   "t": "봄에 캠퍼스 꽃 필 때 사진 찍으러 오는 동네 분들도 많아요.",
+   "en": "Lots of neighbors come to take photos when the campus flowers bloom in spring."
+  },
+  {
+   "t": "출석 부르는 날인지 아닌지 계산하다가 결국 다 들어가요.",
+   "en": "I calculate whether today's roll call happens, then end up attending anyway."
+  }
+ ],
+ "near": [
+  {
+   "rx": "중앙도서관",
+   "t": "중앙도서관 장서가 엄청나대요. 저는 오늘 한 권만 찾으면 돼요.",
+   "en": "The Central Library holds a huge collection. I only need to find one book today."
+  },
+  {
+   "rx": "본관",
+   "t": "본관 앞은 늘 서류 든 사람들로 바빠요. 등록금 고지서도 여기서 시작이겠죠.",
+   "en": "The Main Building is always busy with people carrying papers. Tuition bills probably start here too."
+  },
+  {
+   "rx": "박물관",
+   "t": "박물관 문 연 지 60년이 넘었대요. 생각보다 오래된 학교예요.",
+   "en": "The museum opened over sixty years ago. This school is older than you'd think."
+  },
+  {
+   "rx": "금란정",
+   "t": "금란정 앞에서 단체 사진 찍는 과가 많아요.",
+   "en": "Lots of departments take group photos in front of Geumnanjeong."
+  },
+  {
+   "rx": "IT ?[0-9]호관|IT융복합관",
+   "t": "IT관 불은 새벽에도 켜져 있어요. 과제 마감이 다가오나 봐요.",
+   "en": "The IT buildings stay lit past midnight. Some deadline must be close."
+  },
+  {
+   "rx": "체육관|국민체육센터",
+   "t": "체육관에서 땀 빼고 나면 일청담 바람이 더 시원해요.",
+   "en": "After a workout at the gym, the breeze at Ilcheongdam feels even cooler."
+  },
+  {
+   "rx": "첨성관|누리관|화목관|청룡관|봉사관|보람관",
+   "t": "생활관 택배 보관함은 시험 기간이 되면 간식 상자로 가득해요.",
+   "en": "During exams the dorm parcel lockers fill up with snack boxes."
+  }
+ ],
+ "seasons": [
+  {
+   "id": "term",
+   "months": [
+    3,
+    9
+   ],
+   "icon": "🎒",
+   "t": "개강 주간",
+   "en": "First week of term",
+   "hint": "본관 앞에서 수강 정정 서류 챙기기",
+   "hintEn": "Grab your course change forms at the Main Building",
+   "rx": "^본관$",
+   "xp": 40,
+   "say": "개강 첫 주엔 강의실 찾느라 다들 지도 앱만 봐요.",
+   "sayEn": "In the first week of term everyone is staring at a map app, hunting for classrooms."
+  },
+  {
+   "id": "bloom",
+   "months": [
+    3,
+    4
+   ],
+   "icon": "🌸",
+   "t": "KNU 벚꽃거리 축제",
+   "en": "KNU Cherry Blossom Street Festival",
+   "hint": "러브로드 꽃길 따라 인문대학까지 걸어가기",
+   "hintEn": "Follow the blossoms down Love Road to the College of Humanities",
+   "rx": "인문대학",
+   "xp": 50,
+   "say": "3월 끝자락이면 일청담 야외무대에서 벚꽃거리 축제가 열려요. 중간고사 전 마지막 숨 고르기죠.",
+   "sayEn": "At the very end of March the Cherry Blossom Street Festival takes over the Ilcheongdam outdoor stage. One last breather before midterms."
+  },
+  {
+   "id": "mid",
+   "months": [
+    4,
+    10
+   ],
+   "icon": "📝",
+   "t": "중간고사",
+   "en": "Midterms",
+   "hint": "강의실 앞 게시판에서 시험 범위 다시 확인하기",
+   "hintEn": "Double-check the exam scope on the board outside a classroom",
+   "kind": "lecture",
+   "xp": 60,
+   "say": "중간고사 범위가 생각보다 넓어서 오늘 밤은 길 것 같아요.",
+   "sayEn": "The midterm covers more than I thought. Tonight is going to be long."
+  },
+  {
+   "id": "fest",
+   "months": [
+    5
+   ],
+   "icon": "🎉",
+   "t": "대동제와 개교기념일",
+   "en": "Daedongje and Founding Day",
+   "hint": "축제 부스 한 바퀴 돌고 박물관에서 학교 옛 모습 보기",
+   "hintEn": "Loop the festival booths, then see the old campus at the museum",
+   "rx": "박물관",
+   "xp": 70,
+   "say": "첫 입학식이 5월이라 개교기념일도 축제랑 같은 달이에요.",
+   "sayEn": "The first entrance ceremony was in May, so Founding Day lands in festival month too."
+  },
+  {
+   "id": "final",
+   "months": [
+    6,
+    12
+   ],
+   "icon": "📚",
+   "t": "기말고사",
+   "en": "Finals",
+   "hint": "중앙도서관에서 빈자리 하나 찾아 앉기",
+   "hintEn": "Find one empty seat in the Central Library",
+   "kind": "library",
+   "xp": 70,
+   "say": "기말 땐 도서관 자리 찾는 게 시험보다 어려워요.",
+   "sayEn": "During finals, finding a library seat is harder than the exam."
+  },
+  {
+   "id": "summer",
+   "months": [
+    7,
+    8
+   ],
+   "icon": "☀️",
+   "t": "여름방학",
+   "en": "Summer break",
+   "hint": "생활관에 남은 친구 찾아가 안부 묻기",
+   "hintEn": "Drop by the dorms and say hi to whoever stayed for summer",
+   "kind": "dorm",
+   "xp": 40,
+   "say": "방학엔 백양로 그늘이 텅 비어서 저 혼자 차지해요.",
+   "sayEn": "Over break the shade on Baekyang-ro is empty, so I get it all to myself."
+  },
+  {
+   "id": "leaves",
+   "months": [
+    10,
+    11
+   ],
+   "icon": "🍂",
+   "t": "백양로 낙엽",
+   "en": "Fallen leaves on Baekyang-ro",
+   "hint": "플라타너스 잎 밟으며 제1과학관까지 걷기",
+   "hintEn": "Crunch through plane tree leaves to the First Science Building",
+   "rx": "제1과학관",
+   "xp": 50,
+   "say": "가을 백양로는 걸을 때마다 바삭바삭 소리가 나요.",
+   "sayEn": "Baekyang-ro in autumn crackles with every step."
+  },
+  {
+   "id": "winter",
+   "months": [
+    12,
+    1
+   ],
+   "icon": "⛄",
+   "t": "겨울방학 계절학기",
+   "en": "Winter session",
+   "hint": "정보센터에서 따뜻한 밥 한 끼 먹기",
+   "hintEn": "Have a warm meal at the Information Center cafeteria",
+   "rx": "정보센터",
+   "xp": 40,
+   "say": "계절학기 듣는 날엔 밥센터 국물이 제일 반가워요.",
+   "sayEn": "On winter session days, the soup at Bab Center is the best thing that happens."
+  },
+  {
+   "id": "grad",
+   "months": [
+    2
+   ],
+   "icon": "🎓",
+   "t": "학위수여식",
+   "en": "Commencement",
+   "hint": "대강당 앞 꽃다발 행렬 지나가 보기",
+   "hintEn": "Walk past the bouquet crowd outside the Main Auditorium",
+   "rx": "대강당",
+   "xp": 60,
+   "say": "졸업식 날 대강당 앞은 꽃집보다 꽃이 많아요.",
+   "sayEn": "On graduation day there are more flowers outside the auditorium than in a flower shop."
+  }
+ ],
+ "fortune": {
+  "lines": [
+   {
+    "t": "일청담 분수가 오늘따라 높이 솟는다. 시험 운도 같이 올라간다.",
+    "en": "The Ilcheongdam fountain shoots extra high today, and your exam luck rises with it."
+   },
+   {
+    "t": "밥센터 줄이 딱 세 사람 앞에서 끊긴다.",
+    "en": "The line at the Bap Center ends just three people ahead of you."
+   },
+   {
+    "t": "백양로 플라타너스 그늘이 하루 종일 따라온다. 대구 한여름에도 시원한 날.",
+    "en": "The plane tree shade on Baekyang-ro follows you all day. Cool, even in a Daegu summer."
+   },
+   {
+    "t": "번호로 부르는 공대 건물 사이에서 한 번도 안 헤맨다.",
+    "en": "You won't get lost once among the numbered engineering buildings."
+   },
+   {
+    "t": "러브로드를 혼자 걸어도 좋은 소식이 따라온다.",
+    "en": "Even walking Love Road alone, good news tags along."
+   },
+   {
+    "t": "금란정 마루에 앉으면 막혔던 과제 첫 줄이 풀린다.",
+    "en": "Sit on the Geumnanjeong floor and the first line of that stuck assignment comes to you."
+   }
+  ],
+  "items": [
+   {
+    "i": "🍎",
+    "n": "사과센터 사과 한 알",
+    "en": {
+     "n": "An apple from the Apple Center"
+    }
+   },
+   {
+    "i": "🐂",
+    "n": "호반우 배지",
+    "en": {
+     "n": "Hobanu pin"
+    }
+   },
+   {
+    "i": "🎫",
+    "n": "밥센터 식권",
+    "en": {
+     "n": "Bap Center meal ticket"
+    }
+   },
+   {
+    "i": "🗺️",
+    "n": "지도못 모양 손수건",
+    "en": {
+     "n": "A handkerchief shaped like Jidomot pond"
+    }
+   },
+   {
+    "i": "🌸",
+    "n": "벚꽃거리 축제 엽서",
+    "en": {
+     "n": "Cherry Blossom Street Festival postcard"
+    }
+   }
+  ]
+ }
+}

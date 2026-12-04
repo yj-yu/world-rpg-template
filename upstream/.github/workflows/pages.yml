@@ -1,0 +1,49 @@
+name: Deploy game to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+# 여러 세션이 몇 분마다 push하면 매번 앞 배포를 취소해 하나도 끝나지 않는다(2026-12-03 저녁 5시간 넘게 배포 0건).
+# 돌고 있는 배포는 끝까지 두고, 기다리는 것은 GitHub가 가장 새 것 하나만 남긴다.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    # 템플릿 저장소 자체는 배포하지 않는다(Pages를 켜지 않음). 학교 저장소에서만 돈다
+    if: github.repository != 'yj-yu/univ-rpg-template'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leave dev files out of the site
+        run: rm -rf .github tests tools docs data gen server HANDOFF.md CLAUDE.md
+      - name: Point the game at the multiplayer server (Actions variable UNIV_SERVER, optional)
+        env:
+          UNIV_SERVER: ${{ vars.UNIV_SERVER }}
+        run: node -e 'if (process.env.UNIV_SERVER) require("node:fs").appendFileSync("config.js", "window.UNIV_SERVER = " + JSON.stringify(process.env.UNIV_SERVER) + ";\n")'
+      - name: Stamp file versions so browsers drop stale cached scripts
+        run: |
+          V=${GITHUB_SHA::8}
+          sed -i -E "s#(<script src=\")([a-z0-9-]+\.js)\"#\1\2?v=$V\"#g; s#(href=\")([a-z0-9-]+\.(css|json))\"#\1\2?v=$V\"#g" index.html
+          sed -i -E "s#fetch\(\"campus.json\"\)#fetch(\"campus.json?v=$V\")#" main.js
+          grep -c "?v=$V" index.html
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+  # 올리기와 배포를 다른 작업으로 나눈다. 한 작업에서 바로 배포하면 가끔 artifact를 못 찾는다.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
