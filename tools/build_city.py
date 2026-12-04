@@ -31,6 +31,9 @@ def build(stage,out):
         if not b.get("city_evidence") or b["k"]=="lecture":raise ValueError("City classification required")
         if not b.get("col") and b["k"] in COLORS:b["col"]=COLORS[b["k"]][i%len(COLORS[b["k"]])]
     data["worldType"]=world["type"]
+    outer=stage/"data/surrounding-terrain.json"
+    if not outer.is_file():raise ValueError("Real surrounding DEM required")
+    data["surroundingTerrain"]=json.loads(outer.read_text())
     data["campus"]=[]
     bounds=data["bounds"];polys=[b["p"] for b in data["b"]]+[a["p"] for a in data["a"] if a["t"] in ("water","basin","reservoir","swimming_pool")]
     boxes=[(min(q[0] for q in p)-1,min(q[1] for q in p)-1,max(q[0] for q in p)+1,max(q[1] for q in p)+1,p) for p in polys if len(p)>=3]
@@ -74,13 +77,27 @@ def build(stage,out):
     marker="(top - y0) / 3.8 * ws"
     if s.count(marker)!=1:raise ValueError("Upstream facade API changed")
     s=s.replace(marker,"(b.fl > 0 ? b.fl : (top - y0) / 3.8) * ws")
+    # Widen the useful view range; move the old flat far plane below all terrain.
+    for old,new in [('new T.Fog(SKY, 250, MOBILE ? 900 : 1500)','new T.Fog(SKY, 420, MOBILE ? 3000 : 4400)'),('0.5, 4000','0.8, 7000'),('(Z0 + Z1) / 2); scene.add(far);','(Z0 + Z1) / 2); far.position.y=-300; scene.add(far);')]:
+        if s.count(old)!=1:raise ValueError("Upstream terrain API changed: "+old)
+        s=s.replace(old,new)
     render.write_text(s,encoding="utf-8")
+    nature=out/"campus-nature.js";s=nature.read_text(encoding="utf-8")
+    marker="let mtn = null;\n    {"
+    if s.count(marker)!=1:raise ValueError("Upstream ridge API changed")
+    s=s.replace(marker,"let mtn = null;\n    if (!K.D.surroundingTerrain) {")
+    nature.write_text(s,encoding="utf-8")
+    clock=out/"campus-clock.js";s=clock.read_text(encoding="utf-8")
+    for old,new in [("START=8*60+20","START=11*60"),("#b9d8ef","#c4dff2"),("#df9c78","#e9b99a"),("clamp(warm,0,1)*.72","clamp(warm,0,1)*.32"),("clamp(warm,0,1)*.65","clamp(warm,0,1)*.40")]:
+        if s.count(old)!=1:raise ValueError("Upstream clock API changed: "+old)
+        s=s.replace(old,new)
+    clock.write_text(s,encoding="utf-8")
     school={"id":world["id"],"short":[world["name"]["ko"],world["name"]["en"]],"full":[world["name"]["ko"],world["name"]["en"]],"campus":[world["name"]["ko"],world["name"]["en"]],"start":spawn[0],"yaw":spawn[2],"colors":{"main":"#235d70"},"worldType":world["type"]}
     (out/"school.js").write_text("window.SCHOOL="+json.dumps(school,ensure_ascii=False)+";\n",encoding="utf-8")
     dump(out/"campus.json",data);dump(out/"places.json",places);dump(out/"world.json",world)
     # Carry data lineage with the preview; it must not depend on transient runner logs.
     (out/"provenance").mkdir()
-    for name in ("staging-provenance.json","dem-provenance.json","city-classification.json","road-evidence.json"):
+    for name in ("staging-provenance.json","dem-provenance.json","city-classification.json","road-evidence.json","height-evidence.json","surrounding-dem-provenance.json"):
         shutil.copy2(stage/"data"/name,out/"provenance"/name)
     shutil.copy2(ROOT/"upstream-revision.txt",out/"provenance"/"upstream-revision.txt")
     dump(out/"city-build.json",{"source":"pinned university-compatible engine","status":"unverified-preview","provenance":"provenance/","road_evidence":"provenance/road-evidence.json","spawn_osm_way":spawn[1],"spawn":spawn[0],"height_sources":{k:sum(b["hs"]==k for b in data["b"]) for k in ("height","levels","default")},"features":{"combat":False,"vehicles":False,"multiplayer":False,"terrain":True}})

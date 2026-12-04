@@ -22,7 +22,7 @@
     if(!near||near[0]>10){K.toast(L("가까운 건물 정보가 없어요.","No named building nearby."));return;}
     const b=near[1].b,card=$("card");card.replaceChildren();
     const h=document.createElement("strong");h.textContent=L(b.n||b.en,b.en||b.n);const p=document.createElement("p");
-    p.textContent=L("표현 높이 ","Rendered height ")+b.h+"m ("+(b.hs==="default"?L("추정","estimated"):L("OSM 자료 기반","OSM-based"))+")";
+    p.textContent=L("표현 높이 ","Rendered height ")+b.h+"m ("+(b.hs==="default"?L("시각화 추정","illustrative estimate"):b.city_evidence?.floor_evidence?L("공개 층수 자료 기반, 높이 추정","reported floors, estimated height"):L("OSM 자료 기반","OSM-based"))+")";
     const close=document.createElement("button");close.textContent=L("닫기","Close");close.onclick=()=>card.hidden=true;card.append(h,p,close);card.hidden=false;
   }
   function mini(){

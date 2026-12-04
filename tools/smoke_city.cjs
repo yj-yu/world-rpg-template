@@ -8,6 +8,8 @@ for(const [name,opts] of [["desktop",{viewport:{width:1280,height:800}}],["mobil
  await page.goto("http://127.0.0.1:"+server.address().port+"/index.html?gfx=low&weather=off"+(name==="mobile"?"&lang=en":""));
  await page.waitForFunction(()=>window.__g?.cityPlacesReady&&window.__g?.renderer.info.render.calls>0,{},{timeout:90000});
  const before=await page.evaluate(()=>{const k=window.__g;return {p:k.player.pos.toArray(),b:k.buildings.length,h:k.D.hm.v.length,sky:!!k.skyDome,clock:!!k.clock,nature:!!k.nature,lamps:!!k.lamps,blocked:k.player.blocked(k.player.pos.x,k.player.pos.z),combat:k.combat.down,vehicle:k.vehicles.active,roadEvidence:k.D.r.filter(r=>r.road_evidence?.status==="exact-geometry").length,roadCount:k.D.r.length}});
+ const scenery=await page.evaluate(()=>{const k=window.__g,d=k.D.surroundingTerrain;return {outer:k.citySurroundings?.triangles||0,synthetic:!!k.scene.getObjectByName("nature-mountains"),innerPreserved:!!d&&Array.from({length:d.inner.size},(_,j)=>Array.from({length:d.inner.size},(_,i)=>d.v[(j+d.inner.start)*d.x.length+i+d.inner.start]===k.D.hm.v[j*d.inner.size+i]).every(Boolean)).every(Boolean),floors:k.D.b.filter(b=>b.city_evidence?.floor_evidence).length,facades:k.cityFacades?.instances||0};});
+ assert(scenery.outer>0&&!scenery.synthetic&&scenery.innerPreserved&&scenery.floors===5&&scenery.facades>0,JSON.stringify(scenery));console.log("city scenery",JSON.stringify(scenery));
  assert(before.roadCount>=before.roadEvidence&&before.roadEvidence>0,"Exact road evidence missing from runtime");
  assert(before.b>0&&before.h>100&&!before.blocked&&before.sky&&before.clock&&before.nature&&before.lamps,JSON.stringify(before));
  // Hold input until simulated movement is observed, not for a fixed wall-clock

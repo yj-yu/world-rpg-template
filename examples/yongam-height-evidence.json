@@ -1,0 +1,77 @@
+{
+  "world": "yongam",
+  "basis": "Reviewed public summaries of building-register floor counts; no measured heights. OSM footprint identity from Yongam PLACE-SOURCES.",
+  "buildings": [
+    {
+      "osm_way": 452961490,
+      "kind": "apartments",
+      "name": "용암주공1단지 101동",
+      "floors": 15,
+      "floor_to_floor_m": 3,
+      "sources": [
+        "https://chungyakalji.com/complex/A36010016",
+        "https://aptchu.com/apt/43111-61"
+      ],
+      "match_source": "https://github.com/yj-yu/yongam-rpg/blob/1588e8960160b70a442c48a4be0820ffdb000033/docs/PLACE-SOURCES.md",
+      "review_date": "2026-12-04"
+    },
+    {
+      "osm_way": 452961498,
+      "kind": "apartments",
+      "name": "용암주공1단지 102동",
+      "floors": 15,
+      "floor_to_floor_m": 3,
+      "sources": [
+        "https://chungyakalji.com/complex/A36010016",
+        "https://aptchu.com/apt/43111-61"
+      ],
+      "match_source": "https://github.com/yj-yu/yongam-rpg/blob/1588e8960160b70a442c48a4be0820ffdb000033/docs/PLACE-SOURCES.md",
+      "review_date": "2026-12-04"
+    },
+    {
+      "osm_way": 452961491,
+      "kind": "apartments",
+      "name": "용암주공1단지 103동",
+      "floors": 15,
+      "floor_to_floor_m": 3,
+      "sources": [
+        "https://chungyakalji.com/complex/A36010016",
+        "https://aptchu.com/apt/43111-61"
+      ],
+      "match_source": "https://github.com/yj-yu/yongam-rpg/blob/1588e8960160b70a442c48a4be0820ffdb000033/docs/PLACE-SOURCES.md",
+      "review_date": "2026-12-04"
+    },
+    {
+      "osm_way": 452961499,
+      "kind": "apartments",
+      "name": "용암주공1단지 104동",
+      "floors": 15,
+      "floor_to_floor_m": 3,
+      "sources": [
+        "https://chungyakalji.com/complex/A36010016",
+        "https://aptchu.com/apt/43111-61"
+      ],
+      "match_source": "https://github.com/yj-yu/yongam-rpg/blob/1588e8960160b70a442c48a4be0820ffdb000033/docs/PLACE-SOURCES.md",
+      "review_date": "2026-12-04"
+    },
+    {
+      "osm_way": 452961497,
+      "kind": "apartments",
+      "name": "용암주공1단지 105동",
+      "floors": 15,
+      "floor_to_floor_m": 3,
+      "sources": [
+        "https://chungyakalji.com/complex/A36010016",
+        "https://aptchu.com/apt/43111-61"
+      ],
+      "match_source": "https://github.com/yj-yu/yongam-rpg/blob/1588e8960160b70a442c48a4be0820ffdb000033/docs/PLACE-SOURCES.md",
+      "review_date": "2026-12-04"
+    }
+  ],
+  "apartment_visual_default": {
+    "min_footprint_m2": 180,
+    "floors": 15,
+    "floor_to_floor_m": 3,
+    "basis": "Illustrative Yongam visual profile, informed by 15-storey Jugong and other local apartment complexes; not a verified floor count for other footprints."
+  }
+}
