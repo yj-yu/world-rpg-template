@@ -1023,5 +1023,148 @@
       "credits": "models/kenney/License-nature-kit.txt",
       "category": "nature"
     }
-  ]
+  ],
+  "additional_packs": {
+    "kaykit-city": {
+      "count": 7,
+      "bytes": 122310,
+      "shared_texture_sha256": "6d2d9a5a13bce32209cd8c04572ab170504d68f34b1519165c9b0c41871e235b",
+      "assets": [
+        {
+          "id": "dumpster",
+          "path": "models/kaykit-city/dumpster.gltf",
+          "buffer": "models/kaykit-city/dumpster.bin",
+          "bytes": 11213,
+          "triangles": 126,
+          "source_dimensions": [
+            0.56595,
+            0.31728,
+            0.3528
+          ],
+          "sha256": "56353a02aa70f61ea0f94f5806c66f489b2949b64db0611b5ccf2b500c815cb9",
+          "buffer_sha256": "389a04cddf27b9514226597627fb0f217499432be1a26c6b43e6f2bfdb652fd2",
+          "license": "CC0-1.0",
+          "author": "Kay Lousberg (KayKit)",
+          "source_repo": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+          "source_revision": "63976910ca04d16f0fc531b9c614244be8128713",
+          "placement_status": "library-only"
+        },
+        {
+          "id": "firehydrant",
+          "path": "models/kaykit-city/firehydrant.gltf",
+          "buffer": "models/kaykit-city/firehydrant.bin",
+          "bytes": 11123,
+          "triangles": 180,
+          "source_dimensions": [
+            0.1355,
+            0.2246,
+            0.13132
+          ],
+          "sha256": "0a3f9fb95e8b4805602ad26050ee552408553682b41f3e54981a69dfa92a7f3b",
+          "buffer_sha256": "02cab93bf6af8c16da083c6ac92dcc5997bed24dabc1e746ee780e623b07b3de",
+          "license": "CC0-1.0",
+          "author": "Kay Lousberg (KayKit)",
+          "source_repo": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+          "source_revision": "63976910ca04d16f0fc531b9c614244be8128713",
+          "placement_status": "library-only"
+        },
+        {
+          "id": "trafficlight_C",
+          "path": "models/kaykit-city/trafficlight_C.gltf",
+          "buffer": "models/kaykit-city/trafficlight_C.bin",
+          "bytes": 27210,
+          "triangles": 444,
+          "source_dimensions": [
+            0.79774,
+            0.96949,
+            0.27159
+          ],
+          "sha256": "1453697f533323bcf661d59842850a3054ac0bee3d3e7cd8e1ea5e2d627de226",
+          "buffer_sha256": "0be9badcc8096be76e7ff892a4ae19806189ed87bb0ea79df75f55a8e3efcb32",
+          "license": "CC0-1.0",
+          "author": "Kay Lousberg (KayKit)",
+          "source_repo": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+          "source_revision": "63976910ca04d16f0fc531b9c614244be8128713",
+          "placement_status": "library-only"
+        },
+        {
+          "id": "streetlight",
+          "path": "models/kaykit-city/streetlight.gltf",
+          "buffer": "models/kaykit-city/streetlight.bin",
+          "bytes": 10203,
+          "triangles": 176,
+          "source_dimensions": [
+            0.26931,
+            0.95991,
+            0.06902
+          ],
+          "sha256": "4399e9023844319e0f74311779a2c0ebecacec16f5dfd8123b6141a3af903c6a",
+          "buffer_sha256": "2e95833194e4cccbf00a413187cc54ede953c047f88b7cc7b1bef1a1d0aea9a1",
+          "license": "CC0-1.0",
+          "author": "Kay Lousberg (KayKit)",
+          "source_repo": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+          "source_revision": "63976910ca04d16f0fc531b9c614244be8128713",
+          "placement_status": "library-only"
+        },
+        {
+          "id": "box_A",
+          "path": "models/kaykit-city/box_A.gltf",
+          "buffer": "models/kaykit-city/box_A.bin",
+          "bytes": 5284,
+          "triangles": 32,
+          "source_dimensions": [
+            0.2,
+            0.1764,
+            0.20308
+          ],
+          "sha256": "fe1fa867aa6aa2933bbe3d232c8dcedffc68d484019f71544ce191e2c8ddc16c",
+          "buffer_sha256": "7d73d90c735ad860f176cc55607e20ca4939c7c9de059b7db127c980f3b5bcec",
+          "license": "CC0-1.0",
+          "author": "Kay Lousberg (KayKit)",
+          "source_repo": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+          "source_revision": "63976910ca04d16f0fc531b9c614244be8128713",
+          "placement_status": "library-only"
+        },
+        {
+          "id": "trash_A",
+          "path": "models/kaykit-city/trash_A.gltf",
+          "buffer": "models/kaykit-city/trash_A.bin",
+          "bytes": 3649,
+          "triangles": 18,
+          "source_dimensions": [
+            0.12677,
+            0.05238,
+            0.1333
+          ],
+          "sha256": "dcd3a27821a9d8a781a40a393e167d51c1cdb743edf95edc59236fe32238b464",
+          "buffer_sha256": "3fbaf543d240f71ea70bc2052461c93e9398ca36372c1d401dcc304b2788935d",
+          "license": "CC0-1.0",
+          "author": "Kay Lousberg (KayKit)",
+          "source_repo": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+          "source_revision": "63976910ca04d16f0fc531b9c614244be8128713",
+          "placement_status": "library-only"
+        },
+        {
+          "id": "trafficlight_A",
+          "path": "models/kaykit-city/trafficlight_A.gltf",
+          "buffer": "models/kaykit-city/trafficlight_A.bin",
+          "bytes": 33743,
+          "triangles": 508,
+          "source_dimensions": [
+            0.17443,
+            0.72949,
+            0.15057
+          ],
+          "sha256": "4a22f6fc11fcafd61b2272e675a20437d3c69003ae63002980a903a215941b15",
+          "buffer_sha256": "8d41a66bbf788f5fd78fce0841ca9741c39314e0d2ad701e5161bb09bd4e8c79",
+          "license": "CC0-1.0",
+          "author": "Kay Lousberg (KayKit)",
+          "source_repo": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+          "source_revision": "63976910ca04d16f0fc531b9c614244be8128713",
+          "placement_status": "library-only"
+        }
+      ]
+    }
+  },
+  "total_model_and_asset_count": 74
 }
