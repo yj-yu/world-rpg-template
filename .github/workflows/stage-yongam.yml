@@ -33,7 +33,7 @@ jobs:
             git -C "$1" checkout --detach FETCH_HEAD
             test "$(git -C "$1" rev-parse HEAD)" = "$3"
           }
-          clone_revision "$RUNNER_TEMP/core" rpg-core 840ff8508033d995ad2736a08eed8fd4f9cd1acd
+          clone_revision "$RUNNER_TEMP/core" rpg-core 58e2ddb4c7948583491d83c32281161cec4578cc
           clone_revision "$RUNNER_TEMP/yongam" yongam-rpg 1588e8960160b70a442c48a4be0820ffdb000033
           (cd "$RUNNER_TEMP/core" && python -m unittest discover -s tests)
           python tools/verify_assets.py
@@ -53,6 +53,7 @@ jobs:
           python "$RUNNER_TEMP/core/tools/fetch_dem.py" "$stage"
           cp upstream/tools/build_campus.py "$stage/tools/build_campus.py"
           python "$stage/tools/build_campus.py"
+          python "$RUNNER_TEMP/core/tools/classify_city.py" "$stage"
           python tools/check_staged_map.py "$stage"
       - name: Upload staged map and evidence, not a game deployment
         uses: actions/upload-artifact@v4

@@ -19,6 +19,9 @@ def check(stage):
         raise ValueError("Map identity mismatch")
     if dem["status"] != "complete" or dem["bbox"] != world["bbox"] or not dem["tiles"]:
         raise ValueError("DEM coverage not established")
+    classification = read("data/city-classification.json")
+    if classification["buildings"] != len(data["b"]) or classification["status"] != "classified-staging-only":
+        raise ValueError("City classification mismatch")
     hm = data["hm"]
     if hm["n"] < 2 or len(hm["v"]) != hm["n"] ** 2:
         raise ValueError("Invalid DEM grid")
@@ -36,8 +39,12 @@ def check(stage):
             raise ValueError("Invalid building polygon")
         if not (0 < b["h"] <= 1000):
             raise ValueError("Invalid building height")
-        if b.get("hs") not in ("height", "levels", "default", "override"):
+        if b.get("hs") not in ("height", "levels", "default"):
             raise ValueError("Missing height provenance")
+        if b.get("k") == "lecture" or not b.get("city_evidence"):
+            raise ValueError("Legacy school class or missing city evidence")
+        if b["hs"] == "default" and b["city_evidence"]["height_basis"] != "illustrative-default":
+            raise ValueError("Default height mislabeled")
     for r in data["r"]:
         if len(r["p"]) < 2 or not all(point(p) for p in r["p"]):
             raise ValueError("Invalid road geometry")
@@ -46,7 +53,9 @@ def check(stage):
               "areas":len(data["a"]),"poi":len(data["poi"]),
               "elevation_m":{"min":lo,"max":hi,"grid":hm["n"]},
               "height_source":dict(collections.Counter(b["hs"] for b in data["b"])),
-              "limitations":["Legacy campus building classifications and estimates need city review.",
+              "city_kind":dict(collections.Counter(b["k"] for b in data["b"])),
+              "classification":classification,
+              "limitations":["City classes come from OSM tags; unknown footprints remain generic. Heights are not independently surveyed.",
                              "Bridge layers, relation inner rings and public-road spawn require separate checks.",
                              "No browser, asset placement, multiplayer or deployment verification."]}
     (stage/"data/map-validation.json").write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
