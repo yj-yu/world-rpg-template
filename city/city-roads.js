@@ -1,0 +1,115 @@
+/* Evidence-separated road surface and local geometry, reusable in every WORLD city.
+ * Gwanak road techniques: continuous pavement, DEM-triangle drape, crossing
+ * and kerb checks, batched near detail. No school coordinates or map imagery. */
+(()=>{
+"use strict";
+const K=window.KRPG,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const palette={asphalt:"#53575c",concrete:"#a5a5a0",pavers:"#b9b4a8",gravel:"#aaa18f",earth:"#9c8c6f",water:"#6aa6c8"};
+const maskColor={asphalt:"#ff0000",concrete:"#ff0000",pavers:"#00ff00",gravel:"#0000ff",earth:"#0000ff"};
+let maskCanvas,painted=0;
+function offset(points,d){
+ const p=points.filter((q,i)=>!i||Math.hypot(q[0]-points[i-1][0],q[1]-points[i-1][1])>.01);
+ if(p.length<2)return p;
+ const n=p.slice(1).map((q,i)=>{let dx=q[0]-p[i][0],dz=q[1]-p[i][1],l=Math.hypot(dx,dz);return[-dz/l,dx/l]});
+ return p.map((q,i)=>{let a=n[Math.max(0,i-1)],b=n[Math.min(i,n.length-1)],x=a[0]+b[0],z=a[1]+b[1],l=Math.hypot(x,z);if(l<.15)return[q[0]+b[0]*d,q[1]+b[1]*d];x/=l;z/=l;let m=d/clamp(x*b[0]+z*b[1],.65,1);return[q[0]+x*m,q[1]+z*m];});
+}
+window.CityRoads={paint(g,D,TX,TZ,sx){
+ const cv=document.createElement("canvas"),scale=Math.min(1,2048/Math.max(g.canvas.width,g.canvas.height));
+ cv.width=Math.max(1,Math.round(g.canvas.width*scale));cv.height=Math.max(1,Math.round(g.canvas.height*scale));
+ const mg=cv.getContext("2d");mg.fillStyle="#000";mg.fillRect(0,0,cv.width,cv.height);mg.scale(cv.width/g.canvas.width,cv.height/g.canvas.height);
+ for(const c of [g,mg]){c.lineJoin="round";c.lineCap="round";}
+ function stroke(c,p,w,color){if(!color||w<=0||p.length<2)return;c.strokeStyle=color;c.lineWidth=w*sx;c.beginPath();p.forEach((q,i)=>i?c.lineTo(TX(q[0]),TZ(q[1])):c.moveTo(TX(q[0]),TZ(q[1])));c.stroke();}
+ const active=D.r.filter(r=>r.road_profile?.detail&&r.p.length>1);painted=active.length;
+ for(const r of D.r){const p=r.road_profile;if(p?.mode==="water"&&p.structure==="at-grade-assumed")stroke(g,r.p,p.width_m,palette.water);}
+ for(const r of active){const p=r.road_profile;if(p.mode!=="vehicle")continue;for(const [side,s] of Object.entries(p.sidewalks)){
+  if(s.width_m<=0)continue;const q=offset(r.p,(side==="right"?1:-1)*(p.width_m/2+.12+s.width_m/2));stroke(g,q,s.width_m,palette.pavers);stroke(mg,q,s.width_m,maskColor.pavers);
+ }}
+ // All outlines first, then all road surfaces: no coplanar carriageway meshes.
+ for(const r of active)stroke(g,r.p,r.road_profile.width_m+.36,"#827f76");
+ active.sort((a,b)=>(a.road_profile.mode==="vehicle"?1:0)-(b.road_profile.mode==="vehicle"?1:0)||a.road_profile.width_m-b.road_profile.width_m);
+ for(const r of active){const p=r.road_profile;stroke(g,r.p,p.width_m,palette[p.surface]||palette.asphalt);stroke(mg,r.p,p.width_m,maskColor[p.surface]||maskColor.asphalt);}
+ maskCanvas=cv;
+}};
+K.onBuilt(()=>{
+ const T=K.T,D=K.D,low=K.tier==="low",radius=low?310:520,cell=32;
+ if(!maskCanvas||!D.r.every(r=>r.road_profile))throw Error("Missing road profiles");
+ const mask=new T.CanvasTexture(maskCanvas);mask.colorSpace=T.NoColorSpace;
+ const mat=K.ground.material,prev=mat.onBeforeCompile,oldKey=mat.customProgramCacheKey?.bind(mat);
+ // The same underlying terrain renders road grit and paving. Distance fade
+ // avoids high-frequency texture shimmer and geometry overlap.
+ mat.onBeforeCompile=function(sh,renderer){
+  if(prev)prev.call(this,sh,renderer);sh.uniforms.cityRoadMask={value:mask};
+  sh.vertexShader="varying vec3 vCityRoadW;\n"+sh.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\n vCityRoadW=(modelMatrix*vec4(transformed,1.0)).xyz;");
+  sh.fragmentShader="uniform sampler2D cityRoadMask; varying vec3 vCityRoadW;\nfloat crHash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\n"+sh.fragmentShader.replace("#include <map_fragment>",[
+   "#include <map_fragment>","#ifdef USE_MAP",
+   " { vec3 rm=texture2D(cityRoadMask,vMapUv).rgb; vec2 wp=vCityRoadW.xz; float f=1.0-smoothstep(24.0,90.0,length(vCityRoadW-cameraPosition));",
+   " float grit=crHash(floor(wp*16.0)); vec2 b=vec2(wp.x*5.0,wp.y*10.0); b.x+=mod(floor(b.y),2.0)*0.5;",
+   " vec2 e=min(fract(b),1.0-fract(b)); vec2 aa=max(fwidth(b),vec2(0.001));",
+   " float j=1.0-min(smoothstep(0.025,0.025+aa.x,e.x),smoothstep(0.035,0.035+aa.y,e.y));",
+   " float pav=(0.94+0.10*crHash(floor(b)))*(1.0-0.24*j);",
+   " diffuseColor.rgb*=1.0+f*(rm.r*(0.94+0.12*grit-1.0)+rm.g*(pav-1.0)+rm.b*(0.92+0.16*grit-1.0)); }","#endif"].join("\n"));
+ };
+ mat.customProgramCacheKey=()=> (oldKey?oldKey():"")+"+city-road-v1";mat.needsUpdate=true;
+ const grid=new Map(),segments=[],key=(i,j)=>i+","+j;
+ for(const r of D.r){const p=r.road_profile;if(!p.detail)continue;let along=0;
+  for(let i=1;i<r.p.length;i++){const a=r.p[i-1],b=r.p[i],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);if(len<.05)continue;
+   const s={r,p,a,dx:dx/len,dz:dz/len,nx:-dz/len,nz:dx/len,len,along};along+=len;segments.push(s);
+   const pad=p.width_m/2+6;
+   for(let i=Math.floor((Math.min(a[0],b[0])-pad)/cell);i<=Math.floor((Math.max(a[0],b[0])+pad)/cell);i++)for(let j=Math.floor((Math.min(a[1],b[1])-pad)/cell);j<=Math.floor((Math.max(a[1],b[1])+pad)/cell);j++){const id=key(i,j),q=grid.get(id)||[];q.push(s);grid.set(id,q);}
+  }
+ }
+ const distance=(s,x,z)=>{const t=clamp((x-s.a[0])*s.dx+(z-s.a[1])*s.dz,0,s.len);return Math.hypot(x-s.a[0]-t*s.dx,z-s.a[1]-t*s.dz)};
+ const nearby=(x,z)=>grid.get(key(Math.floor(x/cell),Math.floor(z/cell)))||[];
+ const occupied=(x,z,pad=0,skip=null,motorOnly=false)=>nearby(x,z).some(s=>s.r!==skip&&(!motorOnly||s.p.mode==="vehicle")&&distance(s,x,z)<s.p.width_m/2+pad);
+ const [x0,z0,x1,z1]=D.bounds,N=D.hm.n,gx=(x1-x0)/(N-1),gz=(z1-z0)/(N-1),ga=K.ground.geometry.attributes.position;
+ function ground(x,z){const u=clamp((x-x0)/gx,0,N-1),v=clamp((z-z0)/gz,0,N-1),i=Math.min(N-2,Math.floor(u)),j=Math.min(N-2,Math.floor(v)),a=u-i,b=v-j,A=ga.getY(j*N+i),B=ga.getY(j*N+i+1),C=ga.getY((j+1)*N+i),E=ga.getY((j+1)*N+i+1);return a+b<=1?A+(B-A)*a+(C-A)*b:E+(C-E)*(1-a)+(B-E)*(1-b);}
+ const clear=(x,z)=>x>x0+1&&x<x1-1&&z>z0+1&&z<z1-1&&!K.buildingAt(x,z)&&K.waterAt?.(x,z)==null;
+ const status=K.cityRoads={painted,profiles:D.r.length,segments:segments.length,triangles:0,marks:0,curbMetres:0,crossings:0,occupied,ground,clear,segmentsList:segments,provenance:"tagged-plus-illustrative"};
+ const colors={white:new T.Color("#eeede5"),yellow:new T.Color("#e7b137"),curb:new T.Color("#b9b5ab"),edge:new T.Color("#8e8980")},MAX=low?28000:64000;
+ const detailMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.95,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2});
+ let pos=[],col=[],mesh,last;
+ function clip(p,fn){const out=[];for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],u=fn(a),v=fn(b);if(u>=-1e-8)out.push(a);if((u<-1e-8)!==(v<-1e-8)){const t=u/(u-v);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);}}return out;}
+ function tri(a,b,c,color){if(pos.length/9>=MAX)return false;for(const p of [a,b,c]){pos.push(...p);col.push(color.r,color.g,color.b);}return true;}
+ // Each marking polygon is clipped to the terrain's actual DEM triangles.
+ function drape(poly,lift,c){
+  if(pos.length/9>=MAX)return 0;const q=poly.map(p=>[(p[0]-x0)/gx,(p[1]-z0)/gz]);let count=0;
+  const l=clamp(Math.floor(Math.min(...q.map(p=>p[0]))),0,N-2),r=clamp(Math.floor(Math.max(...q.map(p=>p[0]))),0,N-2),t=clamp(Math.floor(Math.min(...q.map(p=>p[1]))),0,N-2),b=clamp(Math.floor(Math.max(...q.map(p=>p[1]))),0,N-2);
+  for(let j=t;j<=b;j++)for(let i=l;i<=r;i++){let p=q;for(const fn of [a=>a[0]-i,a=>i+1-a[0],a=>a[1]-j,a=>j+1-a[1]])p=clip(p,fn);if(p.length<3)continue;
+   for(const lower of [true,false]){const pp=clip(p,a=>lower?i+j+1-a[0]-a[1]:a[0]+a[1]-i-j-1);
+    for(let k=1;k+1<pp.length;k++){const v=[pp[0],pp[k],pp[k+1]],area=(v[1][0]-v[0][0])*(v[2][1]-v[0][1])-(v[1][1]-v[0][1])*(v[2][0]-v[0][0]);if(Math.abs(area)<1e-10)continue;if(area>0)[v[1],v[2]]=[v[2],v[1]];
+     const p3=v.map(a=>{const x=x0+a[0]*gx,z=z0+a[1]*gz;return[x,ground(x,z)+lift,z]});if(!tri(...p3,c))return count;count++;}
+   }
+  }
+  return count;
+ }
+ const point=(s,t,d=0)=>[s.a[0]+s.dx*t+s.nx*d,s.a[1]+s.dz*t+s.nz*d];
+ const strip=(s,a,b,d,w,lift,c)=>drape([point(s,a,d-w/2),point(s,b,d-w/2),point(s,b,d+w/2),point(s,a,d+w/2)],lift,c);
+ const crossings=(D.roadCrossings||[]).filter(c=>c.render);
+ function rebuild(){
+  const P=K.player?.pos;if(!P||last&&Math.hypot(P.x-last[0],P.z-last[1])<95)return;last=[P.x,P.z];pos=[];col=[];let marks=0,curbMetres=0,crossCount=0;
+  for(const c of crossings){const [x,z]=c.c;if(Math.hypot(x-P.x,z-P.z)>radius||!clear(x,z))continue;
+   const [dx,dz]=c.direction,w=Math.min(28,c.width_m);let done=false;
+   for(let d=-w/2+.3;d+.4<=w/2-.15;d+=.8){const q=(u,v)=>[x+dx*u-dz*v,z+dz*u+dx*v],poly=[q(-1.4,d),q(1.4,d),q(1.4,d+.4),q(-1.4,d+.4)];if(poly.every(a=>clear(...a)))done=!!drape(poly,.035,colors.white)||done;}
+   if(done)crossCount++;
+  }
+  const near=segments.map(s=>[distance(s,P.x,P.z),s]).filter(([d,s])=>d<radius&&s.p.mode==="vehicle").sort((a,b)=>a[0]-b[0]);
+  for(const [,s] of near){if(pos.length/9>=MAX)break;const p=s.p,w=p.width_m,major=/^(motorway|trunk|primary|secondary|tertiary)(?:_link)?$/.test(s.r.t),lanes=Math.min(8,p.visual_lanes||0);
+   for(let a=0;a<s.len;a+=4){const b=Math.min(s.len,a+4),m=(a+b)/2,[x,z]=point(s,m);if(Math.hypot(x-P.x,z-P.z)>radius||!clear(x,z))continue;
+    const junction=occupied(x,z,1,s.r,true),atCross=crossings.some(c=>Math.hypot(x-c.c[0],z-c.c[1])<4);
+    if(major&&!junction&&!atCross&&lanes>=2&&w/lanes>=2.15&&/^(asphalt|concrete)$/.test(p.surface)){
+     const center=p.direction==="oneway"?-1:p.forward_lanes&&p.backward_lanes&&p.forward_lanes+p.backward_lanes===lanes?p.backward_lanes:lanes%2===0?lanes/2:-1;
+     for(let i=1;i<lanes;i++){const d=-w/2+w*i/lanes;if(i===center){if(strip(s,a,b,d,.14,.035,colors.yellow))marks++;}else if(p.direction==="oneway"||center>0){let j=a;while(j<b-.01){const phase=(s.along+j)%7,end=Math.min(b,j+(phase<3?3-phase:7-phase));if(end-j<.0001)break;if(phase<3&&strip(s,j,end,d,.12,.035,colors.white))marks++;j=end;}}}
+     for(const side of [-1,1])if(strip(s,a,b,side*(w/2-.25),.12,.035,colors.white))marks++;
+    }
+    for(const [side,sw] of Object.entries(p.sidewalks)){if(sw.width_m<=0||atCross)continue;const sign=side==="right"?1:-1,d=sign*(w/2+.08),v=point(s,m,d),outer=point(s,m,sign*(w/2+sw.width_m));if(!clear(...v)||!clear(...outer)||occupied(v[0],v[1],.2,s.r)||occupied(outer[0],outer[1],.15,s.r))continue;
+     if(strip(s,a,b,d,.18,.10,colors.curb)){curbMetres+=b-a;for(let t=a;t<b-.001;t+=1){const u=Math.min(b,t+1),q=point(s,t,d-sign*.09),r=point(s,u,d-sign*.09),A=[q[0],ground(...q)+.015,q[1]],B=[r[0],ground(...r)+.015,r[1]],C=[r[0],ground(...r)+.10,r[1]],E=[q[0],ground(...q)+.10,q[1]];tri(A,B,C,colors.edge);tri(A,C,E,colors.edge);}}
+    }
+   }
+  }
+  if(mesh){K.scene.remove(mesh);mesh.geometry.dispose();}
+  const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(pos,3));g.setAttribute("color",new T.Float32BufferAttribute(col,3));g.computeVertexNormals();mesh=new T.Mesh(g,detailMat);mesh.name="city-road-detail";mesh.receiveShadow=true;K.scene.add(mesh);
+  Object.assign(status,{triangles:pos.length/9,marks,curbMetres:Math.round(curbMetres),crossings:crossCount});
+ }
+ rebuild();let t=0;K.onFrame(dt=>{if((t+=dt)>1){t=0;rebuild();}});
+});
+})();

@@ -55,3 +55,6 @@ The old ridge radius cap can cause coplanar layers for a large map. This round r
 
 ### Urban commerce candidate
 Restored all 15 original MIT reconstruction skill files and added urban-commerce.md. Added optional pinned dated SEMAS/OSM importer, storefront procedural kit and shop search/minimap. Real dataset and browser validation pending. No all-building street-view audit claimed. Previous nature/building candidate succeeded in run 47360394740 and Yongam release 47360768508. This commit stages the commerce candidate only; rollout requires successful verification.
+
+### Road and CC0 street asset candidate
+Integrates RPG Core road_profile.py at db34579f13b2514095555bad964c8bccb7e9b834, replaces flat road colors with continuous pavement and near detail, and loads six Gwanak CC0 GLBs using the MIT r160 loader. Original map and prior commerce release preserved. Adds common urban-road reconstruction reference. Browser staging, new Pages release and street-view surveys must be confirmed separately. No measured-width or all-road visual verification claim. Concurrent fictional Army seed remains intact.

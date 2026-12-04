@@ -1,0 +1,9 @@
+# City road rendering / 도시 도로 렌더링
+
+Run RPG Core road_evidence.py and road_profile.py before city assembly. Preserve all original road records and exact geometry joins. Tagged widths/lanes/surfaces are separate from illustrative defaults. Unresolved bridges/tunnels are not painted as fictitious at-grade roads.
+
+Adapt the Gwanak RPG road and streetscape techniques reviewed at 04d2075e33bbfd19a1270cadac0beeac6ec85c3d: continuous pavement, world-space surface texture, DEM triangle drape, near-detail batches and occupancy-aware prop placement. This is a city adapter, not a copy of campus coordinates. Use local terrain for the road surface, clipped near lane/crossing markings and decorative kerbs; raised kerbs do not establish accessible ramp or vehicle collision accuracy.
+
+Package the existing reviewed CC0 library, credits and asset manifest. Six Gwanak library GLBs (two benches, trash bin, planter, bike rack and bicycle_b) are loaded with the copied r160 MIT GLTFLoader and instanced. Mapped and illustrative placements are distinct. Retain Three.js MIT notices. Verify width, lanes, all-road reference views, bridge deck elevations, real-device performance and actual imagery separately. See skills/real-world-reconstruction/references/urban-roads.md.
+
+한국어: 실제 OSM 도로 속성, 지형과 포장을 연결하고 관악의 공용 에셋을 활용한다. 폭·보도·차선의 확인값과 추정값을 구분한다. 모든 도로의 실측 및 거리뷰 대조는 별도 조사 사항이다.

@@ -37,6 +37,7 @@ def build(stage,out):
     shops=json.loads((stage/"data/shops.json").read_text(encoding="utf-8"))
     if shops["report"]["total"]!=len(shops["shops"]):raise ValueError("Shop report mismatch")
     data["cityShops"]=shops["shops"]
+    if not all("road_profile" in r for r in data["r"]):raise ValueError("Run road_profile before city assembly")
     data["campus"]=[]
     bounds=data["bounds"];polys=[b["p"] for b in data["b"]]+[a["p"] for a in data["a"] if a["t"] in ("water","basin","reservoir","swimming_pool")]
     boxes=[(min(q[0] for q in p)-1,min(q[1] for q in p)-1,max(q[0] for q in p)+1,max(q[1] for q in p)+1,p) for p in polys if len(p)>=3]
@@ -80,6 +81,13 @@ def build(stage,out):
     marker="(top - y0) / 3.8 * ws"
     if s.count(marker)!=1:raise ValueError("Upstream facade API changed")
     s=s.replace(marker,"(b.fl > 0 ? b.fl : (top - y0) / 3.8) * ws")
+    # Single pavement texture and consistent DEM triangle interpolation.
+    start=s.index("    const RW = {")
+    end=s.index("    const groundTex =",start)
+    s=s[:start]+"    window.CityRoads.paint(g,D,TX,TZ,sx);\n"+s[end:]
+    marker="HV[k] * (1 - fu) * (1 - fv) + HV[k + 1] * fu * (1 - fv) + HV[k + GN] * (1 - fu) * fv + HV[k + GN + 1] * fu * fv - BASE"
+    if s.count(marker)!=1:raise ValueError("Upstream height interpolation changed")
+    s=s.replace(marker,"(fu+fv<=1?HV[k]+(HV[k+1]-HV[k])*fu+(HV[k+GN]-HV[k])*fv:HV[k+GN+1]+(HV[k+GN]-HV[k+GN+1])*(1-fu)+(HV[k+1]-HV[k+GN+1])*(1-fv))-BASE")
     # Widen the useful view range; move the old flat far plane below all terrain.
     for old,new in [('new T.Fog(SKY, 250, MOBILE ? 900 : 1500)','new T.Fog(SKY, 420, MOBILE ? 3000 : 4400)'),('0.5, 4000','0.8, 7000'),('(Z0 + Z1) / 2); scene.add(far);','(Z0 + Z1) / 2); far.position.y=-300; scene.add(far);')]:
         if s.count(old)!=1:raise ValueError("Upstream terrain API changed: "+old)
@@ -89,7 +97,34 @@ def build(stage,out):
     marker="let mtn = null;\n    {"
     if s.count(marker)!=1:raise ValueError("Upstream ridge API changed")
     s=s.replace(marker,"let mtn = null;\n    if (!K.D.surroundingTerrain) {")
+    for old,new in [
+        ("const w = RW[r.t]; if (!w || r.tu) continue;","const w = r.road_profile?.width_m ?? RW[r.t]; if (!w || r.tu || (r.road_profile && !r.road_profile.detail && r.road_profile.mode!==\"water\")) continue;"),
+        ("(w + 1.6) * msx","(w + 1.6 + 2*Math.max(r.road_profile?.sidewalks?.left?.width_m||0,r.road_profile?.sidewalks?.right?.width_m||0)) * msx"),
+        ("STREET.test(r.t) && !r.tu","STREET.test(r.t) && r.road_profile?.detail && !r.tu"),
+        ("(RW[r.t] || 6) / 2 + 2.2","(r.road_profile?.width_m || RW[r.t] || 6) / 2 + Math.max(r.road_profile?.sidewalks?.left?.width_m||0,r.road_profile?.sidewalks?.right?.width_m||0) + 1.2")
+    ]:
+        if s.count(old)!=1:raise ValueError("Upstream nature road API changed: "+old)
+        s=s.replace(old,new)
     nature.write_text(s,encoding="utf-8")
+    route=out/"school-routes.js";s=route.read_text(encoding="utf-8")
+    for old,new in [
+        ("const w = WIDTH[r.t]; if (!w || r.tu) continue;","const w = r.road_profile?.width_m ?? WIDTH[r.t]; if (!w || r.tu || (r.road_profile && !r.road_profile.detail)) continue;"),
+        ("LOOP_TYPES.test(r.t) && r.p.length > 1","LOOP_TYPES.test(r.t) && r.road_profile?.detail && r.p.length > 1")
+    ]:
+        if s.count(old)!=1:raise ValueError("Upstream route API changed: "+old)
+        s=s.replace(old,new)
+    route.write_text(s,encoding="utf-8")
+    lamps=out/"campus-lamps.js";s=lamps.read_text(encoding="utf-8")
+    for old,new in [
+        ("if (!rx.test(r.t) || !r.p || r.p.length < 2) continue;","if (!rx.test(r.t) || !r.road_profile?.detail || !r.p || r.p.length < 2) continue;"),
+        ("K.roadWidth && K.roadWidth(r.t) ? K.roadWidth(r.t) / 2 + 1.1 : r.t === \"service\" ? 3.2 : 5","r.road_profile.width_m/2+Math.max(r.road_profile.sidewalks.left.width_m,r.road_profile.sidewalks.right.width_m)+.55"),
+        ("const cell = Math.round(x / 20)","if (!K.cityRoads.clear(x,z) || K.cityRoads.occupied(x,z,.3)) continue; const cell = Math.round(x / 20)"),
+        ("if (fl.length) {","if (false && fl.length) {"),
+        ("K.lamps = { count: spots.length, pools, halos };","K.lamps = { count: spots.length, pools, halos, spots };")
+    ]:
+        if s.count(old)!=1:raise ValueError("Upstream lamp API changed: "+old)
+        s=s.replace(old,new)
+    lamps.write_text(s,encoding="utf-8")
     clock=out/"campus-clock.js";s=clock.read_text(encoding="utf-8")
     for old,new in [("START=8*60+20","START=11*60"),("#b9d8ef","#c4dff2"),("#df9c78","#e9b99a"),("clamp(warm,0,1)*.72","clamp(warm,0,1)*.32"),("clamp(warm,0,1)*.65","clamp(warm,0,1)*.40")]:
         if s.count(old)!=1:raise ValueError("Upstream clock API changed: "+old)
@@ -100,9 +135,11 @@ def build(stage,out):
     dump(out/"campus.json",data);dump(out/"places.json",places);dump(out/"world.json",world);dump(out/"shops.json",{"sources":shops["sources"],"report":shops["report"]})
     # Carry data lineage with the preview; it must not depend on transient runner logs.
     (out/"provenance").mkdir()
-    for name in ("staging-provenance.json","dem-provenance.json","city-classification.json","road-evidence.json","height-evidence.json","surrounding-dem-provenance.json"):
+    for name in ("staging-provenance.json","dem-provenance.json","city-classification.json","road-evidence.json","height-evidence.json","surrounding-dem-provenance.json","road-profile.json"):
         shutil.copy2(stage/"data"/name,out/"provenance"/name)
     shutil.copy2(ROOT/"upstream-revision.txt",out/"provenance"/"upstream-revision.txt")
+    shutil.copytree(ROOT/"models",out/"models")
+    shutil.copy2(ROOT/"assets-manifest.json",out/"provenance"/"assets-manifest.json")
     dump(out/"city-build.json",{"source":"pinned university-compatible engine","status":"unverified-preview","provenance":"provenance/","road_evidence":"provenance/road-evidence.json","spawn_osm_way":spawn[1],"spawn":spawn[0],"height_sources":{k:sum(b["hs"]==k for b in data["b"]) for k in ("height","levels","default")},"features":{"combat":False,"vehicles":False,"multiplayer":False,"terrain":True}})
     print("Assembled city runtime:",world["id"],"spawn way",spawn[1],"buildings",len(data["b"]))
 if __name__=="__main__":
