@@ -1,0 +1,4 @@
+interface:
+  display_name: "Real-world Reconstruction"
+  short_description: "Rebuild and verify places using maps and real photographs"
+  default_prompt: "$real-world-reconstruction Check every building and route on the current map against real sources, fix the differences, and verify the changes from the same viewpoints."
