@@ -1,0 +1,62 @@
+name: Stage Yongam real terrain
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/stage-yongam.yml'
+      - 'tools/check_staged_map.py'
+permissions:
+  contents: read
+concurrency:
+  group: stage-yongam
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install map dependencies
+        run: python -m pip install Pillow numpy
+      - name: Verify pinned inputs and unit tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          clone_revision() {
+            git init "$1"
+            git -C "$1" remote add origin "https://github.com/yj-yu/$2.git"
+            git -C "$1" fetch --depth=1 origin "$3"
+            git -C "$1" checkout --detach FETCH_HEAD
+            test "$(git -C "$1" rev-parse HEAD)" = "$3"
+          }
+          clone_revision "$RUNNER_TEMP/core" rpg-core 840ff8508033d995ad2736a08eed8fd4f9cd1acd
+          clone_revision "$RUNNER_TEMP/yongam" yongam-rpg 1588e8960160b70a442c48a4be0820ffdb000033
+          (cd "$RUNNER_TEMP/core" && python -m unittest discover -s tests)
+          python tools/verify_assets.py
+      - name: Stage preserved geography and acquire actual DEM
+        shell: bash
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/city-stage"
+          source="$RUNNER_TEMP/yongam"
+          python "$RUNNER_TEMP/core/tools/prepare_city.py" examples/city-world.json "$source/data/raw-osm.osm.gz" "$stage"
+          sha256sum "$source/data/raw-osm.osm.gz"
+          for f in "$source"/data/raw-relation-*.osm.gz; do
+            name=$(basename "$f" .gz)
+            gzip -dc "$f" > "$stage/data/raw/osm/t-$name"
+          done
+          cp "$source/data/places.json" "$stage/data/places.json"
+          python "$RUNNER_TEMP/core/tools/fetch_dem.py" "$stage"
+          cp upstream/tools/build_campus.py "$stage/tools/build_campus.py"
+          python "$stage/tools/build_campus.py"
+          python tools/check_staged_map.py "$stage"
+      - name: Upload staged map and evidence, not a game deployment
+        uses: actions/upload-artifact@v4
+        with:
+          name: yongam-staged-map
+          path: ${{ runner.temp }}/city-stage/
+          retention-days: 7

@@ -16,3 +16,7 @@ Record each round: date, source SHA, target SHA, changed modules, commands, pass
 ## Ownership
 
 Use the existing architecture document. RPG Core is optional, not a mandatory runtime dependency. New city worlds do not require changing university games.
+
+## 2026-12-04 staging work
+
+Added the real-terrain staging workflow and map structure/provenance checker, using pinned RPG Core and Yongam source revisions. No deployment is triggered by this workflow. Check the Actions result before claiming map generation success; unit fixtures are not real terrain. Existing Yongam runtime unchanged.
