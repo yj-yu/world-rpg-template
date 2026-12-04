@@ -6,6 +6,9 @@ on:
     paths:
       - '.github/workflows/stage-yongam.yml'
       - 'tools/check_staged_map.py'
+      - 'tools/build_city.py'
+      - 'tools/smoke_city.cjs'
+      - 'city/**'
 permissions:
   contents: read
 concurrency:
@@ -55,6 +58,24 @@ jobs:
           python "$stage/tools/build_campus.py"
           python "$RUNNER_TEMP/core/tools/classify_city.py" "$stage"
           python tools/check_staged_map.py "$stage"
+      - name: Assemble city engine
+        run: |
+          python tools/build_city.py "$RUNNER_TEMP/city-stage" "$RUNNER_TEMP/city-preview"
+          for f in "$RUNNER_TEMP/city-preview/"*.js; do node --check "$f"; done
+      - name: Install browser test runtime
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser-qa" playwright@1.51.1
+          "$RUNNER_TEMP/browser-qa/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Test desktop and mobile city boot
+        run: NODE_PATH="$RUNNER_TEMP/browser-qa/node_modules" node tools/smoke_city.cjs "$RUNNER_TEMP/city-preview" "$RUNNER_TEMP/city-qa"
+      - name: Upload city runtime and screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: yongam-city-preview
+          path: |
+            ${{ runner.temp }}/city-preview/
+            ${{ runner.temp }}/city-qa/
+          retention-days: 7
       - name: Upload staged map and evidence, not a game deployment
         uses: actions/upload-artifact@v4
         with:
