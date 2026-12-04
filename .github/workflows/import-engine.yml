@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/import-engine.yml'
+      - 'tools/verify_assets.py'
 permissions:
   contents: write
 concurrency:

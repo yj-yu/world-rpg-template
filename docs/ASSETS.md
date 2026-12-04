@@ -9,7 +9,7 @@ The import workflow is designed to copy the following from the reviewed public `
 | models/cc0/lib/ | 37 GLB models: furniture, bicycles, animals, plants, street props | CC0-1.0 per library.json |
 | models/cc0/ | catalog, credits, basketball and net assets | CC0 per credits |
 | models/kenney/city/ | 7 road/construction/utility props in JSON format | Kenney CC0 |
-| models/kenney/nature/ | 22 vegetation, rock and ground props in JSON format | Kenney CC0 |
+| models/kenney/nature/ | 21 vegetation, rock and ground props in JSON format | Kenney CC0 |
 
 The catalog contains creator, source URL, dimensions, byte size and triangle count. The verifier checks GLB headers, lengths, licenses, pack counts and SHA-256, and writes `assets-manifest.json`. Preserve original credit files. Do not copy campus logos, school-specific landmarks, music, textures, people or photos merely because they are publicly hosted.
 

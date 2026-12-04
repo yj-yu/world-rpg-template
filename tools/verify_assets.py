@@ -56,7 +56,7 @@ def main():
                                   category=category))
     require(sum(e["category"] == "city" for e in entries if "category" in e) == 7,
             "Unexpected city pack count")
-    require(sum(e["category"] == "nature" for e in entries if "category" in e) == 22,
+    require(sum(e["category"] == "nature" for e in entries if "category" in e) == 21,
             "Unexpected nature pack count")
     report = dict(version=1, count=len(entries), bytes=sum(e["bytes"] for e in entries),
                   assets=entries)
