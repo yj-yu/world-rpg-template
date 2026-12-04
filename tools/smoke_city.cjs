@@ -35,6 +35,22 @@ for(const [name,opts] of [["desktop",{viewport:{width:1280,height:800}}],["mobil
   return [f(s,0,4,3,.18,()=>true),!f(s,0,4,3,.18,(x)=>x<3.9),!f(s,0,4,3,.18,(x,z)=>z<3.08),!f(s,0,4,3,.18,x=>Math.abs(x-1)>.01),!f(s,4,0,3,.18,()=>true),!f(s,0,4,3,0,()=>true)];
  });
  assert(ribbonChecks.every(Boolean)&&[roads.markRejected,roads.curbRejected].every(x=>Number.isInteger(x)&&x>=0),"Road ribbon sampling regression "+JSON.stringify(ribbonChecks));
+ const detailChecks=await page.evaluate(()=>{
+  const R=window.__g.cityRoads,P=window.__g.player.pos,H=window.CityRoads,results=[];
+  for(const [x,z] of [[P.x,P.z],[P.x+290,P.z-130],[P.x-400,P.z+310]])for(const radius of [310,520]){
+   const old=R.segmentsList.map(s=>[H.segmentDistance(s,x,z),s]).filter(([d,s])=>d<radius&&s.p.mode==="vehicle").sort((a,b)=>a[0]-b[0]);
+   const now=R.detailCandidates(x,z,radius);
+   let same=old.length===now.length&&old.every((v,i)=>v[1]===now[i][1]&&v[0]===now[i][0]);
+   for(const [,s] of old){
+    const chunks=(start,end)=>{const a=[];for(let t=start;t<end;t+=4){const m=(t+Math.min(s.len,t+4))/2;if(Math.hypot(s.a[0]+s.dx*m-x,s.a[1]+s.dz*m-z)<=radius)a.push(t)}return a.join(",")};
+    same=same&&chunks(0,s.len)===chunks(...H.detailChunkRange(s,x,z,radius));
+   }
+   results.push({same,segments:old.length});
+  }
+  return results;
+ });
+ assert(detailChecks.every(q=>q.same)&&detailChecks.some(q=>q.segments>0),"Road detail spatial LOD mismatch "+JSON.stringify(detailChecks));
+ console.log("city detail LOD",JSON.stringify(detailChecks));
  const laneTests=await page.evaluate(()=>{const l=window.CityRoads.laneLayout;const p={width_m:19.5,visual_lanes:6,direction:"twoway",forward_lanes:2,backward_lanes:3,shared_lanes:1};return {six:l(p),one:l({...p,width_m:9,visual_lanes:3,direction:"oneway"}),two:l({...p,width_m:6,visual_lanes:2,forward_lanes:1,backward_lanes:1,shared_lanes:0})};});
  assert.equal(laneTests.six.length,5);assert.deepEqual(laneTests.six.filter(x=>x.solid).map(x=>x.index),[3,4]);assert(laneTests.one.length===2&&laneTests.one.every(x=>x.color==="white"));assert(laneTests.two.length===1&&laneTests.two[0].color==="yellow");
  assert(roads.records===before.roadCount&&roads.painted===roads.expected&&roads.painted>0&&roads.triangles===roads.meshTriangles&&roads.triangles>0&&roads.crossings<=roads.sourceCrossings,"Road render profile mismatch "+JSON.stringify(roads));

@@ -50,7 +50,28 @@ function ribbonClear(s,a,b,d,w,allowed){
  }
  return true;
 }
-window.CityRoads={laneLayout,corridorOccupied,ribbonClear,paint(g,D,TX,TZ,sx){
+// Reuse the existing road occupancy grid for detail LOD. Preserve exact
+// distance filtering and original source order for equal distances (mesh cap).
+function segmentDistance(s,x,z){
+ const t=clamp((x-s.a[0])*s.dx+(z-s.a[1])*s.dz,0,s.len);
+ return Math.hypot(x-s.a[0]-t*s.dx,z-s.a[1]-t*s.dz);
+}
+function detailSegments(grid,cell,x,z,radius){
+ const candidates=new Set();
+ for(let i=Math.floor((x-radius)/cell);i<=Math.floor((x+radius)/cell);i++)
+  for(let j=Math.floor((z-radius)/cell);j<=Math.floor((z+radius)/cell);j++)
+   for(const s of grid.get(i+","+j)||[])if(s.p.mode==="vehicle")candidates.add(s);
+ return Array.from(candidates,s=>[segmentDistance(s,x,z),s]).filter(([d])=>d<radius)
+  .sort((a,b)=>a[0]-b[0]||a[1].order-b[1].order);
+}
+// Bound the existing 4 m strip iteration around the player projection.
+// Keep source-aligned 4 m starts, final partial chunk and dash phase unchanged.
+// Extra one-chunk margin makes this conservative even at exact boundaries.
+function detailChunkRange(s,x,z,radius){
+ const t=(x-s.a[0])*s.dx+(z-s.a[1])*s.dz;
+ return [Math.max(0,Math.floor((t-radius-4)/4)*4),Math.min(s.len,t+radius+4)];
+}
+window.CityRoads={laneLayout,corridorOccupied,ribbonClear,segmentDistance,detailSegments,detailChunkRange,paint(g,D,TX,TZ,sx){
  const cv=document.createElement("canvas"),scale=Math.min(1,2048/Math.max(g.canvas.width,g.canvas.height));
  cv.width=Math.max(1,Math.round(g.canvas.width*scale));cv.height=Math.max(1,Math.round(g.canvas.height*scale));
  const mg=cv.getContext("2d");mg.fillStyle="#000";mg.fillRect(0,0,cv.width,cv.height);mg.scale(cv.width/g.canvas.width,cv.height/g.canvas.height);
@@ -90,19 +111,19 @@ K.onBuilt(()=>{
  const grid=new Map(),segments=[],key=(i,j)=>i+","+j;
  for(const r of D.r){const p=r.road_profile;if(!p.detail)continue;let along=0;
   for(let i=1;i<r.p.length;i++){const a=r.p[i-1],b=r.p[i],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);if(len<.05)continue;
-   const s={r,p,a,dx:dx/len,dz:dz/len,nx:-dz/len,nz:dx/len,len,along};along+=len;segments.push(s);
+   const s={r,p,a,dx:dx/len,dz:dz/len,nx:-dz/len,nz:dx/len,len,along,order:segments.length};along+=len;segments.push(s);
    const pad=p.width_m/2+Math.max(p.sidewalks?.left?.width_m||0,p.sidewalks?.right?.width_m||0)+6;
    for(let i=Math.floor((Math.min(a[0],b[0])-pad)/cell);i<=Math.floor((Math.max(a[0],b[0])+pad)/cell);i++)for(let j=Math.floor((Math.min(a[1],b[1])-pad)/cell);j<=Math.floor((Math.max(a[1],b[1])+pad)/cell);j++){const id=key(i,j),q=grid.get(id)||[];q.push(s);grid.set(id,q);}
   }
  }
- const distance=(s,x,z)=>{const t=clamp((x-s.a[0])*s.dx+(z-s.a[1])*s.dz,0,s.len);return Math.hypot(x-s.a[0]-t*s.dx,z-s.a[1]-t*s.dz)};
+ const distance=segmentDistance;
  const nearby=(x,z)=>grid.get(key(Math.floor(x/cell),Math.floor(z/cell)))||[];
  const occupied=(x,z,pad=0,skip=null,motorOnly=false)=>nearby(x,z).some(s=>s.r!==skip&&(!motorOnly||s.p.mode==="vehicle")&&distance(s,x,z)<s.p.width_m/2+pad);
  const pedestrianOccupied=(x,z,pad=0)=>nearby(x,z).some(s=>corridorOccupied(s,x,z,pad));
  const [x0,z0,x1,z1]=D.bounds,N=D.hm.n,gx=(x1-x0)/(N-1),gz=(z1-z0)/(N-1),ga=K.ground.geometry.attributes.position;
  function ground(x,z){const u=clamp((x-x0)/gx,0,N-1),v=clamp((z-z0)/gz,0,N-1),i=Math.min(N-2,Math.floor(u)),j=Math.min(N-2,Math.floor(v)),a=u-i,b=v-j,A=ga.getY(j*N+i),B=ga.getY(j*N+i+1),C=ga.getY((j+1)*N+i),E=ga.getY((j+1)*N+i+1);return a+b<=1?A+(B-A)*a+(C-A)*b:E+(C-E)*(1-a)+(B-E)*(1-b);}
  const clear=(x,z)=>x>x0+1&&x<x1-1&&z>z0+1&&z<z1-1&&!K.buildingAt(x,z)&&K.waterAt?.(x,z)==null;
- const status=K.cityRoads={painted,profiles:D.r.length,segments:segments.length,triangles:0,marks:0,curbMetres:0,crossings:0,markRejected:0,curbRejected:0,occupied,pedestrianOccupied,ground,clear,segmentsList:segments,provenance:"tagged-plus-illustrative"};
+ const status=K.cityRoads={painted,profiles:D.r.length,segments:segments.length,triangles:0,marks:0,curbMetres:0,crossings:0,markRejected:0,curbRejected:0,occupied,pedestrianOccupied,ground,clear,segmentsList:segments,detailCandidates:(x,z,r)=>detailSegments(grid,cell,x,z,r),provenance:"tagged-plus-illustrative"};
  const colors={white:new T.Color("#eeede5"),yellow:new T.Color("#e7b137"),curb:new T.Color("#b9b5ab"),edge:new T.Color("#8e8980")},MAX=low?28000:64000;
  const detailMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.95,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2});
  let pos=[],col=[],mesh,last;
@@ -131,9 +152,10 @@ K.onBuilt(()=>{
    for(let d=-w/2+.3;d+.4<=w/2-.15;d+=.8){const q=(u,v)=>[x+dx*u-dz*v,z+dz*u+dx*v],poly=[q(-1.4,d),q(1.4,d),q(1.4,d+.4),q(-1.4,d+.4)];if(poly.every(a=>clear(...a)))done=!!drape(poly,.035,colors.white)||done;}
    if(done)crossCount++;
   }
-  const near=segments.map(s=>[distance(s,P.x,P.z),s]).filter(([d,s])=>d<radius&&s.p.mode==="vehicle").sort((a,b)=>a[0]-b[0]);
+  const near=detailSegments(grid,cell,P.x,P.z,radius);
   for(const [,s] of near){if(pos.length/9>=MAX)break;const p=s.p,w=p.width_m,major=/^(motorway|trunk|primary|secondary|tertiary)(?:_link)?$/.test(s.r.t),lanes=laneLayout(p),drawLanes=major||(p.effective_lanes||0)>=2;
-   for(let a=0;a<s.len;a+=4){const b=Math.min(s.len,a+4),m=(a+b)/2,[x,z]=point(s,m);if(Math.hypot(x-P.x,z-P.z)>radius||!clear(x,z))continue;
+   const [start,end]=detailChunkRange(s,P.x,P.z,radius);
+   for(let a=start;a<end;a+=4){const b=Math.min(s.len,a+4),m=(a+b)/2,[x,z]=point(s,m);if(Math.hypot(x-P.x,z-P.z)>radius||!clear(x,z))continue;
     const junction=occupied(x,z,1,s.r,true),atCross=nearCross(x,z);
     if(drawLanes&&!junction&&!atCross&&lanes.length&&/^(asphalt|concrete)$/.test(p.surface)){
      const allowed=(x,z)=>clear(x,z)&&!nearCross(x,z)&&!occupied(x,z,.7,s.r,true);
