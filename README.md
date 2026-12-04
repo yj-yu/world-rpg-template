@@ -6,6 +6,12 @@ ETAVERSE의 도시·마을 제작 템플릿입니다. 기존 대학 RPG의 검�
 
 **현재 상태 / Status:** 개발 중입니다. 공개 호환 엔진 원본과 CC0 에셋 67종의 복제 및 파일 검증을 완료했으며, 도시 런타임 및 실제 플레이 검증이 완료되기 전에는 완성된 게임이나 원클릭 생성기로 표시하지 않습니다. `upstream/`은 참고용 캠퍼스 원본이지 도시 배포물이 아닙니다.
 
+## 도시 실행판 / City preview
+
+[Stage Yongam real terrain](https://github.com/yj-yu/world-rpg-template/actions/workflows/stage-yongam.yml) regenerates the pinned real map and assembles the copied engine via `python tools/build_city.py STAGE NEW_OUTPUT`. The output is a static preview; serve it with `python -m http.server 8080 --directory NEW_OUTPUT`. The workflow publishes an explicitly unverified build even if browser QA is blocked; only a successful desktop/mobile smoke test produces the tested preview artifact. Do not replace an existing public game on assembly success alone. Review code licenses and the feature regressions in HANDOFF before migration.
+
+실제 지도 스테이징 후 별도 폴더에 도시 엔진을 조립합니다. 검증 전 빌드와 브라우저 검사 성공 빌드를 구분하며, 기존 공개 게임은 그대로 유지합니다. 실제 경로 탐색 대신 목적지 직선거리를 표시하고, 좌표가 확인되지 않은 장소는 이동 대상으로 선택할 수 없습니다.
+
 ## 개발 시작 / Start building
 
 1. [AGENTS.md](AGENTS.md)와 [인계 문서](HANDOFF.md)를 읽습니다.

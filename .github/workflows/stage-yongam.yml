@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   stage:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -62,6 +62,12 @@ jobs:
         run: |
           python tools/build_city.py "$RUNNER_TEMP/city-stage" "$RUNNER_TEMP/city-preview"
           for f in "$RUNNER_TEMP/city-preview/"*.js; do node --check "$f"; done
+      - name: Upload assembled runtime (not release-approved)
+        uses: actions/upload-artifact@v4
+        with:
+          name: yongam-city-build-unverified
+          path: ${{ runner.temp }}/city-preview/
+          retention-days: 7
       - name: Install browser test runtime
         run: |
           npm install --prefix "$RUNNER_TEMP/browser-qa" playwright@1.51.1
@@ -76,9 +82,19 @@ jobs:
             ${{ runner.temp }}/city-preview/
             ${{ runner.temp }}/city-qa/
           retention-days: 7
+      - name: Upload browser diagnostics even on test failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yongam-city-diagnostics
+          path: ${{ runner.temp }}/city-qa/
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Upload staged map and evidence, not a game deployment
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: yongam-staged-map
           path: ${{ runner.temp }}/city-stage/
+          if-no-files-found: ignore
           retention-days: 7

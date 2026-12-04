@@ -11,8 +11,8 @@
     const q=$("place-search").value.toLocaleLowerCase(),list=$("place-list");list.replaceChildren();
     for(const p of places){if(![p.name.ko,p.name.en].join(" ").toLocaleLowerCase().includes(q))continue;
       const b=document.createElement("button"),t=document.createElement("span"),s=document.createElement("small");
-      t.textContent=name(p);s.textContent=p.coordinates?L("길 안내","Set destination"):L("위치 확인 중","Location unverified");b.disabled=!p.coordinates;b.append(t,s);
-      b.onclick=()=>{destination=p;$("places").close();K.player.clearInput();};list.append(b);
+      t.textContent=name(p);s.textContent=p.coordinates?L("목적지 표시","Mark destination"):L("위치 확인 중","Location unverified");b.disabled=!p.coordinates;b.append(t,s);
+      b.onclick=()=>{destination=p;$("b-clear").hidden=false;$("places").close();K.player.clearInput();};list.append(b);
     }
   }
   function nearCard(){
@@ -37,12 +37,12 @@
     const P=K.player;
     document.title=L(S.full[0],S.full[1])+" RPG";txt("world-name",L(S.full[0],S.full[1]));
     txt("quality-note",L("실제 지도·고도 / 건물 외관·높이 일부 추정","Real map and terrain / some estimated buildings"));
-    txt("b-places",L("장소","Places"));txt("b-lang",I18N.lang==="en"?"한국어":"English");txt("b-hub",L("세계 허브","World hub"));txt("places-title",L("동네 탐험","Explore the neighborhood"));txt("places-close",L("닫기","Close"));txt("b-jump",L("점프","Jump"));
+    txt("b-places",L("장소","Places"));txt("b-clear",L("목적지 해제","Clear target"));$("b-clear").onclick=()=>{destination=null;$("b-clear").hidden=true;};txt("b-lang",I18N.lang==="en"?"한국어":"English");txt("b-hub",L("세계 허브","World hub"));txt("places-title",L("동네 탐험","Explore the neighborhood"));txt("places-close",L("닫기","Close"));txt("b-jump",L("점프","Jump"));
     $("place-search").placeholder=L("장소 검색","Search places");$("b-lang").onclick=()=>{const u=new URL(location.href);u.searchParams.set("lang",I18N.lang==="en"?"ko":"en");location.href=u.href;};
     $("b-places").onclick=()=>{P.clearInput();drawPlaces();$("places").showModal();};$("places-close").onclick=()=>$("places").close();$("place-search").oninput=drawPlaces;
     $("b-punch").hidden=true;if(K.mobile||matchMedia("(pointer:coarse)").matches){$("b-jump").hidden=false;$("b-jump").onclick=()=>P.cityJump();}
     K.on("act",nearCard);K.on("close",()=>{$("card").hidden=true;});
     fetch("places.json").then(r=>{if(!r.ok)throw Error("places "+r.status);return r.json()}).then(j=>{places=j.places;drawPlaces();K.cityPlacesReady=true;}).catch(e=>{console.error(e);});
-    let t=0;K.onFrame(dt=>{K.humanGait?.(P.mesh,P.gaitPhase||0,P.run,P.jumping,P.gaitAmount||0);if((t+=dt)<.25)return;t=0;mini();txt("position",L("표고 ","Elevation ")+(P.pos.y+K.BASE).toFixed(1)+" m");txt("hint",destination?name(destination)+"  "+Math.round(Math.hypot(destination.local[0]-P.pos.x,destination.local[1]-P.pos.z))+" m":L("WASD 이동 · Shift 달리기 · Space 점프 · E 정보","WASD move · Shift run · Space jump · E info"));});
+    let t=0;K.onFrame(dt=>{K.humanGait?.(P.mesh,P.gaitPhase||0,P.run,P.jumping,P.gaitAmount||0);if((t+=dt)<.25)return;t=0;mini();txt("position",L("표고 ","Elevation ")+(P.pos.y+K.BASE).toFixed(1)+" m");txt("hint",destination?name(destination)+" / "+L("직선거리 ","Straight-line ")+Math.round(Math.hypot(destination.local[0]-P.pos.x,destination.local[1]-P.pos.z))+" m":L("WASD 이동 / Shift 달리기 / Space 점프 / E 정보","WASD move / Shift run / Space jump / E info"));});
   });
 })();
