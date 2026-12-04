@@ -1,0 +1,40 @@
+name: Import pinned university engine
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/import-engine.yml'
+permissions:
+  contents: write
+concurrency:
+  group: engine-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy verified upstream revision
+        shell: bash
+        run: |
+          set -euo pipefail
+          upstream="$RUNNER_TEMP/upstream"
+          git init "$upstream"
+          git -C "$upstream" remote add origin https://github.com/yj-yu/univ-rpg-template.git
+          git -C "$upstream" fetch --depth=1 origin 79e44fdaaad9b91ca4a8b50a0e54406e93bdee4e
+          git -C "$upstream" checkout --detach FETCH_HEAD
+          test "$(git -C "$upstream" rev-parse HEAD)" = 79e44fdaaad9b91ca4a8b50a0e54406e93bdee4e
+          mkdir -p upstream
+          git -C "$upstream" archive HEAD | tar -xf - -C upstream
+          test -s upstream/world.js
+          test -s upstream/three.min.js
+          test -s upstream/index.html
+          # Keep upstream as a reference snapshot, not a published city.
+          printf '%s\n' '79e44fdaaad9b91ca4a8b50a0e54406e93bdee4e' > upstream-revision.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f upstream upstream-revision.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Import pinned university RPG engine snapshot"
+            git push origin HEAD:main
+          fi
