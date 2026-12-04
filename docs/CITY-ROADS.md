@@ -16,3 +16,6 @@ The existing road index now includes the asymmetric sidewalk width. Street props
 
 ## Minimap continuity / 미니맵 연결성
 Long mapped polylines are culled by cached full-route bounds rather than their first node. Grade-separated roads whose elevation is unresolved appear as dashed blue-gray lines, not confirmed traversable surfaces. Destination arrows intersect the inset frame along their actual straight-line bearing. The map does not provide a route or establish bridge accessibility. Korean and English tooltip/accessible description explain these conventions.
+
+## Junction and kerb ribbon screening / 교차로와 연석 간섭 개선
+Previous marking and kerb decisions used a single midpoint. The existing renderer now checks the actual strip centre and both edges at intervals of at most 1.25 m, including endpoints, against mapped junctions, buildings, water and eligible crossings. Kerbs also screen the outer sidewalk edge and other mapped at-grade routes. Unsafe decorative strips are omitted, not relocated; counters expose rejected strips. Sampling is conservative and does not prove continuous obstacle-free geometry or accessible ramps. No new measured width or survey evidence is introduced. Existing terrain drape, batched geometry and profiles are preserved.

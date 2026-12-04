@@ -35,7 +35,22 @@ function corridorOccupied(s,x,z,pad=0){
  const t=clamp(dx*s.dx+dz*s.dz,0,s.len);
  return Math.hypot(dx-s.dx*t,dz-s.dz*t)<half;
 }
-window.CityRoads={laneLayout,corridorOccupied,paint(g,D,TX,TZ,sx){
+// A strip can cross a junction or path even when its midpoint is clear.
+ // Sample the actual ribbon (centre and both edges) at bounded intervals.
+ // This is a conservative visual check, not a surveyed curb or ramp.
+function ribbonClear(s,a,b,d,w,allowed){
+ if(![a,b,d,w].every(Number.isFinite)||b<=a||w<=0)return false;
+ const n=Math.max(1,Math.ceil((b-a)/1.25));
+ for(let i=0;i<=n;i++){
+  const t=a+(b-a)*i/n;
+  for(const q of [d-w/2,d,d+w/2]){
+   const x=s.a[0]+s.dx*t+s.nx*q,z=s.a[1]+s.dz*t+s.nz*q;
+   if(!allowed(x,z))return false;
+  }
+ }
+ return true;
+}
+window.CityRoads={laneLayout,corridorOccupied,ribbonClear,paint(g,D,TX,TZ,sx){
  const cv=document.createElement("canvas"),scale=Math.min(1,2048/Math.max(g.canvas.width,g.canvas.height));
  cv.width=Math.max(1,Math.round(g.canvas.width*scale));cv.height=Math.max(1,Math.round(g.canvas.height*scale));
  const mg=cv.getContext("2d");mg.fillStyle="#000";mg.fillRect(0,0,cv.width,cv.height);mg.scale(cv.width/g.canvas.width,cv.height/g.canvas.height);
@@ -87,7 +102,7 @@ K.onBuilt(()=>{
  const [x0,z0,x1,z1]=D.bounds,N=D.hm.n,gx=(x1-x0)/(N-1),gz=(z1-z0)/(N-1),ga=K.ground.geometry.attributes.position;
  function ground(x,z){const u=clamp((x-x0)/gx,0,N-1),v=clamp((z-z0)/gz,0,N-1),i=Math.min(N-2,Math.floor(u)),j=Math.min(N-2,Math.floor(v)),a=u-i,b=v-j,A=ga.getY(j*N+i),B=ga.getY(j*N+i+1),C=ga.getY((j+1)*N+i),E=ga.getY((j+1)*N+i+1);return a+b<=1?A+(B-A)*a+(C-A)*b:E+(C-E)*(1-a)+(B-E)*(1-b);}
  const clear=(x,z)=>x>x0+1&&x<x1-1&&z>z0+1&&z<z1-1&&!K.buildingAt(x,z)&&K.waterAt?.(x,z)==null;
- const status=K.cityRoads={painted,profiles:D.r.length,segments:segments.length,triangles:0,marks:0,curbMetres:0,crossings:0,occupied,pedestrianOccupied,ground,clear,segmentsList:segments,provenance:"tagged-plus-illustrative"};
+ const status=K.cityRoads={painted,profiles:D.r.length,segments:segments.length,triangles:0,marks:0,curbMetres:0,crossings:0,markRejected:0,curbRejected:0,occupied,pedestrianOccupied,ground,clear,segmentsList:segments,provenance:"tagged-plus-illustrative"};
  const colors={white:new T.Color("#eeede5"),yellow:new T.Color("#e7b137"),curb:new T.Color("#b9b5ab"),edge:new T.Color("#8e8980")},MAX=low?28000:64000;
  const detailMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.95,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2});
  let pos=[],col=[],mesh,last;
@@ -108,8 +123,9 @@ K.onBuilt(()=>{
  const point=(s,t,d=0)=>[s.a[0]+s.dx*t+s.nx*d,s.a[1]+s.dz*t+s.nz*d];
  const strip=(s,a,b,d,w,lift,c)=>drape([point(s,a,d-w/2),point(s,b,d-w/2),point(s,b,d+w/2),point(s,a,d+w/2)],lift,c);
  const crossings=(D.roadCrossings||[]).filter(c=>c.render);
+ const nearCross=(x,z)=>crossings.some(c=>Math.hypot(x-c.c[0],z-c.c[1])<4);
  function rebuild(){
-  const P=K.player?.pos;if(!P||last&&Math.hypot(P.x-last[0],P.z-last[1])<95)return;last=[P.x,P.z];pos=[];col=[];let marks=0,curbMetres=0,crossCount=0;
+  const P=K.player?.pos;if(!P||last&&Math.hypot(P.x-last[0],P.z-last[1])<95)return;last=[P.x,P.z];pos=[];col=[];let marks=0,curbMetres=0,crossCount=0,markRejected=0,curbRejected=0;
   for(const c of crossings){const [x,z]=c.c;if(Math.hypot(x-P.x,z-P.z)>radius||!clear(x,z))continue;
    const [dx,dz]=c.direction,w=Math.min(28,c.width_m);let done=false;
    for(let d=-w/2+.3;d+.4<=w/2-.15;d+=.8){const q=(u,v)=>[x+dx*u-dz*v,z+dz*u+dx*v],poly=[q(-1.4,d),q(1.4,d),q(1.4,d+.4),q(-1.4,d+.4)];if(poly.every(a=>clear(...a)))done=!!drape(poly,.035,colors.white)||done;}
@@ -118,19 +134,28 @@ K.onBuilt(()=>{
   const near=segments.map(s=>[distance(s,P.x,P.z),s]).filter(([d,s])=>d<radius&&s.p.mode==="vehicle").sort((a,b)=>a[0]-b[0]);
   for(const [,s] of near){if(pos.length/9>=MAX)break;const p=s.p,w=p.width_m,major=/^(motorway|trunk|primary|secondary|tertiary)(?:_link)?$/.test(s.r.t),lanes=laneLayout(p),drawLanes=major||(p.effective_lanes||0)>=2;
    for(let a=0;a<s.len;a+=4){const b=Math.min(s.len,a+4),m=(a+b)/2,[x,z]=point(s,m);if(Math.hypot(x-P.x,z-P.z)>radius||!clear(x,z))continue;
-    const junction=occupied(x,z,1,s.r,true),atCross=crossings.some(c=>Math.hypot(x-c.c[0],z-c.c[1])<4);
+    const junction=occupied(x,z,1,s.r,true),atCross=nearCross(x,z);
     if(drawLanes&&!junction&&!atCross&&lanes.length&&/^(asphalt|concrete)$/.test(p.surface)){
-     for(const lane of lanes){const d=lane.offset;if(lane.solid){if(strip(s,a,b,d,.14,.035,colors.yellow))marks++;}else {let j=a;while(j<b-.01){const phase=(s.along+j)%7,end=Math.min(b,j+(phase<3?3-phase:7-phase));if(end-j<.0001)break;if(phase<3&&strip(s,j,end,d,.12,.035,colors.white))marks++;j=end;}}}
-     for(const side of [-1,1])if(strip(s,a,b,side*(w/2-.25),.12,.035,colors.white))marks++;
+     const allowed=(x,z)=>clear(x,z)&&!nearCross(x,z)&&!occupied(x,z,.7,s.r,true);
+     const marking=(from,to,d,width,color)=>{
+      if(!ribbonClear(s,from,to,d,width,allowed)){markRejected++;return;}
+      if(strip(s,from,to,d,width,.035,color))marks++;
+     };
+     for(const lane of lanes){const d=lane.offset;if(lane.solid){marking(a,b,d,.14,colors.yellow);}else {let j=a;while(j<b-.01){const phase=(s.along+j)%7,end=Math.min(b,j+(phase<3?3-phase:7-phase));if(end-j<.0001)break;if(phase<3)marking(j,end,d,.12,colors.white);j=end;}}}
+     for(const side of [-1,1])marking(a,b,side*(w/2-.25),.12,colors.white);
     }
     for(const [side,sw] of Object.entries(p.sidewalks)){if(sw.width_m<=0||atCross)continue;const sign=side==="right"?1:-1,d=sign*(w/2+.08),v=point(s,m,d),outer=point(s,m,sign*(w/2+sw.width_m));if(!clear(...v)||!clear(...outer)||occupied(v[0],v[1],.2,s.r)||occupied(outer[0],outer[1],.15,s.r))continue;
+     // Check the whole kerb ribbon and the outer sidewalk edge, including
+     // the ends of this segment. Do not run a raised kerb across a mapped path.
+     const allowed=(x,z)=>clear(x,z)&&!nearCross(x,z)&&!occupied(x,z,.2,s.r);
+     if(!ribbonClear(s,a,b,d,.18,allowed)||!ribbonClear(s,a,b,sign*(w/2+sw.width_m),.12,allowed)){curbRejected++;continue;}
      if(strip(s,a,b,d,.18,.10,colors.curb)){curbMetres+=b-a;for(let t=a;t<b-.001;t+=1){const u=Math.min(b,t+1),q=point(s,t,d-sign*.09),r=point(s,u,d-sign*.09),A=[q[0],ground(...q)+.015,q[1]],B=[r[0],ground(...r)+.015,r[1]],C=[r[0],ground(...r)+.10,r[1]],E=[q[0],ground(...q)+.10,q[1]];tri(A,B,C,colors.edge);tri(A,C,E,colors.edge);}}
     }
    }
   }
   if(mesh){K.scene.remove(mesh);mesh.geometry.dispose();}
   const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(pos,3));g.setAttribute("color",new T.Float32BufferAttribute(col,3));g.computeVertexNormals();mesh=new T.Mesh(g,detailMat);mesh.name="city-road-detail";mesh.receiveShadow=true;K.scene.add(mesh);
-  Object.assign(status,{triangles:pos.length/9,marks,curbMetres:Math.round(curbMetres),crossings:crossCount});
+  Object.assign(status,{triangles:pos.length/9,marks,curbMetres:Math.round(curbMetres),crossings:crossCount,markRejected,curbRejected});
  }
  rebuild();let t=0;K.onFrame(dt=>{if((t+=dt)>1){t=0;rebuild();}});
 });
