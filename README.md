@@ -4,11 +4,11 @@
 
 ETAVERSE의 도시·마을 제작 템플릿입니다. 기존 대학 RPG의 검증된 엔진과 공용 에셋을 복제하고 실제 지도, 지역 문화, 안전한 게임 콘텐츠를 추가합니다. 각 세계는 독립적으로 실행하고 배포합니다.
 
-**현재 상태 / Status:** 개발 중입니다. 공개 호환 엔진 원본과 CC0 에셋 67종의 복제 및 파일 검증을 완료했으며, 도시 런타임 및 실제 플레이 검증이 완료되기 전에는 완성된 게임이나 원클릭 생성기로 표시하지 않습니다. `upstream/`은 참고용 캠퍼스 원본이지 도시 배포물이 아닙니다.
+**현재 상태 / Status:** 개발 중입니다. 공개 호환 엔진 원본과 CC0 에셋 67종의 복제 및 파일 검증을 완료했으며, 용암동 도시 런타임의 데스크톱/모바일 브라우저 검사 및 Pages 배포가 성공했습니다. 아직 완성된 게임이나 원클릭 생성기는 아닙니다. `upstream/`은 참고용 캠퍼스 원본이지 도시 배포물이 아닙니다.
 
 ## 도시 실행판 / City preview
 
-[Stage Yongam real terrain](https://github.com/yj-yu/world-rpg-template/actions/workflows/stage-yongam.yml) regenerates the pinned real map and assembles the copied engine via `python tools/build_city.py STAGE NEW_OUTPUT`. The output is a static preview; serve it with `python -m http.server 8080 --directory NEW_OUTPUT`. The workflow publishes an explicitly unverified build even if browser QA is blocked; only a successful desktop/mobile smoke test produces the tested preview artifact. Do not replace an existing public game on assembly success alone. Review code licenses and the feature regressions in HANDOFF before migration.
+[Stage Yongam real terrain](https://github.com/yj-yu/world-rpg-template/actions/workflows/stage-yongam.yml) regenerates the pinned real map and assembles the copied engine via `python tools/build_city.py STAGE NEW_OUTPUT`. The output is a static preview; serve it with `python -m http.server 8080 --directory NEW_OUTPUT`. The workflow publishes an explicitly unverified build even if browser QA is blocked; only a successful desktop/mobile smoke test produces the tested preview artifact. Do not replace an existing public game on assembly success alone. Review code licenses and the feature regressions in HANDOFF before migration. The first pinned release passed Yongam Pages deployment; subsequent candidates must pass separately.
 
 실제 지도 스테이징 후 별도 폴더에 도시 엔진을 조립합니다. 검증 전 빌드와 브라우저 검사 성공 빌드를 구분하며, 기존 공개 게임은 그대로 유지합니다. 실제 경로 탐색 대신 목적지 직선거리를 표시하고, 좌표가 확인되지 않은 장소는 이동 대상으로 선택할 수 없습니다.
 
@@ -36,3 +36,5 @@ A copy-first toolkit for independently deployed, real-world neighborhood and cit
 ## Licenses / 라이선스
 
 Preserve upstream code notices and the original per-asset terms. Do not assume all public repository files share the CC0 asset license. OSM-derived data requires ODbL attribution; source photography and map services have separate terms. Public contributors must establish clear permission before redistributing their additions.
+
+Road evidence / 도로 근거: the staging workflow adds the optional [RPG Core exact road evidence tool](https://github.com/yj-yu/rpg-core/blob/main/docs/ROAD-EVIDENCE.md); retain all source tags and report ambiguous joins separately. Do not treat minimap bridge styling as bridge elevation validation.

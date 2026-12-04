@@ -28,7 +28,7 @@
   function mini(){
     const cv=$("mini"),g=cv.getContext("2d"),P=K.player,x=P.pos.x,z=P.pos.z,w=cv.width,h=cv.height,scale=.44;
     g.fillStyle="#f2f5ed";g.fillRect(0,0,w,h);const xy=p=>[(p[0]-x)*scale+w/2,(p[1]-z)*scale+h/2];
-    for(const r of K.D.r){if(r.tu||r.p.length<2)continue;const a=r.p[0];if(Math.abs(a[0]-x)>500||Math.abs(a[1]-z)>500)continue;g.strokeStyle=r.t==="waterway"?"#8ab5cf":"#d0d1cb";g.lineWidth=/primary|secondary|tertiary/.test(r.t)?3:1;g.beginPath();r.p.forEach((p,i)=>{const [u,v]=xy(p);i?g.lineTo(u,v):g.moveTo(u,v)});g.stroke();}
+    for(const r of K.D.r){if(r.tu||r.p.length<2)continue;const a=r.p[0];if(Math.abs(a[0]-x)>500||Math.abs(a[1]-z)>500)continue;const tags=r.road_evidence?.tags||{},bridge=tags.bridge&&tags.bridge!=="no",foot=/^(footway|path|pedestrian|steps|cycleway)$/.test(r.t);g.strokeStyle=r.t==="waterway"?"#8ab5cf":bridge?"#8196a4":foot?"#b9ad91":"#c9cbc5";g.lineWidth=/primary|secondary|tertiary/.test(r.t)?3:1;g.beginPath();r.p.forEach((p,i)=>{const [u,v]=xy(p);i?g.lineTo(u,v):g.moveTo(u,v)});g.stroke();}
     g.fillStyle="#9eaaa8";for(const B of K.buildingsNear(x,z,200)){g.beginPath();B.p.forEach((p,i)=>{const [u,v]=xy(p);i?g.lineTo(u,v):g.moveTo(u,v)});g.closePath();g.fill();}
     if(destination){const [u,v]=xy(destination.local);g.fillStyle="#e29c35";g.beginPath();g.arc(Math.max(6,Math.min(w-6,u)),Math.max(6,Math.min(h-6,v)),5,0,Math.PI*2);g.fill();}
     g.save();g.translate(w/2,h/2);g.rotate(-P.yaw+Math.PI);g.fillStyle="#235d70";g.beginPath();g.moveTo(0,-8);g.lineTo(-5,5);g.lineTo(5,5);g.fill();g.restore();

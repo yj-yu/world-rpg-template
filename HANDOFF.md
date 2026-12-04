@@ -2,7 +2,7 @@
 
 ## Current state / 현재 상태
 
-- A city runtime assembler and browser test now exist. The assembled real-map preview has passed JS syntax checks, but browser QA and migration are not yet verified.
+- A city runtime assembler and browser test now exist. The initial assembled real-map preview passed desktop/mobile smoke tests and Yongam Pages deployment; new candidates require separate verification.
 - Original import failed because the university template is private and the Actions runner lacked source access.
 - Public fallback: `kyungpook-rpg@c3c4cbe2aa5511e8f15a0d43a3fd63fe934aec49`. A comparison against the intended university template found 230 identical files out of 232 common top-level JS/CSS files, excluding school.js. Differences: campus-cheer.js and campus-street.js.
 - Asset source: `gwanak-rpg@c05f8fa18b6cc40a4de97478af67764eea96685e`; import only the documented CC0 model packs.
@@ -40,3 +40,11 @@ RPG Core `58e2ddb4c7948583491d83c32281161cec4578cc` adds exact OSM way-ID classi
 ### Desktop pass; mobile input gate / 데스크톱 성공, 모바일 입력 검증 보강
 
 2026-12-04: [run 47337432917](https://github.com/yj-yu/world-rpg-template/actions/runs/47337432917) at `a3e70d02489c2cc26f2829fdd3dc8a9127f82c71` completed assembly, JS syntax, real terrain and browser installation. Desktop boot, actual movement (0.51 m), 668 buildings, 25,921 DEM samples, sky, clock, vegetation, lamps, and place search/clear passed with no console errors. Mobile boot reached its movement assertion but failed; the previous test used desktop mouse events in a mobile viewport and a fixed 1.1 s hold under SwiftShader. This does not prove the root cause or confirm touch movement. The new test uses native Chromium touch events, checks hit testing and joystick state, holds until observed motion with a bounded timeout, and checks release/no drift. City UI now gives touch-specific controls, clears input on dialog close, and makes the joystick knob non-intercepting. A fresh run is required before claiming mobile success. Existing Yongam Pages remains untouched. No real-device FPS claim; no code redistribution license inferred from public visibility.
+
+### Verified browser preview and Yongam deployment / 브라우저 검사 및 용암 배포 성공
+
+2026-12-04: [template run 47346669407](https://github.com/yj-yu/world-rpg-template/actions/runs/47346669407) succeeded at `52d08e2b0ff61098bf0bdf4f798d74fed91339fb`; desktop and native Chromium touch movement, release/no drift, search and clearing passed. [Yongam release run 47356904884](https://github.com/yj-yu/yongam-rpg/actions/runs/47356904884) succeeded at `ce8d080e019ffb6c2e06dc0241b46e6bdc519e4d`: build, JS checks, legacy tests, repeated desktop/mobile browser smoke checks, Pages upload and deployment all succeeded. Existing runtime packaged at /legacy/. No independent public browser session or real-device performance verification in this round. Code reuse is specific to the owner's project request; a blanket upstream redistribution license remains unestablished.
+
+### Road evidence preview / 도로 근거 보강
+
+Pinned RPG Core `3c4aed141a7b1ce27f34e9c649f00003f94daa22` adds an independent OSM exact-geometry road/waterway join. The staging workflow preserves original road points and tags, validates resolved/unresolved counts, and packages road-evidence.json. The minimap distinguishes mapped pedestrian paths and explicitly tagged bridges visually; these colors are not a surveyed bridge deck, road width or turn-by-turn route. Browser QA checks that the evidence matches the packaged report. Fixture and real-map coverage are pending the new workflow. Existing public Yongam remains on its verified pinned engine until this candidate passes; do not deploy blindly.

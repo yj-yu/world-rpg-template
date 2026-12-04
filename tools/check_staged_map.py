@@ -45,9 +45,25 @@ def check(stage):
             raise ValueError("Legacy school class or missing city evidence")
         if b["hs"] == "default" and b["city_evidence"]["height_basis"] != "illustrative-default":
             raise ValueError("Default height mislabeled")
+    road_evidence = read("data/road-evidence.json")
+    if road_evidence["roads"] != len(data["r"]) or road_evidence["status"] != "road-evidence-only":
+        raise ValueError("Road evidence coverage mismatch")
+    counts = collections.Counter()
     for r in data["r"]:
+        ev = r.get("road_evidence", {})
+        status = ev.get("status")
+        if status not in ("exact-geometry", "ambiguous", "unmatched", "incomplete-source"):
+            raise ValueError("Invalid road evidence status")
+        if status == "exact-geometry":
+            if not ev.get("osm_way") or not isinstance(ev.get("tags"), dict):
+                raise ValueError("Missing exact way evidence")
+        elif "osm_way" in ev or "tags" in ev:
+            raise ValueError("Unresolved road must not claim an OSM way")
+        counts[status] += 1
         if len(r["p"]) < 2 or not all(point(p) for p in r["p"]):
             raise ValueError("Invalid road geometry")
+    if dict(counts) != road_evidence["matches"] or not counts["exact-geometry"]:
+        raise ValueError("Road evidence counts do not reconcile")
     result = {"status":"staged-map-only","world":world["id"],
               "buildings":len(data["b"]),"roads":len(data["r"]),
               "areas":len(data["a"]),"poi":len(data["poi"]),
@@ -55,6 +71,7 @@ def check(stage):
               "height_source":dict(collections.Counter(b["hs"] for b in data["b"])),
               "city_kind":dict(collections.Counter(b["k"] for b in data["b"])),
               "classification":classification,
+              "road_evidence":road_evidence,
               "limitations":["City classes come from OSM tags; unknown footprints remain generic. Heights are not independently surveyed.",
                              "Bridge layers, relation inner rings and public-road spawn require separate checks.",
                              "No browser, asset placement, multiplayer or deployment verification."]}

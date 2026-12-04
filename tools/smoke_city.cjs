@@ -7,7 +7,8 @@ for(const [name,opts] of [["desktop",{viewport:{width:1280,height:800}}],["mobil
  const page=await browser.newPage(opts),errors=[];try{page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
  await page.goto("http://127.0.0.1:"+server.address().port+"/index.html?gfx=low&weather=off"+(name==="mobile"?"&lang=en":""));
  await page.waitForFunction(()=>window.__g?.cityPlacesReady&&window.__g?.renderer.info.render.calls>0,{},{timeout:90000});
- const before=await page.evaluate(()=>{const k=window.__g;return {p:k.player.pos.toArray(),b:k.buildings.length,h:k.D.hm.v.length,sky:!!k.skyDome,clock:!!k.clock,nature:!!k.nature,lamps:!!k.lamps,blocked:k.player.blocked(k.player.pos.x,k.player.pos.z),combat:k.combat.down,vehicle:k.vehicles.active}});
+ const before=await page.evaluate(()=>{const k=window.__g;return {p:k.player.pos.toArray(),b:k.buildings.length,h:k.D.hm.v.length,sky:!!k.skyDome,clock:!!k.clock,nature:!!k.nature,lamps:!!k.lamps,blocked:k.player.blocked(k.player.pos.x,k.player.pos.z),combat:k.combat.down,vehicle:k.vehicles.active,roadEvidence:k.D.r.filter(r=>r.road_evidence?.status==="exact-geometry").length,roadCount:k.D.r.length}});
+ assert(before.roadCount>=before.roadEvidence&&before.roadEvidence>0,"Exact road evidence missing from runtime");
  assert(before.b>0&&before.h>100&&!before.blocked&&before.sky&&before.clock&&before.nature&&before.lamps,JSON.stringify(before));
  // Hold input until simulated movement is observed, not for a fixed wall-clock
  // delay: SwiftShader can spend more than a second on a single frame.
@@ -31,6 +32,7 @@ for(const [name,opts] of [["desktop",{viewport:{width:1280,height:800}}],["mobil
  // Allow queued release to be applied, then check that three rendered frames do not drift.
  const stationary=await page.evaluate(async()=>{for(let i=0;i<2;i++)await new Promise(requestAnimationFrame);const a=window.__g.player.pos.clone();for(let i=0;i<3;i++)await new Promise(requestAnimationFrame);const b=window.__g.player.pos;return Math.hypot(a.x-b.x,a.z-b.z);});
  assert(stationary<.05,"Movement persisted after input release: "+stationary);
+ const roadInfo=await page.evaluate(async()=>{const r=await fetch("provenance/road-evidence.json");if(!r.ok)throw Error("road evidence missing");return r.json()});assert.equal(roadInfo.roads,before.roadCount);assert.equal(roadInfo.matches["exact-geometry"],before.roadEvidence);
  await page.locator("#b-places").click();assert(await page.locator("#place-list button").count()>0);
  const unlocated=page.locator("#place-list button:disabled");assert(await unlocated.count()>=1,"Unverified location must remain disabled");
  await page.locator("#place-search").fill(name==="mobile"?"Manggol":"망골");assert(await page.locator("#place-list button:not(:disabled)").count()>0);await page.locator("#place-list button:not(:disabled)").first().click();

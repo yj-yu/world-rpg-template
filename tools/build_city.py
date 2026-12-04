@@ -80,10 +80,10 @@ def build(stage,out):
     dump(out/"campus.json",data);dump(out/"places.json",places);dump(out/"world.json",world)
     # Carry data lineage with the preview; it must not depend on transient runner logs.
     (out/"provenance").mkdir()
-    for name in ("staging-provenance.json","dem-provenance.json","city-classification.json"):
+    for name in ("staging-provenance.json","dem-provenance.json","city-classification.json","road-evidence.json"):
         shutil.copy2(stage/"data"/name,out/"provenance"/name)
     shutil.copy2(ROOT/"upstream-revision.txt",out/"provenance"/"upstream-revision.txt")
-    dump(out/"city-build.json",{"source":"pinned university-compatible engine","status":"unverified-preview","provenance":"provenance/","spawn_osm_way":spawn[1],"spawn":spawn[0],"height_sources":{k:sum(b["hs"]==k for b in data["b"]) for k in ("height","levels","default")},"features":{"combat":False,"vehicles":False,"multiplayer":False,"terrain":True}})
+    dump(out/"city-build.json",{"source":"pinned university-compatible engine","status":"unverified-preview","provenance":"provenance/","road_evidence":"provenance/road-evidence.json","spawn_osm_way":spawn[1],"spawn":spawn[0],"height_sources":{k:sum(b["hs"]==k for b in data["b"]) for k in ("height","levels","default")},"features":{"combat":False,"vehicles":False,"multiplayer":False,"terrain":True}})
     print("Assembled city runtime:",world["id"],"spawn way",spawn[1],"buildings",len(data["b"]))
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("stage");p.add_argument("output");a=p.parse_args();build(a.stage,a.output)
