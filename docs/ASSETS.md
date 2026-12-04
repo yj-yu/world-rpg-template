@@ -2,7 +2,7 @@
 
 ## Pinned library
 
-The import workflow successfully copied the following from the reviewed public `gwanak-rpg` revision `c05f8fa18b6cc40a4de97478af67764eea96685e`. The verified inventory contains 67 assets (1,428,535 bytes). None of these models is automatically placed in a city.
+The import workflow successfully copied the following from the reviewed public `gwanak-rpg` revision `c05f8fa18b6cc40a4de97478af67764eea96685e`. The verified inventory contains 67 assets (1,428,535 bytes). Six existing street models have been placed by the city runtime; see CITY-ROADS.md.
 
 | Path | Contents | License |
 | --- | --- | --- |
@@ -22,3 +22,6 @@ A low-poly model is a useful gameplay prop, not automatically a realistic repres
 ## New assets / 신규 에셋
 
 Add a record with ID, author, source URL, license, original and transformed file paths, units, dimensions, bytes, triangle count and permitted use. Include a preview and test result. New self-contained generic assets may be contributed to RPG Core; copy selected packs to each game without introducing a mandatory remote runtime dependency.
+
+## Asset discovery and extension
+Read [OPEN-ASSET-SOURCES.md](OPEN-ASSET-SOURCES.md) before authoring any generic asset. Seven original KayKit street models are now vendored under models/kaykit-city with pinned CC0 provenance, shared atlas, geometry dimensions and validation. Placement and metre calibration remain separate from import.

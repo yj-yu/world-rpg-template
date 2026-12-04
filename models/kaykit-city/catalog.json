@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "author": "Kay Lousberg (KayKit)",
+  "license": "CC0-1.0",
+  "source": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+  "revision": "63976910ca04d16f0fc531b9c614244be8128713",
+  "license_file": {
+    "path": "LICENSE.txt",
+    "git_blob": "a311fe646973aa7da11458c3cbfefbb4c671f857"
+  },
+  "texture": {
+    "path": "citybits_texture.png",
+    "git_blob": "ffffc8998d30b32bdfa6761f33c87bcdfd0ba07f",
+    "bytes": 19885
+  },
+  "models": [
+    {
+      "id": "dumpster",
+      "category": "waste",
+      "path": "dumpster.gltf",
+      "buffer": "dumpster.bin",
+      "git_blob": "0f48c93bcc5659801ab264d8211b6144463d0454",
+      "buffer_git_blob": "6f1f74dd58e92214f0875697f22af3705e0e6277",
+      "bytes": 11213,
+      "triangles": 126,
+      "source_dimensions": [
+        0.56595,
+        0.31728,
+        0.3528
+      ],
+      "scale_status": "requires-world-metre-calibration",
+      "placement_status": "library-only"
+    },
+    {
+      "id": "firehydrant",
+      "category": "utility",
+      "path": "firehydrant.gltf",
+      "buffer": "firehydrant.bin",
+      "git_blob": "fabafe7abc5d096b70b308a6452054fcc0f8ad5d",
+      "buffer_git_blob": "225042935b68b3961e03cd4cf051de53a5ddcdd4",
+      "bytes": 11123,
+      "triangles": 180,
+      "source_dimensions": [
+        0.1355,
+        0.2246,
+        0.13132
+      ],
+      "scale_status": "requires-world-metre-calibration",
+      "placement_status": "library-only"
+    },
+    {
+      "id": "trafficlight_C",
+      "category": "traffic",
+      "path": "trafficlight_C.gltf",
+      "buffer": "trafficlight_C.bin",
+      "git_blob": "d2eb14a8fe5fdabf400f0d2950b4d68a83d21860",
+      "buffer_git_blob": "b76641f43ec4b02a0eda10a130a03c6ca3a58ac2",
+      "bytes": 27210,
+      "triangles": 444,
+      "source_dimensions": [
+        0.79774,
+        0.96949,
+        0.27159
+      ],
+      "scale_status": "requires-world-metre-calibration",
+      "placement_status": "library-only"
+    },
+    {
+      "id": "streetlight",
+      "category": "lighting",
+      "path": "streetlight.gltf",
+      "buffer": "streetlight.bin",
+      "git_blob": "0a35577350736d1c3e30fd68caba0a21c1a4168a",
+      "buffer_git_blob": "0fa33cc8584b11fbdd8c83484d84a32830fc0e0a",
+      "bytes": 10203,
+      "triangles": 176,
+      "source_dimensions": [
+        0.26931,
+        0.95991,
+        0.06902
+      ],
+      "scale_status": "requires-world-metre-calibration",
+      "placement_status": "library-only"
+    },
+    {
+      "id": "box_A",
+      "category": "shop",
+      "path": "box_A.gltf",
+      "buffer": "box_A.bin",
+      "git_blob": "2a11c9307305ee989ed60faa2b504fd6d47e77e2",
+      "buffer_git_blob": "0fe36d68df94f6df6e8a8d85810086fa10b6fcdd",
+      "bytes": 5284,
+      "triangles": 32,
+      "source_dimensions": [
+        0.2,
+        0.1764,
+        0.20308
+      ],
+      "scale_status": "requires-world-metre-calibration",
+      "placement_status": "library-only"
+    },
+    {
+      "id": "trash_A",
+      "category": "waste",
+      "path": "trash_A.gltf",
+      "buffer": "trash_A.bin",
+      "git_blob": "e702ccd391bb3575b287d86863b98bb466f3c9f9",
+      "buffer_git_blob": "8e90c81f720054f249d4b96ee703451d5c083062",
+      "bytes": 3649,
+      "triangles": 18,
+      "source_dimensions": [
+        0.12677,
+        0.05238,
+        0.1333
+      ],
+      "scale_status": "requires-world-metre-calibration",
+      "placement_status": "library-only"
+    },
+    {
+      "id": "trafficlight_A",
+      "category": "traffic",
+      "path": "trafficlight_A.gltf",
+      "buffer": "trafficlight_A.bin",
+      "git_blob": "e0c75d0582f31d13f6c62df545478f3c64c3df02",
+      "buffer_git_blob": "8b61e1c4058797f528c9c59f4b00bb46f8382c85",
+      "bytes": 33743,
+      "triangles": 508,
+      "source_dimensions": [
+        0.17443,
+        0.72949,
+        0.15057
+      ],
+      "scale_status": "requires-world-metre-calibration",
+      "placement_status": "library-only"
+    }
+  ]
+}

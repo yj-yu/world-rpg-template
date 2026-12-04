@@ -20,6 +20,35 @@ def record(path, license_id, **metadata):
                 sha256=hashlib.sha256(data).hexdigest(), license=license_id,
                 source_repo=SOURCE, source_revision=REVISION, **metadata)
 
+
+def verify_kaykit():
+    root = ROOT / "models" / "kaykit-city"
+    pack = json.loads((root / "catalog.json").read_text(encoding="utf-8"))
+    require(pack["license"] == "CC0-1.0", "Unexpected KayKit license")
+    def checked(name, blob):
+        p = (root / name).resolve()
+        require(p.parent == root.resolve(), "Unsafe KayKit path")
+        data = p.read_bytes()
+        require(hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest() == blob, f"KayKit source mismatch: {name}")
+        return p, data
+    license_path, license_data = checked(pack["license_file"]["path"], pack["license_file"]["git_blob"])
+    require(b"CC0" in license_data, "Missing KayKit CC0 notice")
+    tex, data = checked(pack["texture"]["path"], pack["texture"]["git_blob"])
+    require(data.startswith(b"\x89PNG\r\n\x1a\n") and len(data) == pack["texture"]["bytes"], "Invalid atlas")
+    records = []
+    for row in pack["models"]:
+        path, gltf = checked(row["path"], row["git_blob"])
+        buf, binary = checked(row["buffer"], row["buffer_git_blob"])
+        j = json.loads(gltf)
+        require(j["asset"]["version"] == "2.0", "Invalid glTF version")
+        require(j["buffers"] == [{"byteLength": len(binary), "uri": row["buffer"]}], "Unexpected buffer dependency")
+        require(all(i.get("uri") == pack["texture"]["path"] for i in j.get("images", [])), "Unexpected texture dependency")
+        require(len(gltf) + len(binary) == row["bytes"], "Model byte mismatch")
+        triangles = sum(j["accessors"][p["indices"]]["count"] // 3 for m in j["meshes"] for p in m["primitives"])
+        require(triangles == row["triangles"], "Triangle count mismatch")
+        records.append(dict(id=row["id"], path=path.relative_to(ROOT).as_posix(), buffer=buf.relative_to(ROOT).as_posix(), bytes=row["bytes"], triangles=triangles, source_dimensions=row["source_dimensions"], sha256=hashlib.sha256(gltf).hexdigest(), buffer_sha256=hashlib.sha256(binary).hexdigest(), license=pack["license"], author=pack["author"], source_repo=pack["source"], source_revision=pack["revision"], placement_status=row["placement_status"]))
+    return dict(count=len(records), bytes=sum(r["bytes"] for r in records)+len(data), shared_texture_sha256=hashlib.sha256(data).hexdigest(), assets=records)
+
 def main():
     catalog = json.loads((BASE / "library.json").read_text(encoding="utf-8"))
     require(catalog["version"] == 1, "Unexpected catalog version")
@@ -58,11 +87,12 @@ def main():
             "Unexpected city pack count")
     require(sum(e["category"] == "nature" for e in entries if "category" in e) == 21,
             "Unexpected nature pack count")
+    kaykit = verify_kaykit()
     report = dict(version=1, count=len(entries), bytes=sum(e["bytes"] for e in entries),
-                  assets=entries)
+                  assets=entries, additional_packs={"kaykit-city": kaykit}, total_model_and_asset_count=len(entries)+kaykit["count"])
     (ROOT / "assets-manifest.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Validated {report['count']} assets, {report['bytes']} bytes")
+    print(f"Validated {report['count']} existing assets and {kaykit['count']} additional KayKit models")
 
 if __name__ == "__main__":
     main()
