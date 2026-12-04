@@ -2,7 +2,7 @@
 
 ## Pinned library
 
-The import workflow is designed to copy the following from the reviewed public `gwanak-rpg` revision `c05f8fa18b6cc40a4de97478af67764eea96685e`. Actual availability depends on a successful import; none of these models is automatically placed in a city.
+The import workflow successfully copied the following from the reviewed public `gwanak-rpg` revision `c05f8fa18b6cc40a4de97478af67764eea96685e`. The verified inventory contains 67 assets (1,428,535 bytes). None of these models is automatically placed in a city.
 
 | Path | Contents | License |
 | --- | --- | --- |

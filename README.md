@@ -4,7 +4,7 @@
 
 ETAVERSE의 도시·마을 제작 템플릿입니다. 기존 대학 RPG의 검증된 엔진과 공용 에셋을 복제하고 실제 지도, 지역 문화, 안전한 게임 콘텐츠를 추가합니다. 각 세계는 독립적으로 실행하고 배포합니다.
 
-**현재 상태 / Status:** 개발 중입니다. 원본 엔진과 에셋의 복제 작업을 준비했으며, 도시 런타임 및 실제 플레이 검증이 완료되기 전에는 완성된 게임이나 원클릭 생성기로 표시하지 않습니다. `upstream/`은 참고용 캠퍼스 원본이지 도시 배포물이 아닙니다.
+**현재 상태 / Status:** 개발 중입니다. 공개 호환 엔진 원본과 CC0 에셋 67종의 복제 및 파일 검증을 완료했으며, 도시 런타임 및 실제 플레이 검증이 완료되기 전에는 완성된 게임이나 원클릭 생성기로 표시하지 않습니다. `upstream/`은 참고용 캠퍼스 원본이지 도시 배포물이 아닙니다.
 
 ## 개발 시작 / Start building
 
@@ -13,7 +13,7 @@ ETAVERSE의 도시·마을 제작 템플릿입니다. 기존 대학 RPG의 검�
 3. [실제 공간 재현 가이드](skills/real-world-reconstruction/SKILL.md)와 [에셋 가이드](docs/ASSETS.md)를 따라 필요한 건물, 길, 수목과 가구를 구현합니다.
 4. [기여 가이드](CONTRIBUTING.md)에 따라 코드, 사진, 아이디어를 검토하고 테스트합니다. 실제 빌드와 플레이 검증 뒤에만 배포합니다.
 
-설정 검증: `python3 tools/validate_world.py examples/city-world.json`. 에셋이 복제된 이후에는 `python3 tools/verify_assets.py`로 출처와 파일을 검사합니다.
+설정 검증: `python3 tools/validate_world.py examples/city-world.json`. 에셋은 `python3 tools/verify_assets.py`로 출처와 파일을 검사합니다.
 
 ## 연결 / Ecosystem
 
