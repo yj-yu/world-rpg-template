@@ -13,3 +13,6 @@ RPG Core 7bd651ee435aaf9398d6d7be729bc916a5c18830 preserves forward/backward/sha
 
 ## Pedestrian corridor clearance / 보행 공간 보호
 The existing road index now includes the asymmetric sidewalk width. Street props are screened against a conservative shifted capsule and a disk enclosing the actual loaded GLB at every yaw. Model disks also screen neighbouring props, trees, lamps, crossings and sampled building/water boundaries. Larger assets are proposed farther out from the sidewalk. Mapped props failing the screen are omitted rather than moved. Original geometry and evidence remain untouched. This is a conservative visual placement screen, not a surveyed accessible width or collision system. Rounded ends and disk envelopes may over-reject acceptable placements. Browser and reference-view inspection remain necessary.
+
+## Minimap continuity / 미니맵 연결성
+Long mapped polylines are culled by cached full-route bounds rather than their first node. Grade-separated roads whose elevation is unresolved appear as dashed blue-gray lines, not confirmed traversable surfaces. Destination arrows intersect the inset frame along their actual straight-line bearing. The map does not provide a route or establish bridge accessibility. Korean and English tooltip/accessible description explain these conventions.

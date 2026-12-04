@@ -7,6 +7,20 @@ for(const [name,opts] of [["desktop",{viewport:{width:1280,height:800}}],["mobil
  const page=await browser.newPage(opts),errors=[];try{page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
  await page.goto("http://127.0.0.1:"+server.address().port+"/index.html?gfx=low&weather=off"+(name==="mobile"?"&lang=en":""));
  await page.waitForFunction(()=>window.__g?.cityPlacesReady&&window.__g?.cityStreetAssets?.ready&&window.__g?.renderer.info.render.calls>0,{},{timeout:90000});
+ const mapTests=await page.evaluate(()=>{
+  const {routeBounds,visibleBounds,targetMarker,roadStyle}=window.__g.cityMapGeometry;
+  const long=routeBounds([[-1000,0],[1000,0]]),m=targetMarker(1000,300,176,176),v=targetMarker(88,-500,176,176),inside=targetMarker(88,90,176,176);
+  return {checks:[visibleBounds(long,0,0,200,200),!visibleBounds(long,0,500,200,200),routeBounds([[0,0]])===null,
+    m.edge&&Math.abs((m.y-88)/(m.x-88)-(300-88)/(1000-88))<1e-9,v.edge&&v.x===88&&v.y===9,
+    !inside.edge&&inside.x===88&&inside.y===90,
+    roadStyle({road_profile:{mode:"vehicle",structure:"bridge"}}).unresolved,
+    roadStyle({road_profile:{mode:"path",structure:"tunnel"}}).dash.length>0,
+    !roadStyle({road_profile:{mode:"path",structure:"at-grade-assumed"}}).unresolved,
+    roadStyle({road_profile:{mode:"other",structure:"at-grade-assumed"}})===null],
+    stats:window.__g.cityMapStats,expected:window.__g.D.r.filter(r=>r.p.length>=2&&["vehicle","path","water"].includes(r.road_profile.mode)&&r.road_profile.structure!=="at-grade-assumed").length};
+ });
+ assert(mapTests.checks.every(Boolean)&&mapTests.stats.routes>0&&mapTests.stats.unresolved===mapTests.expected,"Minimap regression "+JSON.stringify(mapTests));
+ console.log("city minimap",JSON.stringify(mapTests));
  const before=await page.evaluate(()=>{const k=window.__g;return {p:k.player.pos.toArray(),b:k.buildings.length,h:k.D.hm.v.length,sky:!!k.skyDome,clock:!!k.clock,nature:!!k.nature,lamps:!!k.lamps,blocked:k.player.blocked(k.player.pos.x,k.player.pos.z),combat:k.combat.down,vehicle:k.vehicles.active,roadEvidence:k.D.r.filter(r=>r.road_evidence?.status==="exact-geometry").length,roadCount:k.D.r.length}});
  const scenery=await page.evaluate(()=>{const k=window.__g,d=k.D.surroundingTerrain;return {outer:k.citySurroundings?.triangles||0,synthetic:!!k.scene.getObjectByName("nature-mountains"),innerPreserved:!!d&&Array.from({length:d.inner.size},(_,j)=>Array.from({length:d.inner.size},(_,i)=>d.v[(j+d.inner.start)*d.x.length+i+d.inner.start]===k.D.hm.v[j*d.inner.size+i]).every(Boolean)).every(Boolean),floors:k.D.b.filter(b=>b.city_evidence?.floor_evidence).length,facades:k.cityFacades?.instances||0};});
  assert(scenery.outer>0&&!scenery.synthetic&&scenery.innerPreserved&&scenery.floors===5&&scenery.facades>0,JSON.stringify(scenery));console.log("city scenery",JSON.stringify(scenery));

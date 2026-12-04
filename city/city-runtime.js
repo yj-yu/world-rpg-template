@@ -2,7 +2,31 @@
 (() => {
   "use strict";
   const K=window.KRPG,L=I18N.L,$=id=>document.getElementById(id),S=window.SCHOOL;
-  let destination=null, places=[], shopMode=false, shops=[];
+  let destination=null, places=[], shopMode=false, shops=[], mapRoads=[];
+  // Retain a route if ANY segment can intersect the visible map, not just its first node.
+  function routeBounds(points){
+    if(points.length<2)return null;
+    let x0=Infinity,z0=Infinity,x1=-Infinity,z1=-Infinity;
+    for(const [x,z] of points){if(!Number.isFinite(x)||!Number.isFinite(z))return null;x0=Math.min(x0,x);z0=Math.min(z0,z);x1=Math.max(x1,x);z1=Math.max(z1,z);}
+    return [x0,z0,x1,z1];
+  }
+  function visibleBounds(b,x,z,rx,rz){return !!b&&b[0]<=x+rx&&b[2]>=x-rx&&b[1]<=z+rz&&b[3]>=z-rz;}
+  // Intersection with inset rectangle preserves bearing; independent axis clamping does not.
+  function targetMarker(u,v,w,h,inset=9){
+    const dx=u-w/2,dz=v-h/2,rx=Math.max(1,w/2-inset),rz=Math.max(1,h/2-inset);
+    // An axis with zero displacement imposes no constraint.
+    const k=Math.min(1,dx?rx/Math.abs(dx):Infinity,dz?rz/Math.abs(dz):Infinity);
+    return {x:w/2+dx*k,y:h/2+dz*k,edge:k<1,angle:Math.atan2(dz,dx)};
+  }
+  function roadStyle(r){
+    const p=r.road_profile;
+    if(!p||!["vehicle","path","water"].includes(p.mode))return null;
+    if(p.structure!=="at-grade-assumed")return {color:"#8998a5",width:1.8,dash:[4,3],unresolved:true};
+    if(p.mode==="water")return {color:"#84b3cd",width:2,dash:[]};
+    if(p.mode==="path")return {color:"#a99a78",width:1.6,dash:[]};
+    return {color:"#c2c6c1",width:/primary|secondary|tertiary|trunk|motorway/.test(r.t)?3:1.5,dash:[]};
+  }
+  K.cityMapGeometry={routeBounds,visibleBounds,targetMarker,roadStyle};
   const categories={convenience:["편의점","Convenience store"],market:["마트","Market"],bakery:["빵집","Bakery"],service:["생활 서비스","Local service"],retail:["소매점","Retail shop"],restaurant:["음식점","Restaurant"],cafe:["카페","Cafe"]};
   const cat=p=>L(...(categories[p.category]||["상점","Shop"]));
   const txt=(id,s)=>{$(id).textContent=s;};
@@ -33,14 +57,30 @@
   function mini(){
     const cv=$("mini"),g=cv.getContext("2d"),P=K.player,x=P.pos.x,z=P.pos.z,w=cv.width,h=cv.height,scale=.44;
     g.fillStyle="#f2f5ed";g.fillRect(0,0,w,h);const xy=p=>[(p[0]-x)*scale+w/2,(p[1]-z)*scale+h/2];
-    for(const r of K.D.r){if(r.tu||r.p.length<2)continue;const a=r.p[0];if(Math.abs(a[0]-x)>500||Math.abs(a[1]-z)>500)continue;const tags=r.road_evidence?.tags||{},bridge=tags.bridge&&tags.bridge!=="no",foot=/^(footway|path|pedestrian|steps|cycleway)$/.test(r.t);g.strokeStyle=r.t==="waterway"?"#8ab5cf":bridge?"#8196a4":foot?"#b9ad91":"#c9cbc5";g.lineWidth=/primary|secondary|tertiary/.test(r.t)?3:1;g.beginPath();r.p.forEach((p,i)=>{const [u,v]=xy(p);i?g.lineTo(u,v):g.moveTo(u,v)});g.stroke();}
+    const rx=w/(2*scale)+8,rz=h/(2*scale)+8;
+    // Canvas clips polylines naturally. Bounding boxes are cached once at boot.
+    // Unresolved grade-separated routes are dashed, not portrayed as traversable.
+    for(const {r,b,style} of mapRoads){
+      if(!visibleBounds(b,x,z,rx,rz))continue;
+      g.strokeStyle=style.color;g.lineWidth=style.width;g.setLineDash(style.dash);g.beginPath();
+      r.p.forEach((p,i)=>{const [u,v]=xy(p);i?g.lineTo(u,v):g.moveTo(u,v)});g.stroke();
+    }
+    g.setLineDash([]);
     g.fillStyle="#9eaaa8";for(const B of K.buildingsNear(x,z,200)){g.beginPath();B.p.forEach((p,i)=>{const [u,v]=xy(p);i?g.lineTo(u,v):g.moveTo(u,v)});g.closePath();g.fill();}
     g.fillStyle="#93683d";for(const p of shops){const [u,v]=xy(p.local);if(u>2&&u<w-2&&v>2&&v<h-2)g.fillRect(u-1.5,v-1.5,3,3);}
-    if(destination){const [u,v]=xy(destination.local);g.fillStyle="#e29c35";g.beginPath();g.arc(Math.max(6,Math.min(w-6,u)),Math.max(6,Math.min(h-6,v)),5,0,Math.PI*2);g.fill();}
+    if(destination){
+      const [u,v]=xy(destination.local),m=targetMarker(u,v,w,h);g.fillStyle="#e29c35";g.beginPath();
+      if(m.edge){g.save();g.translate(m.x,m.y);g.rotate(m.angle);g.moveTo(5,0);g.lineTo(-5,-4);g.lineTo(-5,4);g.closePath();g.fill();g.restore();}
+      else {g.arc(m.x,m.y,5,0,Math.PI*2);g.fill();}
+    }
     g.save();g.translate(w/2,h/2);g.rotate(-P.yaw+Math.PI);g.fillStyle="#235d70";g.beginPath();g.moveTo(0,-8);g.lineTo(-5,5);g.lineTo(5,5);g.fill();g.restore();
   }
   K.onBuilt(()=>{
     const P=K.player;
+    mapRoads=K.D.r.map(r=>({r,b:routeBounds(r.p),style:roadStyle(r)})).filter(o=>o.b&&o.style);
+    K.cityMapStats={routes:mapRoads.length,unresolved:mapRoads.filter(o=>o.style.unresolved).length};
+    const miniLabel=L("미니맵: 갈색 보행로, 파란 점선은 입체 구조 미확인. 주황색 화살표는 목적지 방향이며 실제 길 안내가 아닙니다.","Minimap: tan paths, blue dashed lines are unresolved grade-separated routes. Orange arrow indicates target bearing, not a route.");
+    $("mini").title=miniLabel;$("mini").setAttribute("aria-label",miniLabel);$("mini").setAttribute("role","img");
     document.title=L(S.full[0],S.full[1])+" RPG";txt("world-name",L(S.full[0],S.full[1]));
     txt("quality-note",L("실제 지도 및 고도 / 건물 높이 대부분 추정","Real map and terrain / mostly estimated building heights"));
     txt("b-places",L("장소","Places"));txt("b-clear",L("목적지 해제","Clear target"));$("b-clear").onclick=()=>{destination=null;$("b-clear").hidden=true;};txt("b-lang",I18N.lang==="en"?"한국어":"English");txt("b-hub",L("세계 허브","World hub"));txt("places-title",L("동네 탐험","Explore the neighborhood"));txt("places-close",L("닫기","Close"));txt("b-jump",L("점프","Jump"));
