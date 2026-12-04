@@ -26,3 +26,5 @@ Keep current KRPG lifecycle hooks and server protocol for compatible copied modu
 Read AGENTS.md and city and reconstruction skills. Accept reviewed code, licensed imagery, public geographic facts and creative ideas. Preserve regional identity, bilingual UI, accessibility, safe gameplay, privacy and licensing. No harassment or personal records; no secrets in commits. Preserve KAIST protected graphics ownership. Record blockers and unfinished work in HANDOFF.md.
 
 Current state: world-rpg-template and rpg-core exist. The private university template cannot be read directly by the public import workflow; the reviewed public Kyungpook engine snapshot is the fallback. See HANDOFF.md for actual import and runtime verification.
+
+Mandatory implementation gate: [COPY-FIRST.md](COPY-FIRST.md). This is a prohibition on duplicate engine/system implementations, not a mandate to refactor existing games.

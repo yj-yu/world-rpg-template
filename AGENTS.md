@@ -13,3 +13,6 @@ Read README.md, HANDOFF.md, CONTRIBUTING.md, docs/WORLD-ARCHITECTURE.md, docs/AS
 - Apply the full upstream reconstruction skill, including references/map-audit.md, references/facade-review.md and references/urban-commerce.md. Inventory every building and public route, import lawful commerce records, and recapture before/after from matching viewpoints. Never present a dated store record as a verified current storefront.
 
 - Roads are a primary realism target, equal to buildings. Read skills/real-world-reconstruction/references/urban-roads.md and docs/CITY-ROADS.md. Retain source geometry and local ownership; verify affected approaches and assets before release.
+
+## Mandatory copy-first gate / 기존 구현 우선
+Read `docs/COPY-FIRST.md` before new features or worlds. Find and reuse working implementations before writing equivalent systems; adapt local data and small interfaces only. Record donor revision, differences, reuse blockers and actual tests in HANDOFF.md. Never rebuild the engine merely because a new repository is requested.

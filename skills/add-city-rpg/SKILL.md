@@ -11,3 +11,6 @@ description: Extend ETAVERSE's existing campus engine to a real city or neighbor
 6. Reuse existing KRPG hooks, camera/player, vehicle, clock, weather, minimap, UI, travel, multiplayer where compatible. Keep save keys and rooms namespaced by world id. Use existing hub games.json and passport format; register only after reviewing the live deployment. Shared passport is not a seamless multiplayer world transfer across origins.
 7. Verify JS syntax, JSON, boot, mobile, collision, public-road spawn, travel and multiplayer if enabled. Compare actual screenshots at matching public viewpoints. Record measurements and missing evidence in HANDOFF.md. Push validated changes to main without force.
 8. Upstream generic improvements to the template, not city-specific buildings. Use gen/sync.py --dry only for compatible campus layouts; do not run it blindly on city repos. Review diff and preserve city adapters. Add contribution instructions for prompts, licensed photos, models and code; review all inputs before execution.
+
+## 필수 복제 우선 검사 / Copy-first gate
+작업 전 저장소의 `docs/COPY-FIRST.md`를 읽는다. 이미 구현된 엔진 및 공용 기능의 원본 SHA, 복제 대상, 지역별 차이와 테스트를 기록한다. 접근 제한이나 구현 누락을 이유로 기존 기능을 새로 작성하지 않고 검증된 호환판과 최소 어댑터를 우선 사용한다.
