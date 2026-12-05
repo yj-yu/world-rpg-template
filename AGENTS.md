@@ -18,3 +18,6 @@ Read README.md, HANDOFF.md, CONTRIBUTING.md, docs/WORLD-ARCHITECTURE.md, docs/AS
 Read `docs/COPY-FIRST.md` before new features or worlds. Find and reuse working implementations before writing equivalent systems; adapt local data and small interfaces only. Record donor revision, differences, reuse blockers and actual tests in HANDOFF.md. Never rebuild the engine merely because a new repository is requested.
 
 - Before creating generic models or materials, search the existing catalog and original open asset sources in docs/OPEN-ASSET-SOURCES.md. Prefer verified CC0 reuse, preserve license and dependencies, calibrate scale, and reuse existing loader/instancing; never substitute generic models for verified landmarks.
+
+## File-based handoff
+Read ACTIVE-WORK.md and the hub's [context checkpoint policy](https://github.com/yj-yu/univ-rpg/blob/main/docs/CONTEXT-CHECKPOINTS.md) before each round. Maintain compact current state and next action; archive detailed evidence in HANDOFF/Git. Do not require previous chat history.
