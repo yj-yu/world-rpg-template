@@ -4,10 +4,15 @@
 (()=>{
 "use strict";
 const K=window.KRPG;
+// Bound prop samples by player projection, preserving original route chainage.
+function sampleRange(s,x,z,radius,gap){
+ const projection=(x-s.a[0])*s.dx+(z-s.a[1])*s.dz,base=gap/2-(s.along%gap);
+ return [base+gap*Math.max(0,Math.floor((projection-radius-base)/gap)-1),Math.min(s.len,projection+radius+gap)];
+}
 K.onBuilt(()=>{
  const T=K.T,R=K.cityRoads,D=K.D,low=K.tier==="low",radius=low?275:440;
  const ids=["bench_park","bench_wood","trash_bin","planter","bike_rack","bicycle_b"];
- const S=K.cityStreetAssets={ready:false,loaded:0,instances:0,mapped:0,illustrative:0,byAsset:{},positions:[],source:"Gwanak CC0 library"};
+ const S=K.cityStreetAssets={ready:false,loaded:0,instances:0,mapped:0,illustrative:0,byAsset:{},positions:[],sampleRange,source:"Gwanak CC0 library"};
  const cache=new Map(),batches=new Map(),footprints=new Map(),loader=new T.GLTFLoader();
  const group=new T.Group();group.name="city-cc0-street-assets";K.scene.add(group);
  const treeCells=new Map(),cell=12,key=(x,z)=>Math.floor(x/cell)+","+Math.floor(z/cell);
@@ -29,14 +34,16 @@ K.onBuilt(()=>{
   }
   const lookup={bench:"bench_park",waste_basket:"trash_bin",bicycle_parking:"bike_rack"};
   for(const q of D.poi||[])if(lookup[q.t]&&q.c)add(lookup[q.t],...q.c,0,true);
-  const near=R.segmentsList.map(s=>[Math.hypot(s.a[0]+s.dx*s.len/2-p.x,s.a[1]+s.dz*s.len/2-p.z),s]).filter(a=>a[0]<radius+80).sort((a,b)=>a[0]-b[0]);
+  // Existing occupancy grid includes both paths and vehicle routes.
+  const near=R.streetCandidates(p.x,p.z,radius+80);
   const hash=(x,z)=>((Math.imul(Math.round(x),73856093)^Math.imul(Math.round(z),19349663))>>>0);
   for(const [,s] of near){
    const tags=s.r.road_evidence?.tags||{};if(["private","no","customers","destination","permit"].includes(tags.access)||tags.service==="driveway")continue;
    const road=/^(primary|secondary|tertiary|residential|unclassified|living_street)$/.test(s.r.t),walk=/^(footway|path|pedestrian)$/.test(s.r.t);
    if(!road&&!walk)continue;
    const gap=road?48:32;
-   for(let t=gap/2-(s.along%gap);t<s.len;t+=gap){if(t<3||s.len-t<3)continue;
+   const [start,end]=sampleRange(s,p.x,p.z,radius,gap);
+   for(let t=start;t<end;t+=gap){if(t<3||s.len-t<3)continue;
     for(const sign of [-1,1]){
      const sw=s.p.sidewalks[sign>0?"right":"left"]?.width_m||0;if(road&&!sw)continue;
      const q=point(s,t,sign*(s.p.width_m/2+sw+1)),h=hash(...q);

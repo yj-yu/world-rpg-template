@@ -51,6 +51,25 @@ for(const [name,opts] of [["desktop",{viewport:{width:1280,height:800}}],["mobil
  });
  assert(detailChecks.every(q=>q.same)&&detailChecks.some(q=>q.segments>0),"Road detail spatial LOD mismatch "+JSON.stringify(detailChecks));
  console.log("city detail LOD",JSON.stringify(detailChecks));
+ const streetChecks=await page.evaluate(()=>{
+  const R=window.__g.cityRoads,A=window.__g.cityStreetAssets,H=window.CityRoads,P=window.__g.player.pos,checks=[];
+  for(const [x,z] of [[P.x,P.z],[P.x+320,P.z-120],[P.x-400,P.z+310]])for(const radius of [275,440]){
+   const old=R.segmentsList.filter(s=>["vehicle","path"].includes(s.p.mode)).map(s=>[H.segmentDistance(s,x,z),s]).filter(([d])=>d<radius+80).sort((a,b)=>a[0]-b[0]||a[1].order-b[1].order);
+   const now=R.streetCandidates(x,z,radius+80);
+   let same=old.length===now.length&&old.every((v,i)=>v[1]===now[i][1]&&v[0]===now[i][0]);
+   for(const [,s] of old)for(const gap of [32,48]){
+    const project=(x-s.a[0])*s.dx+(z-s.a[1])*s.dz;
+    const samples=(start,end)=>{const q=[];for(let t=start;t<end;t+=gap)if(t>=3&&s.len-t>=3&&Math.abs(t-project)<=radius)q.push(t);return q;};
+    const a=samples(gap/2-s.along%gap,s.len),b=samples(...A.sampleRange(s,x,z,radius,gap));
+    same=same&&a.length===b.length&&a.every((t,i)=>Math.abs(t-b[i])<1e-8);
+   }
+   checks.push({same,segments:now.length});
+  }
+  const range=A.sampleRange({a:[0,0],dx:1,dz:0,len:2000,along:0},50,0,275,48);
+  return {checks,longEnd:range[1],longStart:range[0]};
+ });
+ assert(streetChecks.checks.every(c=>c.same)&&streetChecks.checks.some(c=>c.segments>0)&&streetChecks.longEnd<500&&streetChecks.longStart===24,"Street asset locality regression "+JSON.stringify(streetChecks));
+ console.log("city street asset locality",JSON.stringify(streetChecks));
  const laneTests=await page.evaluate(()=>{const l=window.CityRoads.laneLayout;const p={width_m:19.5,visual_lanes:6,direction:"twoway",forward_lanes:2,backward_lanes:3,shared_lanes:1};return {six:l(p),one:l({...p,width_m:9,visual_lanes:3,direction:"oneway"}),two:l({...p,width_m:6,visual_lanes:2,forward_lanes:1,backward_lanes:1,shared_lanes:0})};});
  assert.equal(laneTests.six.length,5);assert.deepEqual(laneTests.six.filter(x=>x.solid).map(x=>x.index),[3,4]);assert(laneTests.one.length===2&&laneTests.one.every(x=>x.color==="white"));assert(laneTests.two.length===1&&laneTests.two[0].color==="yellow");
  assert(roads.records===before.roadCount&&roads.painted===roads.expected&&roads.painted>0&&roads.triangles===roads.meshTriangles&&roads.triangles>0&&roads.crossings<=roads.sourceCrossings,"Road render profile mismatch "+JSON.stringify(roads));

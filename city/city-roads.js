@@ -56,11 +56,11 @@ function segmentDistance(s,x,z){
  const t=clamp((x-s.a[0])*s.dx+(z-s.a[1])*s.dz,0,s.len);
  return Math.hypot(x-s.a[0]-t*s.dx,z-s.a[1]-t*s.dz);
 }
-function detailSegments(grid,cell,x,z,radius){
+function detailSegments(grid,cell,x,z,radius,modes=["vehicle"]){
  const candidates=new Set();
  for(let i=Math.floor((x-radius)/cell);i<=Math.floor((x+radius)/cell);i++)
   for(let j=Math.floor((z-radius)/cell);j<=Math.floor((z+radius)/cell);j++)
-   for(const s of grid.get(i+","+j)||[])if(s.p.mode==="vehicle")candidates.add(s);
+   for(const s of grid.get(i+","+j)||[])if(modes.includes(s.p.mode))candidates.add(s);
  return Array.from(candidates,s=>[segmentDistance(s,x,z),s]).filter(([d])=>d<radius)
   .sort((a,b)=>a[0]-b[0]||a[1].order-b[1].order);
 }
@@ -123,7 +123,7 @@ K.onBuilt(()=>{
  const [x0,z0,x1,z1]=D.bounds,N=D.hm.n,gx=(x1-x0)/(N-1),gz=(z1-z0)/(N-1),ga=K.ground.geometry.attributes.position;
  function ground(x,z){const u=clamp((x-x0)/gx,0,N-1),v=clamp((z-z0)/gz,0,N-1),i=Math.min(N-2,Math.floor(u)),j=Math.min(N-2,Math.floor(v)),a=u-i,b=v-j,A=ga.getY(j*N+i),B=ga.getY(j*N+i+1),C=ga.getY((j+1)*N+i),E=ga.getY((j+1)*N+i+1);return a+b<=1?A+(B-A)*a+(C-A)*b:E+(C-E)*(1-a)+(B-E)*(1-b);}
  const clear=(x,z)=>x>x0+1&&x<x1-1&&z>z0+1&&z<z1-1&&!K.buildingAt(x,z)&&K.waterAt?.(x,z)==null;
- const status=K.cityRoads={painted,profiles:D.r.length,segments:segments.length,triangles:0,marks:0,curbMetres:0,crossings:0,markRejected:0,curbRejected:0,occupied,pedestrianOccupied,ground,clear,segmentsList:segments,detailCandidates:(x,z,r)=>detailSegments(grid,cell,x,z,r),provenance:"tagged-plus-illustrative"};
+ const status=K.cityRoads={painted,profiles:D.r.length,segments:segments.length,triangles:0,marks:0,curbMetres:0,crossings:0,markRejected:0,curbRejected:0,occupied,pedestrianOccupied,ground,clear,segmentsList:segments,detailCandidates:(x,z,r)=>detailSegments(grid,cell,x,z,r),streetCandidates:(x,z,r)=>detailSegments(grid,cell,x,z,r,["vehicle","path"]),provenance:"tagged-plus-illustrative"};
  const colors={white:new T.Color("#eeede5"),yellow:new T.Color("#e7b137"),curb:new T.Color("#b9b5ab"),edge:new T.Color("#8e8980")},MAX=low?28000:64000;
  const detailMat=new T.MeshStandardMaterial({vertexColors:true,roughness:.95,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2});
  let pos=[],col=[],mesh,last;

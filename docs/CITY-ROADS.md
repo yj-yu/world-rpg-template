@@ -22,3 +22,8 @@ Previous marking and kerb decisions used a single midpoint. The existing rendere
 
 ## Detail rebuild locality / 도로 디테일 갱신 최적화
 Use the existing occupancy grid to find near vehicle segments, deduplicate references, and retain exact distance and source-order tie breaking. Bound four-metre chunk iteration by player projection without moving chunk starts or changing dash phase, final partial chunks, marking clearance, terrain drape or geometry budgets. The browser smoke test compares indexed selection and chunk lists to the former exhaustive calculation at six location/radius combinations on each viewport. This reduces candidate work, not a measured FPS gain. No street-view or surveyed geometry claim.
+
+## Street prop locality / 거리 소품 근거리 배치
+Reuse the existing road grid for vehicle roads and paths. Select by exact segment distance instead of midpoint distance, with a conservative 80 m lateral-offset margin. Preserve chainage spacing and skip distant sample intervals. Existing placement radius, access/park checks, asset clearance and per-type limits remain. Near-first sorting may change decorative placements; these are not surveyed prop positions or measured FPS.
+
+한국어: 긴 도로 중앙점이 멀어도 가까운 구간의 가로시설을 배치할 수 있도록 기존 인덱스를 재사용한다. 실제 소품 간격과 배치 제한을 유지하되 예시 소품 배치는 달라질 수 있다.
