@@ -99,6 +99,15 @@ for(const [name,opts] of [["desktop",{viewport:{width:1280,height:800}}],["mobil
  const stationary=await page.evaluate(async()=>{for(let i=0;i<2;i++)await new Promise(requestAnimationFrame);const a=window.__g.player.pos.clone();for(let i=0;i<3;i++)await new Promise(requestAnimationFrame);const b=window.__g.player.pos;return Math.hypot(a.x-b.x,a.z-b.z);});
  assert(stationary<.05,"Movement persisted after input release: "+stationary);
  const roadInfo=await page.evaluate(async()=>{const r=await fetch("provenance/road-evidence.json");if(!r.ok)throw Error("road evidence missing");return r.json()});assert.equal(roadInfo.roads,before.roadCount);assert.equal(roadInfo.matches["exact-geometry"],before.roadEvidence);
+ // Verify the real shared menu API, including reinitialization and click delivery.
+ const menuProbe=await page.evaluate(()=>{const k=window.__g;window.__menuProbeClicks=0;
+  const b=k.addButton("b-qa-menu-probe","QA","Menu regression",()=>window.__menuProbeClicks++);
+  const same=k.addButton("b-qa-menu-probe","QA","Menu regression",()=>window.__menuProbeClicks+=2);
+  return {same:b===same,count:document.querySelectorAll("#b-qa-menu-probe").length,label:b.getAttribute("aria-label")};
+ });
+ assert(menuProbe.same&&menuProbe.count===1&&menuProbe.label==="Menu regression",JSON.stringify(menuProbe));
+ await page.locator("#b-qa-menu-probe").click();assert.equal(await page.evaluate(()=>window.__menuProbeClicks),2);
+ await page.locator("#b-qa-menu-probe").evaluate(b=>b.remove());
  await page.locator("#b-places").click();assert(await page.locator("#place-list button").count()>0);
  const unlocated=page.locator("#place-list button:disabled");assert(await unlocated.count()>=1,"Unverified location must remain disabled");
  await page.locator("#place-search").fill(name==="mobile"?"Manggol":"망골");assert(await page.locator("#place-list button:not(:disabled)").count()>0);await page.locator("#place-list button:not(:disabled)").first().click();

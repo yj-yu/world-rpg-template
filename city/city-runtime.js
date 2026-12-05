@@ -32,7 +32,14 @@
   const txt=(id,s)=>{$(id).textContent=s;};
   const name=p=>L(p.name.ko,p.name.en);
   K.toast=s=>{const e=document.createElement("div");e.className="toast";e.textContent=s;$("toasts").append(e);setTimeout(()=>e.remove(),3500);};
-  K.addButton=(id,icon,label,fn)=>{const b=document.createElement("button");b.type="button";b.textContent=icon;b.title=label;b.setAttribute("aria-label",label);b.onclick=fn;$("menu").append(b);return b;};
+  // Keep feature controls addressable and idempotent during module initialization.
+  K.addButton=(id,icon,label,fn)=>{
+    if(typeof id!=="string"||!/^[-_a-zA-Z][-_a-zA-Z0-9]*$/.test(id)||typeof fn!=="function")throw Error("Invalid menu button");
+    const menu=$("menu");let b=$(id);
+    if(b&&(b.tagName!=="BUTTON"||b.parentElement!==menu))throw Error("Menu ID collision: "+id);
+    if(!b){b=document.createElement("button");b.id=id;menu.append(b);}
+    b.type="button";b.textContent=icon;b.title=label;b.setAttribute("aria-label",label);b.onclick=fn;return b;
+  };
   function drawPlaces(){
     const q=$("place-search").value.toLocaleLowerCase(),list=$("place-list");list.replaceChildren();
     const P=K.player.pos,records=shopMode?shops:places;
