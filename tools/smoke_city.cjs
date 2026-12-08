@@ -119,6 +119,58 @@ for(const [name,opts] of [["desktop",{viewport:{width:1280,height:800}}],["mobil
  // Allow queued release to be applied, then check that three rendered frames do not drift.
  const stationary=await page.evaluate(async()=>{for(let i=0;i<2;i++)await new Promise(requestAnimationFrame);const a=window.__g.player.pos.clone();for(let i=0;i<3;i++)await new Promise(requestAnimationFrame);const b=window.__g.player.pos;return Math.hypot(a.x-b.x,a.z-b.z);});
  assert(stationary<.05,"Movement persisted after input release: "+stationary);
+
+ // Observe live player frames, not poses manufactured by the numerical mesh fixture.
+ // The sampler does not modify the rig or movement; it records the real runtime state.
+ await page.evaluate(()=>{
+  const k=window.__g, p=k.player;
+  window.__cityMotionQA={mode:"run",run:[],jump:[],landed:false};
+  k.onFrame(()=>{
+   const q=window.__cityMotionQA,r=p.mesh.userData;
+   const frame=()=>({pos:p.pos.toArray(),height:p.pos.y-k.walkHeightAt(p.pos.x,p.pos.z),
+    phase:p.gaitPhase,amount:p.gaitAmount,speed:p.speed,run:p.run,air:p.jumping,
+    leg:[r.legL.rotation.x,r.legR.rotation.x],knee:r.knees.map(b=>b.rotation.x),
+    visible:p.mesh.visible&&r.trousers.visible});
+   if(q.mode==="run"&&p.run&&p.speed>.1&&q.run.length<120)q.run.push(frame());
+   if(q.mode==="jump"){
+    if(p.jumping&&q.jump.length<240)q.jump.push(frame());
+    else if(q.jump.length&&!p.jumping&&!q.landed){q.landing=frame();q.landed=true;}
+   }
+  });
+  // Only change the camera distance for closer diagnostic captures.
+  p.cam.dist=4;
+ });
+ const running=()=>page.waitForFunction(()=>{const a=window.__cityMotionQA.run;
+  return a.length>=3&&Math.abs(a.at(-1).phase-a[0].phase)>.25;
+ },{},{timeout:45000});
+ if(name==="desktop"){
+  await page.keyboard.down("Shift");await page.keyboard.down("s");
+  try{await running();await page.screenshot({path:path.join(out,name+"-run.png")});}
+  finally{await page.keyboard.up("s");await page.keyboard.up("Shift");}
+ }else{
+  const b=await page.locator("#stick").boundingBox();assert(b,"Run joystick missing");
+  const x=b.x+b.width/2,y=b.y+b.height*.99;
+  assert(await page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.closest("#stick")?.id==="stick",{x,y}),"Run joystick is obscured");
+  const cdp=await page.context().newCDPSession(page);
+  await cdp.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x,y,id:2}]});
+  try{await running();await page.screenshot({path:path.join(out,name+"-run.png")});}
+  finally{await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});await cdp.detach();}
+  await page.waitForFunction(()=>document.getElementById("stick").firstElementChild.style.transform==="",{},{timeout:15000});
+ }
+ await page.waitForFunction(()=>!window.__g.player.run&&window.__g.player.speed<.1,{},{timeout:45000});
+ await page.evaluate(()=>{window.__cityMotionQA.mode="jump";});
+ if(name==="desktop")await page.keyboard.press("Space");else await page.locator("#b-jump").tap();
+ await page.waitForFunction(()=>window.__cityMotionQA.landed,{},{timeout:45000});
+ const motion=await page.evaluate(()=>{const q=window.__cityMotionQA;q.mode="done";return q;});
+ fs.writeFileSync(path.join(out,name+"-motion.json"),JSON.stringify(motion,null,2));
+ const finite=f=>[...f.pos,f.height,f.phase,f.amount,f.speed,...f.leg,...f.knee].every(Number.isFinite)&&f.visible;
+ assert(motion.run.length>=3&&motion.run.every(f=>finite(f)&&f.run&&!f.air),"Live run samples invalid");
+ assert(motion.run.some(f=>Math.abs(f.leg[0]-motion.run[0].leg[0])>.03||Math.abs(f.leg[1]-motion.run[0].leg[1])>.03),"Running leg pose did not change");
+ const peak=Math.max(...motion.jump.map(f=>f.height));
+ assert(motion.jump.length>=3&&motion.jump.every(f=>finite(f)&&f.air)&&peak>.5&&peak<1.5,"Live jump pose/height invalid: "+peak);
+ assert(finite(motion.landing)&&!motion.landing.air&&Math.abs(motion.landing.height)<.05,"Player did not land on terrain");
+ console.log(name+" live motion",JSON.stringify({runFrames:motion.run.length,airFrames:motion.jump.length,peak,landing:motion.landing.height}));
+ await page.screenshot({path:path.join(out,name+"-landed.png")});
  const roadInfo=await page.evaluate(async()=>{const r=await fetch("provenance/road-evidence.json");if(!r.ok)throw Error("road evidence missing");return r.json()});assert.equal(roadInfo.roads,before.roadCount);assert.equal(roadInfo.matches["exact-geometry"],before.roadEvidence);
  // Verify the real shared menu API, including reinitialization and click delivery.
  const menuProbe=await page.evaluate(()=>{const k=window.__g;window.__menuProbeClicks=0;
