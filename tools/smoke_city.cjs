@@ -7,6 +7,27 @@ for(const [name,opts] of [["desktop",{viewport:{width:1280,height:800}}],["mobil
  const page=await browser.newPage(opts),errors=[];try{page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
  await page.goto("http://127.0.0.1:"+server.address().port+"/index.html?gfx=low&weather=off"+(name==="mobile"?"&lang=en":""));
  await page.waitForFunction(()=>window.__g?.cityPlacesReady&&window.__g?.cityStreetAssets?.ready&&window.__g?.renderer.info.render.calls>0,{},{timeout:90000});
+ const avatar=await page.evaluate(()=>{
+  const k=window.__g, r=k.player.mesh.userData;
+  if(r.rigVersion!==2||!r.trousers?.isSkinnedMesh||!r.trousers.visible) return {connected:false};
+  const mesh=k.makeStudent(), rig=mesh.userData, g=rig.trousers.geometry, edges=new Map(), ix=g.index.array;
+  for(let i=0;i<ix.length;i+=3)for(let j=0;j<3;j++){
+    const a=ix[i+j],b=ix[i+(j+1)%3],id=Math.min(a,b)+":"+Math.max(a,b);
+    edges.set(id,(edges.get(id)||0)+1);
+  }
+  const v=new k.T.Vector3(), p=g.attributes.position;
+  let finite=0,invalid=0;
+  for(const run of [false,true])for(const air of [false,true])for(const amount of [0,.5,1])for(let phase=0;phase<12;phase++){
+    k.humanGait(mesh,phase*Math.PI/6,run,air,amount);mesh.updateMatrixWorld(true);
+    for(let i=0;i<p.count;i++){
+      v.fromBufferAttribute(p,i);rig.trousers.applyBoneTransform(i,v);
+      if([v.x,v.y,v.z].every(Number.isFinite))finite++;else invalid++;
+    }
+  }
+  return {connected:true,bones:rig.trouserBones.length,vertices:p.count,openEdges:[...edges.values()].filter(n=>n!==2).length,finite,invalid};
+ });
+ assert(avatar.connected&&avatar.bones===5&&avatar.vertices===614&&avatar.openEdges===0&&avatar.invalid===0&&avatar.finite===88416,"City fallback avatar regression "+JSON.stringify(avatar));
+ console.log("city fallback avatar",JSON.stringify(avatar));
  const mapTests=await page.evaluate(()=>{
   const {routeBounds,visibleBounds,targetMarker,roadStyle}=window.__g.cityMapGeometry;
   const long=routeBounds([[-1000,0],[1000,0]]),m=targetMarker(1000,300,176,176),v=targetMarker(88,-500,176,176),inside=targetMarker(88,90,176,176);

@@ -1,5 +1,5 @@
 """Assemble an independent city runtime from a validated staged map and the pinned public engine."""
-import argparse, json, math, shutil
+import argparse, hashlib, json, math, shutil
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -70,9 +70,19 @@ def build(stage,out):
     out.mkdir(parents=True)
     for name in MODULES:shutil.copy2(ROOT/"upstream"/name,out/name)
     for path in (ROOT/"city").iterdir():
-        if path.is_file():shutil.copy2(path,out/path.name)
+        if path.is_file() and not path.name.endswith(".inc.js"):shutil.copy2(path,out/path.name)
     # Small, fail-closed copy-time adapter; upstream files remain untouched.
-    player=out/"player.js";s=player.read_text(encoding="utf-8")
+    player=out/"player.js"
+    raw=player.read_bytes()
+    # Fail closed on upstream changes; this is a staged visual adapter, not a new engine pin.
+    if hashlib.sha1(b"blob "+str(len(raw)).encode("ascii")+b"\0"+raw).hexdigest()!="21472abe380ff9cd31e35fbc90d19d44f57a149a":
+        raise ValueError("Review WORLD avatar adapter for changed upstream player")
+    s=raw.decode("utf-8")
+    rig_start="    // All geometry is generated locally, with no downloaded assets."
+    rig_end="    // 시작 자리와 바라보는 쪽은 school.js"
+    if s.count(rig_start)!=1 or s.count(rig_end)!=1 or s.index(rig_start)>=s.index(rig_end):
+        raise ValueError("Upstream avatar block changed")
+    s=s[:s.index(rig_start)]+(ROOT/"city/avatar-rig.inc.js").read_text(encoding="utf-8")+s[s.index(rig_end):]
     marker="const resetJump = () => { jumpHeight = 0; jumpVelocity = 0; };"
     if s.count(marker)!=1:raise ValueError("Upstream jump API changed")
     s=s.replace(marker,marker+"\n    P.cityJump=()=>{if(!P.jumping)jumpVelocity=5.2;};")
