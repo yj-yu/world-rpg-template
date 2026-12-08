@@ -9,6 +9,7 @@ on:
       - 'tools/build_city.py'
       - 'tools/prepare_shop_data.sh'
       - 'tools/smoke_city.cjs'
+      - 'tools/stage_city_avatar.cjs'
       - 'city/**'
       - 'examples/yongam-height-evidence.json'
 permissions:
@@ -40,6 +41,7 @@ jobs:
           }
           clone_revision "$RUNNER_TEMP/core" rpg-core 7bd651ee435aaf9398d6d7be729bc916a5c18830
           clone_revision "$RUNNER_TEMP/yongam" yongam-rpg 1588e8960160b70a442c48a4be0820ffdb000033
+          clone_revision "$RUNNER_TEMP/avatar-donor" mmu-rpg 1924232fab2af2a336d9cec6e262f416837946ad
           (cd "$RUNNER_TEMP/core" && python -m unittest discover -s tests)
           python tools/verify_assets.py
       - name: Stage preserved geography and acquire actual DEM
@@ -82,6 +84,10 @@ jobs:
           "$RUNNER_TEMP/browser-qa/node_modules/.bin/playwright" install --with-deps chromium
       - name: Test desktop and mobile city boot
         run: NODE_PATH="$RUNNER_TEMP/browser-qa/node_modules" node tools/smoke_city.cjs "$RUNNER_TEMP/city-preview" "$RUNNER_TEMP/city-qa"
+      - name: Test authored avatar in separate city preview
+        run: |
+          node --check tools/stage_city_avatar.cjs
+          NODE_PATH="$RUNNER_TEMP/browser-qa/node_modules" node tools/stage_city_avatar.cjs "$RUNNER_TEMP/city-preview" "$RUNNER_TEMP/avatar-donor" "$RUNNER_TEMP/city-avatar-preview" "$RUNNER_TEMP/city-qa/avatar"
       - name: Upload city runtime and screenshots
         uses: actions/upload-artifact@v4
         with:
