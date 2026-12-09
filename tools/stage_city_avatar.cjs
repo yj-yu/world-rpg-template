@@ -87,9 +87,23 @@ async function smoke(root,diagnostics){
      await page.waitForFunction(v=>__g.avatar.status==="ready"&&__g.avatar.profile.head!==v,before.head,{timeout:90000});
      await wardrobe.getByRole("button",{name:"상의 다음",exact:true}).click();
      await page.waitForFunction(v=>__g.avatar.status==="ready"&&__g.avatar.profile.top!==v,before.top,{timeout:90000});
+     // The first female face after casual is formal, which has no separate hair mesh.
+     // Advance to a compatible face rather than silently skipping hairstyle coverage.
      const hair=wardrobe.getByRole("button",{name:"헤어 스타일 다음",exact:true});
-     const hairAvailable=await hair.count()>0;
-     if(hairAvailable){await hair.click();await page.waitForFunction(()=>__g.avatar.status==="ready"&&!!__g.avatar.profile.hair,null,{timeout:90000});}
+     for(let attempt=0;attempt<21&&!(await hair.count());attempt++){
+      const previous=await page.evaluate(()=>__g.avatar.profile.head);
+      await wardrobe.getByRole("button",{name:"얼굴 다음",exact:true}).click();
+      await page.waitForFunction(v=>__g.avatar.status==="ready"&&__g.avatar.profile.head!==v,previous,{timeout:90000});
+     }
+     assert.equal(await hair.count(),1,"No compatible hairstyle control");
+     const previousHair=await page.evaluate(()=>__g.avatar.profile.hair);
+     await hair.click();
+     await page.waitForFunction(v=>{
+      const a=__g.avatar;if(a.status!=="ready"||!a.profile.hair||a.profile.hair===v)return false;
+      let pieces=0;a.model?.traverse(o=>{if(o.name==="avatar-hair"&&o.isMesh&&o.visible)pieces++;});
+      return pieces>0;
+     },previousHair,{timeout:90000});
+     const hairAvailable=true;
      await wardrobe.getByRole("button",{name:"#2f7d5b"}).first().click();
      await page.waitForFunction(()=>__g.avatar.status==="ready"&&__g.avatar.profile.colors.top==="#2f7d5b",null,{timeout:90000});
      await page.screenshot({path:path.join(diagnostics,name+"-wardrobe.png")});
@@ -97,11 +111,12 @@ async function smoke(root,diagnostics){
      await page.waitForFunction(()=>!document.getElementById("avatar-wardrobe").open,null,{timeout:90000});
      const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem(SCHOOL.avatar.key)));
      assert(saved&&saved.head!==before.head&&saved.top!==before.top&&saved.colors.top==="#2f7d5b");
-     if(hairAvailable)assert(saved.hair);
+     assert(saved.hair&&saved.hair!==previousHair&&saved.hair!==saved.head);
      assert(valid(await inspect()));
      await page.reload({waitUntil:"commit"});
      await page.waitForFunction(()=>window.__g?.avatar?.status==="ready",null,{timeout:90000});
      const reloaded=await inspect();assert(valid(reloaded));assert.deepEqual(reloaded.profile,saved);
+     assert(await page.evaluate(()=>{let pieces=0;__g.avatar.model.traverse(o=>{if(o.name==="avatar-hair"&&o.isMesh&&o.visible)pieces++;});return pieces>0;}),"Reloaded hairstyle mesh missing");
      fs.writeFileSync(path.join(diagnostics,name+"-wardrobe.json"),JSON.stringify({initial,saved,reloaded,hairAvailable},null,2));
     }
     await page.screenshot({path:path.join(diagnostics,name+"-avatar.png")});
