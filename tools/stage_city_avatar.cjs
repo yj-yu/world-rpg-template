@@ -60,6 +60,73 @@ function stage(source,donor,out){
  fs.writeFileSync(path.join(out,"provenance","avatar-preview.json"),JSON.stringify({status:"unverified-preview",donor:"yj-yu/mmu-rpg",revision:PIN,blobs:BLOBS,loader:LOADER,glbCount:files.length,saveKey:"<world-id>.avatar.preview.v1",multiplayer:false},null,2)+"\n");
  return files.length;
 }
+// Exercise the actual authored rig after restoring a customized profile.
+async function authoredMotion(page,name,diagnostics){
+ await page.evaluate(()=>{
+  const k=window.__g,p=k.player; p.cam.dist=4;
+  const q=window.__authoredMotion={mode:"idle",walk:[],run:[],air:[],landing:null};
+  k.onFrame(()=>{
+   if(q.mode==="done"||q.mode==="idle")return;
+   const a=k.avatar,m=a.model,host=p.mesh;
+   const bones=["UpperLegL","UpperLegR","LowerLegL","LowerLegR"].map(n=>m?.getObjectByName(n));
+   let attached=false;for(let o=m;o;o=o.parent)if(o===host)attached=true;
+   const f={pos:p.pos.toArray(),height:p.pos.y-k.walkHeightAt(p.pos.x,p.pos.z),speed:p.speed,air:p.jumping,run:p.run,clip:a.clip,
+    visible:!!(m?.visible&&host.visible&&attached&&!host.userData.figure.visible&&a.status==="ready"),
+    legs:bones.flatMap(b=>b?b.quaternion.toArray():[])};
+   if(q.mode==="walk"&&!f.air&&!f.run&&f.speed>.15&&f.clip==="Walk"&&q.walk.length<120)q.walk.push(f);
+   if(q.mode==="run"&&!f.air&&f.run&&f.speed>.15&&f.clip==="Run"&&q.run.length<120)q.run.push(f);
+   if(q.mode==="jump"){
+    if(f.air&&q.air.length<240)q.air.push(f);
+    else if(q.air.length&&!f.air&&!q.landing)q.landing=f;
+   }
+  });
+ });
+ const mode=m=>page.evaluate(m=>{window.__authoredMotion.mode=m;},m);
+ const waitGait=m=>page.waitForFunction(m=>{
+  const a=window.__authoredMotion[m];if(a.length<4||a[0].legs.length!==16)return false;
+  return a.some(f=>f.legs.some((v,i)=>Math.abs(v-a[0].legs[i])>.025));
+ },m,{timeout:45000});
+ const waitStop=()=>page.waitForFunction(()=>!__g.player.jumping&&__g.player.speed<.1,{},{timeout:45000});
+ const touchMove=async (fraction,action)=>{
+  const b=await page.locator("#stick").boundingBox();assert(b,"Missing joystick");
+  const x=b.x+b.width/2,y=b.y+b.height*(.5+fraction/2);
+  assert(await page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.closest("#stick")?.id==="stick",{x,y}),"Joystick obscured");
+  const cdp=await page.context().newCDPSession(page);
+  try{
+   await cdp.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x,y,id:2}]});
+   await action();
+  }finally{await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});await cdp.detach();}
+ };
+ await mode("walk");
+ if(name==="desktop"){
+  await page.keyboard.down("s");try{await waitGait("walk");}finally{await page.keyboard.up("s");}
+ }else await touchMove(.65,()=>waitGait("walk"));
+ await waitStop();await mode("run");
+ if(name==="desktop"){
+  await page.keyboard.down("Shift");await page.keyboard.down("s");
+  try{
+   await waitGait("run");await mode("jump");await page.keyboard.press("Space");
+   await page.waitForFunction(()=>!!window.__authoredMotion.landing,{},{timeout:45000});
+  }finally{await page.keyboard.up("s");await page.keyboard.up("Shift");}
+ }else{
+  await touchMove(.98,()=>waitGait("run"));await waitStop();
+  await mode("jump");await page.locator("#b-jump").tap();
+  await page.waitForFunction(()=>!!window.__authoredMotion.landing,{},{timeout:45000});
+ }
+ const q=await page.evaluate(()=>{const q=window.__authoredMotion;q.mode="done";return q;});
+ fs.writeFileSync(path.join(diagnostics,name+"-authored-motion.json"),JSON.stringify(q,null,2));
+ const finite=f=>f&&f.visible&&f.legs.length===16&&[...f.pos,f.height,f.speed,...f.legs].every(Number.isFinite);
+ for(const m of ["walk","run"])assert(q[m].length>=4&&q[m].every(finite),"Invalid GLB "+m+" frames");
+ const peak=Math.max(...q.air.map(f=>f.height));
+ assert(q.air.length>=3&&q.air.every(finite)&&peak>.5&&peak<1.5,"Invalid GLB air frames: "+peak);
+ assert(finite(q.landing)&&!q.landing.air&&Math.abs(q.landing.height)<.05,"GLB landing invalid");
+ const displacement=Math.hypot(q.landing.pos[0]-q.air[0].pos[0],q.landing.pos[2]-q.air[0].pos[2]);
+ if(name==="desktop")assert(displacement>.15,"Moving jump did not move horizontally");
+ // Report the existing donor's airborne clip (currently Run), not a dedicated jump animation.
+ console.log(name+" authored motion",JSON.stringify({walk:q.walk.length,run:q.run.length,air:q.air.length,peak,displacement,airClips:[...new Set(q.air.map(f=>f.clip))]}));
+ await waitStop();
+ await page.screenshot({path:path.join(diagnostics,name+"-authored-landed.png")});
+}
 async function smoke(root,diagnostics){
  const {chromium}=require("playwright");
  fs.mkdirSync(diagnostics,{recursive:true});
@@ -156,6 +223,7 @@ async function smoke(root,diagnostics){
      const reloaded=await inspect();assert(valid(reloaded));assert.deepEqual(reloaded.profile,saved);
      assert(await page.evaluate(()=>{let pieces=0;__g.avatar.model.traverse(o=>{if(o.name==="avatar-hair"&&o.isMesh&&o.visible)pieces++;});return pieces>0;}),"Reloaded hairstyle mesh missing");
      fs.writeFileSync(path.join(diagnostics,name+"-wardrobe.json"),JSON.stringify({initial,saved,reloaded,hairAvailable},null,2));
+     await authoredMotion(page,name,diagnostics);
     }
     await page.screenshot({path:path.join(diagnostics,name+"-avatar.png")});
     // The intentionally invalid GLB is expected to produce a caught loader warning, not a page exception.
