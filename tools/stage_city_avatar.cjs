@@ -12,6 +12,26 @@ function checkGlb(buf,name){
 function replaceOnce(s,old,value){
  assert.equal(s.split(old).length,2,"Unexpected source marker: "+old);return s.replace(old,value);
 }
+
+// Keep the donor immutable; this small city-only adapter pins the preview above scrollable controls.
+function cityWardrobeLayout(source){
+ const patches=[
+  [
+    "  document.head.append(css);",
+    "  css.textContent+=`\n#avatar-wardrobe .aw-city-header,#avatar-wardrobe .aw-city-controls{display:contents}\n@media (max-width:640px),(max-height:520px){\n #avatar-wardrobe[open]{display:flex;flex-direction:column;height:min(700px,90dvh);max-height:90dvh;overflow:hidden;gap:4px}\n #avatar-wardrobe .aw-city-header{display:block;flex:0 0 auto;min-width:0}\n #avatar-wardrobe #avatar-preview{height:clamp(84px,20dvh,170px)}\n #avatar-wardrobe .aw-city-controls{display:block;flex:1 1 0;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}\n #avatar-wardrobe .aw-bar{position:static;flex:0 0 auto;margin:0;padding:4px 0 0}\n}\n@media (max-height:520px){\n #avatar-wardrobe .aw-city-header>p:not(.aw-hint){display:none}\n #avatar-wardrobe .aw-city-header .aw-hint{display:none}\n #avatar-wardrobe[open]{padding:8px}\n}\n`;\n  document.head.append(css);"
+  ],
+  [
+    "   dialog.replaceChildren();",
+    "   const controlScroll=dialog.querySelector(\".aw-city-controls\")?.scrollTop||0;\n   dialog.replaceChildren();"
+  ],
+  [
+    "   if(stepFocus){const next=",
+    "   // Keep the 3D canvas and actions outside the independently scrolling options.\n   const hint=dialog.querySelector(\".aw-hint\"),header=el(\"div\",null,null),controls=el(\"div\",null,null);\n   header.className=\"aw-city-header\";controls.className=\"aw-city-controls\";\n   const children=[...dialog.children],end=children.indexOf(hint);\n   for(const child of children.slice(0,end+1))header.append(child);\n   for(const child of children.slice(end+1))if(child!==bar)controls.append(child);\n   dialog.prepend(header,controls);controls.scrollTop=controlScroll;\n   if(stepFocus){const next="
+  ]
+];
+ for(const [before,after] of patches)source=replaceOnce(source,before,after);
+ return source;
+}
 function stage(source,donor,out){
  assert.equal(git(donor,"rev-parse","HEAD"),PIN,"Wrong avatar donor");
  assert(!fs.existsSync(out),"Use a fresh avatar preview directory");
@@ -31,7 +51,7 @@ function stage(source,donor,out){
  const a=fs.readFileSync(path.join(donor,"campus-avatar.js"),"utf8");
  // Only the city-specific multiplayer promise is removed; use the existing wardrobe and GLB system.
  const module=replaceOnce(a,"헤어, 옷, 신발과 색을 골라 보세요. 고른 모습은 이 기기에 저장되고 멀티 친구들에게도 보입니다.","헤어, 옷, 신발과 색을 골라 보세요. 고른 모습은 이 기기에 저장됩니다.");
- fs.writeFileSync(path.join(out,"campus-avatar.js"),replaceOnce(module,"Pick hair, clothes, shoes and colors. Your look is saved on this device and shown to friends in multiplayer.","Pick hair, clothes, shoes and colors. Your look is saved on this device."));
+ fs.writeFileSync(path.join(out,"campus-avatar.js"),cityWardrobeLayout(replaceOnce(module,"Pick hair, clothes, shoes and colors. Your look is saved on this device and shown to friends in multiplayer.","Pick hair, clothes, shoes and colors. Your look is saved on this device.")));
  fs.copyFileSync(path.join(donor,"campus-avatarbake.js"),path.join(out,"campus-avatarbake.js"));
  const school=path.join(out,"school.js");
  fs.appendFileSync(school,'\nwindow.SCHOOL.avatar={key:window.SCHOOL.id+".avatar.preview.v1",varsity:false};\n');
@@ -80,6 +100,17 @@ async function smoke(root,diagnostics){
      await page.locator("#dk-avatar").click();
      const wardrobe=page.locator("#avatar-wardrobe");
      await wardrobe.waitFor({state:"visible"});
+     const checkMobileLayout=async()=>{
+      if(name!=="mobile")return null;
+      const m=await page.evaluate(()=>{
+       const d=document.querySelector("#avatar-wardrobe"),c=d.querySelector("#avatar-preview"),o=d.querySelector(".aw-city-controls"),b=d.querySelector(".aw-bar");
+       const cr=c.getBoundingClientRect(),or=o.getBoundingClientRect(),br=b.getBoundingClientRect(),dr=d.getBoundingClientRect();
+       const hit=document.elementFromPoint(cr.x+cr.width/2,cr.y+cr.height/2);
+       return {canvasHeight:cr.height,canvasWidth:cr.width,visible:hit===c,within:cr.top>=dr.top&&cr.bottom<=dr.bottom&&cr.top>=0&&cr.bottom<=innerHeight,optionsHeight:or.height,scrollable:o.scrollHeight>o.clientHeight,nonoverlap:cr.bottom<=or.top+1&&or.bottom<=br.top+1,footerVisible:br.bottom<=innerHeight&&br.bottom<=dr.bottom,scrollTop:o.scrollTop};
+      });
+      assert(m.visible&&m.within&&m.canvasHeight>=80&&m.canvasWidth>0&&m.optionsHeight>50&&m.scrollable&&m.nonoverlap&&m.footerVisible,JSON.stringify(m));return m;
+     };
+     const initialLayout=await checkMobileLayout();
      await wardrobe.getByRole("button",{name:"여성",exact:true}).click();
      await page.waitForFunction(()=>__g.avatar.status==="ready"&&__g.avatar.profile.body==="f",null,{timeout:90000});
      const before=await page.evaluate(()=>__g.avatar.profile);
@@ -104,8 +135,15 @@ async function smoke(root,diagnostics){
       return pieces>0;
      },previousHair,{timeout:90000});
      const hairAvailable=true;
+     const hairLayout=await checkMobileLayout();
      await wardrobe.getByRole("button",{name:"#2f7d5b"}).first().click();
      await page.waitForFunction(()=>__g.avatar.status==="ready"&&__g.avatar.profile.colors.top==="#2f7d5b",null,{timeout:90000});
+     const finalLayout=await checkMobileLayout();
+     if(name==="mobile"){
+      // Color controls are deep in the scrolling options; the preview must remain visible.
+      assert(finalLayout.scrollTop>0,"Wardrobe options unexpectedly reset to the top");
+      fs.writeFileSync(path.join(diagnostics,name+"-layout.json"),JSON.stringify({initialLayout,hairLayout,finalLayout},null,2));
+     }
      await page.screenshot({path:path.join(diagnostics,name+"-wardrobe.png")});
      await wardrobe.getByRole("button",{name:"이 모습으로",exact:true}).click();
      await page.waitForFunction(()=>!document.getElementById("avatar-wardrobe").open,null,{timeout:90000});
@@ -135,4 +173,4 @@ if(require.main===module){
  const [source,donor,out,diagnostics]=process.argv.slice(2).map(p=>path.resolve(p));
  stage(source,donor,out);smoke(out,diagnostics).catch(e=>{console.error(e);process.exitCode=1;});
 }
-module.exports={stage,checkGlb,replaceOnce};
+module.exports={stage,checkGlb,replaceOnce,cityWardrobeLayout};
