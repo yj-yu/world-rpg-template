@@ -127,6 +127,63 @@ async function authoredMotion(page,name,diagnostics){
  await waitStop();
  await page.screenshot({path:path.join(diagnostics,name+"-authored-landed.png")});
 }
+// Reuse the verified MMU manual retry/alternate outfit gate with the isolated city save key.
+async function checkInitialAssetRecovery({browser,base,out,key}){
+ for(const mobile of [false,true]){
+  const name=mobile?"mobile":"desktop",page=await browser.newPage(mobile?{viewport:{width:390,height:844},hasTouch:true,isMobile:true}:{viewport:{width:1280,height:800}});
+  const saved={body:"m",head:"m-casualhoodie-head",top:"m-casualhoodie-top",legs:"m-casualhoodie-legs",feet:"m-casualhoodie-feet",colors:{hair:"#123456",top:"#2f7d5b"}};
+  const errors=[];page.on("pageerror",e=>errors.push(e.message));
+  let blockManifest=!mobile,blockHead=true,manifests=0,failedHeads=0;
+  const site=new URL(base);
+  await page.route(u=>u.origin===site.origin&&u.pathname.startsWith("/avatar-assets/"),async route=>{
+   const path=new URL(route.request().url()).pathname;
+   if(path.endsWith("/manifest.json")){manifests++;if(blockManifest)return route.fulfill({status:503,body:"QA manifest unavailable"});}
+   if(path.endsWith("/m-casualhoodie-head.glb")&&blockHead){failedHeads++;return route.fulfill({status:503,body:"QA GLB unavailable"});}
+   await route.continue();
+  });
+  const failed=()=>page.waitForFunction(()=>window.__g?.avatar?.status==="failed"&&!document.getElementById("hud").hidden,null,{timeout:150000});
+  const ready=()=>page.waitForFunction(()=>window.__g?.avatar?.status==="ready",null,{timeout:150000});
+  const fallback=async()=>assert(await page.evaluate(()=>!__g.avatar.model&&__g.player.mesh.userData.figure.visible),"classic fallback should remain visible");
+  const retry=async()=>{
+   const prev=manifests;
+   assert(await page.evaluate(()=>{const a=__g.avatar;a.open();const p=a.pending;a.open();return a.status==="loading"&&a.pending===p&&!document.getElementById("avatar-wardrobe").open;}),"manual retry must not duplicate pending work");
+   await page.waitForFunction(()=>__g.avatar.status!=="loading",null,{timeout:150000});
+   assert.equal(manifests,prev+1,"one manifest per manual retry");
+  };
+  try{
+   await page.addInitScript(({key,saved})=>localStorage.setItem(key,JSON.stringify(saved)),{key,saved});
+   await page.goto(base,{waitUntil:"commit"});
+   await failed();await fallback();
+   await page.evaluate(()=>{__g.closeCard?.();for(const d of document.querySelectorAll("dialog[open]"))d.close();document.activeElement?.blur();});
+   assert.equal(manifests,1);
+   await page.screenshot({path:out+"/avatar-"+name+"-fallback.png",timeout:90000});
+   if(!mobile){
+    blockManifest=false;await retry();await failed();await fallback();
+    assert(failedHeads>0,"actual GLB failure was injected");
+    blockHead=false;await retry();await ready();
+    const p=await page.evaluate(()=>__g.avatar.profile);
+    assert.equal(p.head,saved.head);assert.equal(p.colors.top,saved.colors.top);
+   }else{
+    assert(failedHeads>0,"actual saved GLB failed");
+    await retry();await failed();await fallback();
+    const prev=manifests;
+    await page.evaluate(()=>__g.avatar.open());
+    const wardrobe=page.locator("#avatar-wardrobe");await wardrobe.waitFor({state:"visible"});
+    assert.equal(manifests,prev,"permanent failure must allow alternate outfit without another manifest retry");
+    await wardrobe.getByRole("button",{name:"캐주얼 A",exact:true}).click();await ready();
+    await wardrobe.getByRole("button",{name:"이 모습으로",exact:true}).click();
+    await page.waitForFunction(()=>!document.getElementById("avatar-wardrobe").open,null,{timeout:90000});
+    assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).head,key),"m-casual2-head");
+   }
+   assert(await page.evaluate(()=>__g.avatar.skinCount>=4&&__g.avatar.model?.parent?.parent===__g.player.mesh&&!__g.player.mesh.userData.figure.visible),"recovered skeleton must attach and hide classic figure");
+   if(!mobile)assert.deepEqual(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key),saved,"retry must not rewrite saved appearance");
+   assert.deepEqual(errors,[]);
+   console.log(name,"initial avatar recovery assertions passed; capture pending",JSON.stringify({manifests,failedHeads}));
+   await page.screenshot({path:out+"/avatar-"+name+"-recovered.png",timeout:90000});
+   console.log(name,"initial avatar recovery PASS",JSON.stringify({manifests,failedHeads}));
+  }catch(e){await page.screenshot({path:out+"/avatar-"+name+"-recovery-failure.png"}).catch(()=>{});throw e;}finally{await page.close();}
+ }
+}
 async function smoke(root,diagnostics){
  const {chromium}=require("playwright");
  fs.mkdirSync(diagnostics,{recursive:true});
@@ -141,6 +198,11 @@ async function smoke(root,diagnostics){
   await new Promise(r=>server.listen(0,"127.0.0.1",r));
   browser=await chromium.launch({headless:true,args:["--enable-webgl","--use-angle=swiftshader","--enable-unsafe-swiftshader","--no-sandbox"]});
   const url="http://127.0.0.1:"+server.address().port+"/index.html?gfx=low&weather=off&lang=ko";
+  const schoolLine=fs.readFileSync(path.join(root,"school.js"),"utf8").split("\n")[0];
+  assert(schoolLine.startsWith("window.SCHOOL=")&&schoolLine.trimEnd().endsWith(";"),"Unexpected generated city SCHOOL format");
+  const city=JSON.parse(schoolLine.slice("window.SCHOOL=".length).trimEnd().slice(0,-1));
+  assert(typeof city.id==="string"&&/^[a-z0-9-]+$/.test(city.id),"Invalid city id");
+  await checkInitialAssetRecovery({browser,base:url,out:diagnostics,key:city.id+".avatar.preview.v1"});
   for(const [name,opts,broken] of [
    ["desktop",{viewport:{width:1280,height:800}},false],
    ["mobile",{viewport:{width:390,height:844},isMobile:true,hasTouch:true},false],

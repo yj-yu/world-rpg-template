@@ -96,6 +96,13 @@ jobs:
             ${{ runner.temp }}/city-preview/
             ${{ runner.temp }}/city-qa/
           retention-days: 7
+      - name: Upload isolated authored-avatar preview (staging only, not a release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: yongam-city-authored-avatar-preview
+          path: ${{ runner.temp }}/city-avatar-preview/
+          retention-days: 7
+          if-no-files-found: error
       - name: Upload browser diagnostics even on test failure
         if: always()
         uses: actions/upload-artifact@v4
