@@ -2,8 +2,8 @@
 "use strict";
 const fs=require("node:fs"),path=require("node:path"),http=require("node:http"),assert=require("node:assert/strict");
 const {execFileSync}=require("node:child_process");
-const PIN="1924232fab2af2a336d9cec6e262f416837946ad";
-const BLOBS={"campus-avatar.js":"8edd23a5c60ecfd70317d56bfaaabd3cb160a1c1","campus-avatarbake.js":"c87d9faf5be22614ae2f4004540a848220af33df","avatar-assets/manifest.json":"f7360e88d3fceea9b434fa1503b2d08afbae8229","avatar-assets/LICENSE-Quaternius.txt":"f932b8b66011327cc8e69a8bfa744c43749abef5","avatar-assets/LICENSE-THREE.txt":"d07e209686512b9ac93d7df5481a4a6f622093e7"};
+const PIN="2212bb4a9bc111af9fc3d285b51d955e1899d0fa";
+const BLOBS={"campus-avatar.js":"5f71132292ec7d1d223cd111bddd60dab0b22104","campus-avatarbake.js":"c87d9faf5be22614ae2f4004540a848220af33df","avatar-assets/manifest.json":"f7360e88d3fceea9b434fa1503b2d08afbae8229","avatar-assets/LICENSE-Quaternius.txt":"f932b8b66011327cc8e69a8bfa744c43749abef5","avatar-assets/LICENSE-THREE.txt":"d07e209686512b9ac93d7df5481a4a6f622093e7"};
 const LOADER="6070ecb5ed063093a599ddbaa9397dba2ff3afa6";
 const git=(dir,...args)=>execFileSync("git",["-C",dir,...args],{encoding:"utf8"}).trim();
 function checkGlb(buf,name){
