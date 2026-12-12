@@ -81,7 +81,7 @@ jobs:
       - name: Install browser test runtime
         run: |
           npm install --prefix "$RUNNER_TEMP/browser-qa" playwright@1.51.1
-          "$RUNNER_TEMP/browser-qa/node_modules/.bin/playwright" install --with-deps chromium
+          "$RUNNER_TEMP/browser-qa/node_modules/.bin/playwright" install chromium
       - name: Test desktop and mobile city boot
         run: NODE_PATH="$RUNNER_TEMP/browser-qa/node_modules" node tools/smoke_city.cjs "$RUNNER_TEMP/city-preview" "$RUNNER_TEMP/city-qa"
       - name: Test authored avatar in separate city preview

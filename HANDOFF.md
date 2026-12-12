@@ -11,6 +11,8 @@
 
 ## 검증 기록 / Evidence log
 
+- 2026-12-12 도시 보행 / City gait. Adapted the local `city/avatar-rig.inc.js` based on `yj-yu/mmu-rpg@1924232fab2af2a336d9cec6e262f416837946ad`. Arms follow the opposite foot through double support and foot lift eases in and out. No upstream snapshot, geometry, movement speed or map changes. With the bundled Three.js, the local rig test produced 88,416 finite skinned vertices. In 454 walk/run samples with feet separated by over 3 cm, same-side elbow and foot motion fell from 190 samples to zero. Added that check to `tools/smoke_city.cjs`. Asset verification and JS syntax passed. Full city assembly and browser smoke remain CI checks.
+
 Record each round: date, source SHA, target SHA, changed modules, commands, pass/fail, screenshots and unresolved gaps. Report verified heights separately from estimates. Distinguish asset presence, asset loading, placement, rendering, frame rate and actual deployment.
 
 ## Ownership

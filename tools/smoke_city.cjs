@@ -24,9 +24,17 @@ for(const [name,opts] of [["desktop",{viewport:{width:1280,height:800}}],["mobil
       if([v.x,v.y,v.z].every(Number.isFinite))finite++;else invalid++;
     }
   }
-  return {connected:true,bones:rig.trouserBones.length,vertices:p.count,openEdges:[...edges.values()].filter(n=>n!==2).length,finite,invalid};
+  // Test the assembled city rig, including torso rotation and both stance endpoints.
+  const worldZ=joint=>joint.getWorldPosition(v).z;
+  let wrongSide=0,opposed=0;
+  for(const run of [false,true])for(let frame=0;frame<240;frame++){
+    k.humanGait(mesh,frame*Math.PI/120,run,false,1);mesh.updateMatrixWorld(true);
+    const feet=worldZ(rig.ankles[0])-worldZ(rig.ankles[1]),arms=worldZ(rig.elbowL)-worldZ(rig.elbowR);
+    if(Math.abs(feet)>.03){if(feet*arms>=0)wrongSide++;else opposed++;}
+  }
+  return {connected:true,wrongSide,opposed,bones:rig.trouserBones.length,vertices:p.count,openEdges:[...edges.values()].filter(n=>n!==2).length,finite,invalid};
  });
- assert(avatar.connected&&avatar.bones===5&&avatar.vertices===614&&avatar.openEdges===0&&avatar.invalid===0&&avatar.finite===88416,"City fallback avatar regression "+JSON.stringify(avatar));
+ assert(avatar.connected&&avatar.wrongSide===0&&avatar.opposed>400&&avatar.bones===5&&avatar.vertices===614&&avatar.openEdges===0&&avatar.invalid===0&&avatar.finite===88416,"City fallback avatar regression "+JSON.stringify(avatar));
  console.log("city fallback avatar",JSON.stringify(avatar));
  const mapTests=await page.evaluate(()=>{
   const {routeBounds,visibleBounds,targetMarker,roadStyle}=window.__g.cityMapGeometry;

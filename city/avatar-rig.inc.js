@@ -1,4 +1,4 @@
-    // Exact MMU procedural rig block: yj-yu/mmu-rpg@1924232fab2af2a336d9cec6e262f416837946ad player.js (blob cc3962a682d391d9dd634205e1b1ed2a3dd5ad51).
+    // MMU procedural rig with city stride timing adapted from yj-yu/mmu-rpg@1924232fab2af2a336d9cec6e262f416837946ad player.js (blob cc3962a682d391d9dd634205e1b1ed2a3dd5ad51).
     // All geometry is generated locally, with no downloaded assets.
     function sculpt(rings, segments=24, colorize=null) {
       const positions=[],colors=[],indices=[];
@@ -166,27 +166,31 @@
     // are unchanged. This reduces float/sliding but is not world-space foot locking.
     K.humanGait = (mesh, phase, run, air, amount) => {
       if(!K.resetHumanPose(mesh))return;
-      const r=mesh.userData,m=Math.max(0,Math.min(1,amount)),s=Math.sin(phase);
+      const r=mesh.userData,m=Math.max(0,Math.min(1,amount));
+      // Opposite hands and feet reach forward together. Double support spans 8% of each cycle.
+      const contact=.58, swing=Math.cos(phase-Math.PI*(contact-.5));
       const L=r.legLink,reach=2*L-.002,stride=(run?.28:.19)*m;
       const lower=(run?.073:.041)*m;
-      r.figure.position.y=-lower+ .012*m*(1-Math.abs(Math.cos(phase)));
-      leanAtWaist(r,(run?.14:.035)*m,.045*s*m);
+      r.figure.position.y=-lower+.012*m*(1-swing*swing);
+      leanAtWaist(r,(run?.14:.035)*m,-.045*swing*m);
       for(let i=0;i<2;i++){
         const cycle=((phase/(Math.PI*2)+i*.5)%1+1)%1;
-        const stance=cycle<.58,u=stance?cycle/.58:(cycle-.58)/.42;
+        const stance=cycle<contact,u=stance?cycle/contact:(cycle-contact)/(1-contact);
         const t=stance?u:u*u*(3-2*u);
         const z=stride*(stance?1-2*t:-1+2*t);
-        const lift=stance?0:Math.sin(Math.PI*u)*(run?.155:.09)*m;
+        // Ease both takeoff and touchdown without changing the planted foot or route speed.
+        const clearance=stance?0:Math.sin(Math.PI*u)**2;
+        const lift=clearance*(run?.155:.09)*m;
         const down=Math.max(.12,.75+r.figure.position.y-.058-lift);
         const d=Math.min(reach,Math.hypot(z,down));
-        const thigh=-Math.atan2(z,down)-Math.acos(Math.max(-1,Math.min(1,d/(2*L))));
         const knee=2*Math.acos(Math.max(-1,Math.min(1,d/(2*L))));
+        const thigh=-Math.atan2(z,down)-knee/2;
         const leg=i?r.legR:r.legL;leg.rotation.x=thigh;
         r.knees[i].rotation.x=knee;
-        r.ankles[i].rotation.x=-thigh-knee+(stance?0:.12*Math.sin(Math.PI*u)*m);
+        r.ankles[i].rotation.x=-thigh-knee+.12*clearance*m;
       }
       // Arms counter-swing with the legs, relaxed at idle.
-      r.armL.rotation.x=.58*s*m*(run?1.1:.72);r.armR.rotation.x=-r.armL.rotation.x;
+      r.armL.rotation.x=.58*swing*m*(run?1.1:.72);r.armR.rotation.x=-r.armL.rotation.x;
       r.elbowL.rotation.x=r.elbowR.rotation.x=-(run?.85:.22)*m;
       r.armL.rotation.z=.04;r.armR.rotation.z=-.04;
       if(air){r.figure.position.y=0;r.legL.rotation.x=-.48;r.legR.rotation.x=-.22;r.knees[0].rotation.x=.84;r.knees[1].rotation.x=.55;
